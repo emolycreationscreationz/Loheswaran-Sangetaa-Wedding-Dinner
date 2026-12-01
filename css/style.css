@@ -77,7 +77,9 @@ button { font: inherit; }
 
 /* envelope photo */
 .env-base, .flap__face {
-  background: #2c0d0d var(--env-img, url("../assets/images/envelope-portrait.webp")) center / cover no-repeat;
+  background: #2c0d0d var(--env-img, url("../assets/images/envelope-portrait.webp")) no-repeat;
+  background-size: var(--bg-size, cover);
+  background-position: var(--bg-pos, center);
 }
 .env-base {
   position: absolute; inset: 0;

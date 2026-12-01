@@ -60,11 +60,18 @@
   function layoutEnvelope() {
     var W = window.innerWidth, H = window.innerHeight;
     var E = W / H >= 1 ? ENVELOPES.landscape : ENVELOPES.portrait;  // same rule as the CSS media query
-    var s = Math.max(W / E.w, H / E.h);                               // background-size: cover
-    var ox = (W - E.w * s) / 2, oy = (H - E.h * s) / 2;               // background-position: center
+    // Place the photo so its seal sits exactly in the middle of the screen, scaled just enough
+    // that the picture still covers every edge.
+    var sx = E.seal[0], sy = E.seal[1];
+    var s = Math.max(W / E.w, H / E.h,
+                     W / (2 * sx), W / (2 * (E.w - sx)),
+                     H / (2 * sy), H / (2 * (E.h - sy)));
+    var ox = W / 2 - sx * s, oy = H / 2 - sy * s;
     var P = function (pt) { return [ox + pt[0] * s, oy + pt[1] * s]; };
     var c = P(E.seal), t = P(E.tip), tl = P(E.tl), tr = P(E.tr);
     var st = cover.style;
+    st.setProperty("--bg-size", E.w * s + "px " + E.h * s + "px");
+    st.setProperty("--bg-pos", ox + "px " + oy + "px");
     st.setProperty("--cx", c[0] + "px");
     st.setProperty("--cy", c[1] + "px");
     st.setProperty("--tx", t[0] + "px");
