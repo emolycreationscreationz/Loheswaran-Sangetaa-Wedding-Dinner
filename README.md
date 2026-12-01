@@ -14,8 +14,9 @@ js/app.js      envelope opening sequence, music
 ## Envelope opening
 
 Full-screen cocoa envelope with embossed roses and an ivory wax seal (`L & S`).
-Tapping the seal (or anywhere) makes the seams glow, the flaps fold back, warm golden light
-bursts from the centre, the roses turn gold, and it flashes into the invitation.
+Tapping the seal (or anywhere) makes the seams glow, then only the top flap lifts smoothly
+(the seal rides up with it), warm golden light pours out of the opening, the roses turn gold,
+and it flashes into the invitation.
 
 - Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
 - Monogram letters: `monogram` in `js/config.js`.

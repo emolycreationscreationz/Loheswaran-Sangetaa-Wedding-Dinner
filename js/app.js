@@ -40,17 +40,17 @@
     for (var i = 0; i < n; i++) {
       var s = document.createElement("span");
       var a = Math.random() * Math.PI * 2;
-      var dist = (0.25 + Math.random() * 0.6) * Math.max(w, h);
+      var dist = (0.15 + Math.random() * 0.45) * Math.max(w, h);
       s.className = "spark";
       s.style.setProperty("--x", Math.cos(a) * dist + "px");
       s.style.setProperty("--y", Math.sin(a) * dist + "px");
-      s.style.setProperty("--d", (1.2 + Math.random() * 1.4) + "s");
+      s.style.setProperty("--d", (1.8 + Math.random() * 1.6) + "s");
       s.style.setProperty("--delay", (Math.random() * .6) + "s");
       var sz = 2 + Math.random() * 4;
       s.style.width = s.style.height = sz + "px";
       sparksBox.appendChild(s);
     }
-    setTimeout(function () { sparksBox.innerHTML = ""; }, 3500);
+    setTimeout(function () { sparksBox.innerHTML = ""; }, 5000);
   }
 
   /* ---------- music ---------- */
@@ -83,9 +83,10 @@
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     cover.classList.add("is-pressed");                                  // seal presses, seams glow
-    at(450, function () { cover.classList.add("is-open"); sparks(46); }); // light bursts, flaps fold back
-    at(2100, function () { cover.classList.add("is-flash"); });         // golden-white flash
-    at(3100, function () {
+    at(450, function () { cover.classList.add("is-open"); });             // top flap lifts, light pours out
+    at(1300, function () { sparks(26); });
+    at(3300, function () { cover.classList.add("is-flash"); });         // golden-white flash
+    at(4700, function () {
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       cover.classList.add("is-gone");
