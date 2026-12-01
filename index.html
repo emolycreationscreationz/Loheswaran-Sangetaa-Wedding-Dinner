@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body class="is-locked">
 
@@ -191,6 +191,20 @@
         <path d="M90 30c-10 0-16 6-16 12M90 30c10 0 16 6 16 12" stroke-width="1"/>
       </g>
       <g fill="url(#gGold)"><circle cx="90" cy="3" r="2.6"/><circle cx="90" cy="38" r="2.2"/><circle cx="66" cy="24" r="1.4"/><circle cx="114" cy="24" r="1.4"/></g>
+    </symbol>
+    <!-- Bold gold divider (venue) -->
+    <symbol id="dividerBold" viewBox="0 0 260 36" overflow="visible">
+      <g fill="none" stroke="url(#gGold)" stroke-linecap="round">
+        <path d="M88 18c9-13 22-13 27 0-5 13-18 13-27 0ZM172 18c-9-13-22-13-27 0 5 13 18 13 27 0Z" stroke-width="2.4"/>
+        <path d="M100 18c4-5 9-5 11 0-2 5-7 5-11 0ZM160 18c-4-5-9-5-11 0 2 5 7 5 11 0Z" stroke-width="1.4"/>
+      </g>
+      <g fill="url(#gGold)">
+        <path d="M130 5l7 13-7 13-7-13Z"/>
+        <circle cx="6" cy="18" r="2.6"/><circle cx="254" cy="18" r="2.6"/>
+        <rect x="6" y="17" width="82" height="2" rx="1"/><rect x="172" y="17" width="82" height="2" rx="1"/>
+        <g opacity=".7"><rect x="30" y="12.5" width="50" height=".9"/><rect x="180" y="12.5" width="50" height=".9"/><rect x="30" y="22.6" width="50" height=".9"/><rect x="180" y="22.6" width="50" height=".9"/></g>
+        <circle cx="120" cy="18" r="1.8"/><circle cx="140" cy="18" r="1.8"/>
+      </g>
     </symbol>
     <!-- Gold divider -->
     <symbol id="divider" viewBox="0 0 240 24" overflow="visible">
@@ -435,7 +449,7 @@
         </div>
         <p class="details__full" id="dateFull" aria-live="polite"></p>
 
-        <svg class="details__divider" aria-hidden="true"><use href="#divider"/></svg>
+        <svg class="details__divider" aria-hidden="true"><use href="#dividerBold"/></svg>
 
         <div class="venue">
           <svg class="venue__pin" viewBox="0 0 24 32" aria-hidden="true">
@@ -471,7 +485,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=31"></script>
-<script src="js/app.js?v=31"></script>
+<script src="js/config.js?v=33"></script>
+<script src="js/app.js?v=33"></script>
 </body>
 </html>
