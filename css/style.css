@@ -87,13 +87,13 @@ button { font: inherit; }
 
 /* envelope photo */
 @media (max-aspect-ratio: 1/1) and (min-width: 700px) {   /* tablets upright: full-size photo */
-  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet4-portrait.webp") !important; }
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet5-portrait.webp") !important; }
 }
 @media (min-aspect-ratio: 1/1) and (min-width: 1700px) {  /* very large screens: full-size photo */
   .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-landscape.webp") !important; }
 }
 .env-base, .flap__face {
-  --env-img: url("../assets/images/envelope-velvet4-portrait-sm.webp");
+  --env-img: url("../assets/images/envelope-velvet5-portrait-sm.webp");
   --env-ph: url("data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBQCdASoYACsAPtFWpk2oJCOiKrgMAQAaCWMAvVgLLUqDLstpK9I2/O4R5rOugRIOrSXeKhw/AAD+3SuF+7cNkF5OS4xqHY25tb+6T9T4RHw4OokEMe/4clK9qdaLYoXIQ4WxA1DYDFjz/wm93yelYHUCC/2l3wJkSOSwIHDq/RjtNN9/dlcHcZmPKql2qhRtNUAA");
   background-color: #2c0d0d;
   background-image: var(--env-img), var(--env-ph);   /* tiny blurred preview shows instantly underneath */
