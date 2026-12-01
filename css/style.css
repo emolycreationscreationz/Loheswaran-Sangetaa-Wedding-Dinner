@@ -571,7 +571,8 @@ body.is-revealed .bg { transform: scale(1); }
 .details__divider { display: block; width: min(300px, 78%); height: 42px; margin: 30px auto 26px; overflow: visible;
   filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)) drop-shadow(0 2px 2px rgba(110, 70, 20, .35)); }
 
-.venue__pin { display: block; width: 32px; height: 42px; margin: 0 auto 10px; filter: drop-shadow(0 3px 3px rgba(90, 55, 15, .35)) drop-shadow(0 0 8px rgba(240, 200, 110, .45)); }
+.venue__badge { display: block; width: min(230px, 70%); height: auto; aspect-ratio: 200 / 110; margin: 0 auto 6px;
+  filter: drop-shadow(0 4px 5px rgba(80, 40, 10, .35)); }
 .venue__kicker { font-size: 14px; font-weight: 600; letter-spacing: .45em;
   background: linear-gradient(180deg, #e9c46a, #b8862c 55%, #8f6420); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)); }
