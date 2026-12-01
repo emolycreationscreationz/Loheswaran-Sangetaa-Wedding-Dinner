@@ -7,8 +7,12 @@ window.INVITE = {
   brideTitle: "M.Ed.",
   monogram: ["L", "S"],
 
-  groomParents: "Son of Mr. Ganesan & Mrs. Lee Siew Chen",
-  brideParents: "Daughter of Late Mr. Subramaniam & Mrs. Meenachi",
+  groomParents: "Mr. Ganesan & Mrs. Lee Siew Chen",
+  brideParents: "Late Mr. Subramaniam & Mrs. Meenachi",
+
+  familyTitle: "With blessings of our beloved family",
+  groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",
+  brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang, 43900 Sepang, Selangor",
 
   eventTitle: "Wedding Reception",
   // Used for the countdown later. Malaysia time (+08:00).

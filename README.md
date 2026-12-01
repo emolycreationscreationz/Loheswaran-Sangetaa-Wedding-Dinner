@@ -30,7 +30,14 @@ the couple photo, which is the first page.
 First page after the envelope: `assets/images/couple-yes.webp` with a vintage treatment (sepia,
 vignette, warm light leak, flickering film grain, dust). The same art is shown inside the envelope,
 so opening hands over seamlessly. Phones: full-screen. Wide screens: shown as a framed print over
-the softened arch painting. Scroll down for the names page.
+the softened arch painting. Scroll down for the family introduction.
+
+## Family introduction
+
+"With blessings of our beloved family": burgundy damask wall with an aged parchment card,
+gilded double frame, painted roses and an L & S crest. Names, parents and addresses come from
+`js/config.js` (`groomParents`, `brideParents`, `groomAddress`, `brideAddress`, `familyTitle`).
+Sections fade up as they scroll into view (`data-reveal`).
 
 - Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
 - Monogram letters: `monogram` in `js/config.js`.

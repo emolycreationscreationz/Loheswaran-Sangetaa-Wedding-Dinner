@@ -10,6 +10,8 @@
     if (v != null) el.textContent = v;
   });
   var mono = C.monogram || [];
+  $$('[data-t="mono0"]').forEach(function (el) { el.textContent = mono[0] || ""; });
+  $$('[data-t="mono1"]').forEach(function (el) { el.textContent = mono[1] || ""; });
   var monoText = $$(".seal__mono text");
   if (mono[0]) { monoText[0].textContent = monoText[1].textContent = mono[0]; }
   if (mono[1]) { monoText[3].textContent = monoText[4].textContent = mono[1]; }
@@ -224,6 +226,17 @@
     main.setAttribute("aria-hidden", "true");
     document.body.classList.add("is-locked");
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- gentle reveal as sections scroll into view ---------- */
+  var revealEls = $$("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { threshold: .18, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
   }
 
   seal.addEventListener("click", open);

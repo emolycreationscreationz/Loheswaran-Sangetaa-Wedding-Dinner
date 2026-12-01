@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="is-locked">
 
@@ -235,6 +235,42 @@
     <p class="yes__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
   </section>
 
+  <!-- ============ FAMILY INTRODUCTION ============ -->
+  <section class="family" aria-labelledby="familyTitle">
+    <div class="family__card" data-reveal>
+      <svg class="family__corner family__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="family__corner family__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="family__corner family__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="family__corner family__corner--br" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="family__flower family__flower--top" aria-hidden="true"><use href="#bouquet"/></svg>
+      <svg class="family__flower family__flower--bottom" aria-hidden="true"><use href="#bouquet"/></svg>
+
+      <p class="family__kicker" data-reveal>Family Introduction</p>
+      <h2 class="family__title" id="familyTitle" data-t="familyTitle" data-reveal></h2>
+      <svg class="family__divider" aria-hidden="true" data-reveal><use href="#divider"/></svg>
+
+      <div class="person" data-reveal>
+        <h3 class="person__name" data-t="groom"></h3>
+        <p class="person__rel">Son of</p>
+        <p class="person__parents" data-t="groomParents"></p>
+        <p class="person__addr" data-t="groomAddress"></p>
+      </div>
+
+      <div class="family__mono" aria-hidden="true" data-reveal>
+        <span class="family__line"></span>
+        <span class="family__crest"><b data-t="mono0"></b><i>&amp;</i><b data-t="mono1"></b></span>
+        <span class="family__line"></span>
+      </div>
+
+      <div class="person" data-reveal>
+        <h3 class="person__name"><span data-t="bride"></span> <small data-t="brideTitle"></small></h3>
+        <p class="person__rel">Daughter of</p>
+        <p class="person__parents" data-t="brideParents"></p>
+        <p class="person__addr" data-t="brideAddress"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="hero">
     <div class="hero__text">
       <p class="hero__script">Wedding Day</p>
@@ -259,7 +295,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/config.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 </body>
 </html>
