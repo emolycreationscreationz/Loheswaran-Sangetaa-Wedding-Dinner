@@ -7,8 +7,8 @@ window.INVITE = {
   brideTitle: "M.Ed.",
   monogram: ["L", "S"],
 
-  groomParents: "Mr. Ganesan & Mrs. Lee Siew Chen",
-  brideParents: "Late Mr. Subramaniam & Mrs. Meenachi",
+  groomParents: "Mr. Ganesan\n& Mrs. Lee Siew Chen",
+  brideParents: "Late Mr. Subramaniam\n& Mrs. Meenachi",
 
   familyTitle: "Together with the blessings of our beloved families",
   groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",

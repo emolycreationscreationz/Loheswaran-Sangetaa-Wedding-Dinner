@@ -408,7 +408,7 @@ body.is-revealed .yesart__photo { transform: translateX(-50%) scale(1); }
 .person__name { margin: 0; font-family: "Great Vibes", var(--f-script); font-weight: 400; font-size: clamp(56px, 16vw, 78px); line-height: 1.1; color: var(--burgundy);
   -webkit-text-stroke: .9px var(--burgundy); text-shadow: 0 2px 0 rgba(255, 255, 255, .6), 0 3px 8px rgba(90, 20, 30, .18); }
 .person__rel { margin-top: 8px; font-style: italic; font-size: 17px; color: var(--ink-soft); }
-.person__parents { margin-top: 4px; font-family: var(--f-caps); font-weight: 600; font-size: clamp(13px, 3.8vw, 16px); letter-spacing: .05em; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.person__parents { white-space: pre-line; margin-top: 4px; font-family: var(--f-caps); font-weight: 600; font-size: clamp(13px, 3.8vw, 16px); letter-spacing: .05em; line-height: 1.5; color: var(--ink); text-wrap: balance; }
 .person__rule { display: block; width: 90px; height: 1px; margin: 14px auto; background: linear-gradient(90deg, transparent, #b58b45, transparent); }
 .person__addr { font-size: 16px; line-height: 1.5; color: var(--ink-soft); text-wrap: balance; }
 
