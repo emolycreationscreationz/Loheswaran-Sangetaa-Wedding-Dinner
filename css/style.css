@@ -377,7 +377,8 @@ button { font: inherit; }
 @keyframes tick { 0% { transform: translateY(-4px); opacity: .3; } 100% { transform: none; opacity: 1; } }
 .count__lbl { margin-top: 6px; font-family: var(--f-caps); font-size: clamp(8.5px, 2.3vw, 11px); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
 .count__done { margin-top: 6px; font-family: "Great Vibes", var(--f-script); font-size: clamp(30px, 8vw, 40px); color: var(--burgundy); }
-.count__until { margin-top: 22px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-dk); }
+.count__flowers { display: block; width: min(360px, 96%); height: auto; aspect-ratio: 300 / 70; margin: 22px auto -6px; overflow: visible;
+  filter: sepia(.25) saturate(.85) drop-shadow(0 3px 4px rgba(80, 30, 15, .3)); }
 
 /* wide screens: photo on the left, countdown on the right */
 @media (min-aspect-ratio: 6/5) and (min-width: 900px) {

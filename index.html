@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=35">
+<link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body class="is-locked">
 
@@ -346,7 +346,24 @@
           <div class="count__unit"><span class="count__num" data-u="s">00</span><span class="count__lbl">Seconds</span></div>
         </div>
         <p class="count__done" id="countDone" hidden></p>
-        <p class="count__until"><span data-t="eventTitle"></span> · <span data-t="dateShort"></span></p>
+        <svg class="count__flowers" viewBox="0 0 300 70" aria-hidden="true">
+          <g fill="none" stroke="url(#gGold)" stroke-width="1.2" stroke-linecap="round">
+            <path d="M150 40C120 44 92 34 62 38 44 40 30 46 16 42"/><path d="M150 40C180 44 208 34 238 38 256 40 270 46 284 42"/>
+          </g>
+          <use href="#leaf" width="60" height="40" transform="translate(112 40) rotate(200) scale(.75)"/>
+          <use href="#leaf" width="60" height="40" transform="translate(188 40) rotate(-20) scale(.75)"/>
+          <use href="#leaf" width="60" height="40" transform="translate(84 37) rotate(160) scale(.6)"/>
+          <use href="#leaf" width="60" height="40" transform="translate(216 37) rotate(20) scale(.6)"/>
+          <use href="#leafGold" width="60" height="40" transform="translate(60 38) rotate(195) scale(.55)"/>
+          <use href="#leafGold" width="60" height="40" transform="translate(240 38) rotate(-15) scale(.55)"/>
+          <g fill="#fbf4e4" stroke="#c9a24a" stroke-width=".4">
+            <circle cx="40" cy="42" r="2.2"/><circle cx="32" cy="38" r="1.6"/><circle cx="260" cy="42" r="2.2"/><circle cx="268" cy="38" r="1.6"/>
+          </g>
+          <g fill="url(#gGold)"><circle cx="16" cy="42" r="2"/><circle cx="284" cy="42" r="2"/><circle cx="96" cy="48" r="1.8"/><circle cx="204" cy="48" r="1.8"/></g>
+          <use href="#roseBlush" x="98" y="20" width="36" height="36"/>
+          <use href="#roseBlush" x="166" y="20" width="36" height="36"/>
+          <use href="#rose" x="124" y="12" width="52" height="52"/>
+        </svg>
       </div>
     </div>
     <p class="yes__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
@@ -504,7 +521,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=35"></script>
-<script src="js/app.js?v=35"></script>
+<script src="js/config.js?v=36"></script>
+<script src="js/app.js?v=36"></script>
 </body>
 </html>
