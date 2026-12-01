@@ -34,22 +34,12 @@ the softened arch painting. Scroll down for the family introduction.
 
 ## Family introduction
 
-"With blessings of our beloved family": burgundy damask wall with an aged parchment card,
-gilded double frame, painted roses and an L & S crest. Names, parents and addresses come from
-`js/config.js` (`groomParents`, `brideParents`, `groomAddress`, `brideAddress`, `familyTitle`).
+"With blessings of our beloved family" in gold on a royal burgundy damask wall (candle glow,
+gilded double border, gold corner flourishes, crown). Each family sits in its own copy of the
+rose frame artwork (`assets/images/family-frame.webp`, never stretched): stacked on phones,
+side by side with an L & S crest between them on desktop. Text comes from `js/config.js`
+(`groomParents`, `brideParents`, `groomAddress`, `brideAddress`, `familyTitle`).
 Sections fade up as they scroll into view (`data-reveal`).
-
-- Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
-- Monogram letters: `monogram` in `js/config.js`.
-- Music: put an mp3 in `assets/music/` and set `music` in `js/config.js`. It starts when the envelope opens.
-
-## Background & falling flowers
-
-The painted arch/swan scene is a fixed background behind the whole invitation:
-`assets/images/bg-portrait.webp` on phones, `assets/images/bg-landscape.webp` on wide screens.
-Replace those files to change it. Petals and small blossoms drift down over it after the
-envelope opens (turned off automatically for visitors who prefer reduced motion).
-Content sections sit on translucent ivory `.panel` cards so text stays readable.
 
 ## Updating images (important)
 

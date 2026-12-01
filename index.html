@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="is-locked">
 
@@ -237,24 +237,36 @@
 
   <!-- ============ FAMILY INTRODUCTION ============ -->
   <section class="family" aria-labelledby="familyTitle">
-    <div class="family__card" data-reveal>
-      <svg class="family__corner family__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="family__corner family__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="family__corner family__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="family__corner family__corner--br" aria-hidden="true"><use href="#corner"/></svg>
-      <svg class="family__flower family__flower--top" aria-hidden="true"><use href="#bouquet"/></svg>
-      <svg class="family__flower family__flower--bottom" aria-hidden="true"><use href="#bouquet"/></svg>
+    <svg class="family__corner family__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="family__corner family__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="family__corner family__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="family__corner family__corner--br" aria-hidden="true"><use href="#corner"/></svg>
 
-      <p class="family__kicker" data-reveal>Family Introduction</p>
-      <h2 class="family__title" id="familyTitle" data-t="familyTitle" data-reveal></h2>
-      <svg class="family__divider" aria-hidden="true" data-reveal><use href="#divider"/></svg>
+    <header class="family__head" data-reveal>
+      <svg class="family__crown" viewBox="0 0 120 50" aria-hidden="true">
+        <g fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M18 40 12 14l22 14 26-22 26 22 22-14-6 26Z"/>
+          <path d="M18 46h84"/>
+        </g>
+        <g fill="url(#gGold)"><circle cx="12" cy="12" r="3"/><circle cx="60" cy="5" r="3.5"/><circle cx="108" cy="12" r="3"/><circle cx="60" cy="30" r="2.5"/></g>
+      </svg>
+      <p class="family__kicker">Family Introduction</p>
+      <h2 class="family__title" id="familyTitle" data-t="familyTitle"></h2>
+      <svg class="family__divider" aria-hidden="true"><use href="#divider"/></svg>
+    </header>
 
-      <div class="person" data-reveal>
-        <h3 class="person__name" data-t="groom"></h3>
-        <p class="person__rel">Son of</p>
-        <p class="person__parents" data-t="groomParents"></p>
-        <p class="person__addr" data-t="groomAddress"></p>
-      </div>
+    <div class="family__cards">
+      <article class="fcard" data-reveal>
+        <div class="fcard__in">
+          <div class="person">
+            <h3 class="person__name"><span data-t="groom"></span></h3>
+            <p class="person__rel">Son of</p>
+            <p class="person__parents" data-t="groomParents"></p>
+            <span class="person__rule" aria-hidden="true"></span>
+            <p class="person__addr" data-t="groomAddress"></p>
+          </div>
+        </div>
+      </article>
 
       <div class="family__mono" aria-hidden="true" data-reveal>
         <span class="family__line"></span>
@@ -262,12 +274,17 @@
         <span class="family__line"></span>
       </div>
 
-      <div class="person" data-reveal>
-        <h3 class="person__name"><span data-t="bride"></span> <small data-t="brideTitle"></small></h3>
-        <p class="person__rel">Daughter of</p>
-        <p class="person__parents" data-t="brideParents"></p>
-        <p class="person__addr" data-t="brideAddress"></p>
-      </div>
+      <article class="fcard" data-reveal>
+        <div class="fcard__in">
+          <div class="person">
+            <h3 class="person__name"><span data-t="bride"></span> <small data-t="brideTitle"></small></h3>
+            <p class="person__rel">Daughter of</p>
+            <p class="person__parents" data-t="brideParents"></p>
+            <span class="person__rule" aria-hidden="true"></span>
+            <p class="person__addr" data-t="brideAddress"></p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -295,7 +312,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<script src="js/config.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>
