@@ -56,7 +56,7 @@
       w: 1116, h: 2000, seal: [570, 975, 196], cord: 8,
       tip: [556.9, 981.3], tl: [-27.5, 0], tr: [1135.6, 0],
       glowTop: [[556.9, 963.6], [-17.0, 0], [1125.2, 0]],
-      seams: [[[553, 879], [-10.0, 2000]], [[553, 879], [1171.9, 2000]]]
+      seams: [[[556.9, 963.6], [241.1, 1500], [-10.0, 2000]], [[556.9, 963.6], [896, 1500], [1171.9, 2000]]]
     },
     landscape: {
       w: 2000, h: 1116, seal: [998, 564, 106], cord: 13,
@@ -104,7 +104,7 @@
     var g = E.glowTop.map(P);
     seamPath(top, "M" + g[0] + "L" + g[1]);
     seamPath(top, "M" + g[0] + "L" + g[2]);
-    E.seams.forEach(function (sm) { seamPath(base, "M" + P(sm[0]) + "L" + P(sm[1])); });
+    E.seams.forEach(function (sm) { seamPath(base, "M" + sm.map(P).join("L")); });
   }
   layoutEnvelope();
   window.addEventListener("resize", layoutEnvelope);
