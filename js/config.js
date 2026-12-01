@@ -1,0 +1,40 @@
+/* ============================================================
+   ALL TEXT & SETTINGS — edit this file only.
+   ============================================================ */
+window.INVITE = {
+  groom: "Loheswaran",
+  bride: "Sangetaa",
+  brideTitle: "M.Ed.",
+  monogram: ["L", "S"],
+
+  groomParents: "Son of Mr. Ganesan & Mrs. Lee Siew Chen",
+  brideParents: "Daughter of Late Mr. Subramaniam & Mrs. Meenachi",
+
+  eventTitle: "Wedding Reception",
+  // Used for the countdown later. Malaysia time (+08:00).
+  dateISO: "2026-12-13T19:31:00+08:00",
+  dateShort: "13 · 12 · 2026",
+  dayName: "Sunday",
+  month: "December",
+  day: "13",
+  year: "2026",
+  time: "7:31 PM",
+
+  venue: "Community Hall, Sungai Pelek",
+  venueNote: "Behind Sri Athisaya Vinayagar Temple",
+
+  contacts: [
+    { label: "Groom", name: "Mr Barathan", phone: "018-8742833" },
+    { label: "Bride", name: "Mr Linngesh", phone: "011-33552742" }
+  ],
+
+  // Envelope cover
+  coverTop: "You are cordially invited",
+  coverSub: "to the wedding reception of",
+  tapHint: "Tap the seal to open",
+
+  // Background music (optional). Put an mp3 in assets/music/ and set the path,
+  // e.g. "assets/music/song.mp3". It starts when the guest opens the envelope.
+  music: "",
+  musicStart: 0
+};

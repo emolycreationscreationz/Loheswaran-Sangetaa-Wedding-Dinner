@@ -1,0 +1,109 @@
+(function () {
+  "use strict";
+  var C = window.INVITE || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- fill text from config ---------- */
+  $$("[data-t]").forEach(function (el) {
+    var v = C[el.getAttribute("data-t")];
+    if (v != null) el.textContent = v;
+  });
+  var mono = C.monogram || [];
+  var monoText = $$(".seal__mono text");
+  if (mono[0]) { monoText[0].textContent = monoText[1].textContent = mono[0]; }
+  if (mono[1]) { monoText[3].textContent = monoText[4].textContent = mono[1]; }
+
+  /* ---------- personalised guest name: ?to=Name ---------- */
+  try {
+    var to = new URLSearchParams(location.search).get("to");
+    if (to) {
+      var g = $("#guest");
+      g.textContent = "Specially for";
+      var b = document.createElement("b");
+      b.textContent = to.slice(0, 60);
+      g.appendChild(b);
+      g.hidden = false;
+    }
+  } catch (e) {}
+
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cover = $("#cover");
+  var main = $("#main");
+  var seal = $("#seal");
+  var sparksBox = $("#sparks");
+
+  /* ---------- golden sparks from the centre ---------- */
+  function sparks(n) {
+    if (reduce) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("span");
+      var a = Math.random() * Math.PI * 2;
+      var dist = (0.25 + Math.random() * 0.6) * Math.max(w, h);
+      s.className = "spark";
+      s.style.setProperty("--x", Math.cos(a) * dist + "px");
+      s.style.setProperty("--y", Math.sin(a) * dist + "px");
+      s.style.setProperty("--d", (1.2 + Math.random() * 1.4) + "s");
+      s.style.setProperty("--delay", (Math.random() * .6) + "s");
+      var sz = 2 + Math.random() * 4;
+      s.style.width = s.style.height = sz + "px";
+      sparksBox.appendChild(s);
+    }
+    setTimeout(function () { sparksBox.innerHTML = ""; }, 3500);
+  }
+
+  /* ---------- music ---------- */
+  var audio = $("#bgm");
+  var mBtn = $("#musicBtn");
+  function startMusic() {
+    if (!C.music) return;
+    if (!audio.src) audio.src = C.music;
+    try { audio.currentTime = C.musicStart || 0; } catch (e) {}
+    var p = audio.play();
+    mBtn.hidden = false;
+    setMusicUI(true);
+    if (p && p.catch) p.catch(function () { setMusicUI(false); });
+  }
+  function setMusicUI(on) {
+    mBtn.classList.toggle("is-playing", on);
+    mBtn.classList.toggle("is-paused", !on);
+    mBtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
+  }
+  mBtn.addEventListener("click", function () {
+    if (audio.paused) { audio.play(); setMusicUI(true); } else { audio.pause(); setMusicUI(false); }
+  });
+
+  /* ---------- opening sequence ---------- */
+  var timers = [];
+  function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
+
+  function open() {
+    if (cover.classList.contains("is-pressed")) return;
+    startMusic();
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+    cover.classList.add("is-pressed");                                  // seal presses, seams glow
+    at(450, function () { cover.classList.add("is-open"); sparks(46); }); // light bursts, flaps fold back
+    at(2100, function () { cover.classList.add("is-flash"); });         // golden-white flash
+    at(3100, function () {
+      main.classList.add("is-shown");
+      main.setAttribute("aria-hidden", "false");
+      cover.classList.add("is-gone");
+      document.body.classList.remove("is-locked");
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    cover.className = "cover";
+    main.classList.remove("is-shown");
+    main.setAttribute("aria-hidden", "true");
+    document.body.classList.add("is-locked");
+    window.scrollTo(0, 0);
+  }
+
+  seal.addEventListener("click", open);
+  cover.addEventListener("click", function (e) { if (!seal.contains(e.target)) open(); });
+  $("#replay").addEventListener("click", reset);
+})();
