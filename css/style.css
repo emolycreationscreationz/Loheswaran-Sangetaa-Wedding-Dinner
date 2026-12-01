@@ -352,7 +352,43 @@ button { font: inherit; }
     linear-gradient(90deg, transparent 81.9%, rgba(70, 40, 20, .14) 82%, transparent 82.1%);
 }
 
-.yes { position: relative; z-index: 2; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+/* phones & narrow screens: photo fills the first screen, countdown card follows below */
+.yes { position: relative; z-index: 2; overflow: hidden; }
+.yes > .yesart { bottom: auto; height: 100vh; height: 100svh; min-height: 520px; }
+.yes__side { position: relative; z-index: 3; margin-top: max(100vh, 520px); margin-top: max(100svh, 520px); padding: 40px 30px 70px; }
+.yes__scroll { top: calc(max(100svh, 520px) - 64px); bottom: auto !important; }
+
+/* countdown card (reuses the vintage .details card) */
+.count { max-width: 560px; }
+.count .details__kicker span { white-space: nowrap; }
+.count__quote { margin: 14px auto 0; max-width: 22ch; font-family: "Great Vibes", var(--f-script); font-size: clamp(30px, 8vw, 42px); line-height: 1.2; color: var(--burgundy); text-wrap: balance; }
+.count__divider { display: block; width: min(240px, 70%); height: 34px; margin: 18px auto 22px; overflow: visible;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)) drop-shadow(0 2px 2px rgba(110, 70, 20, .3)); }
+.count__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2.6vw, 16px); max-width: 440px; margin: 0 auto; }
+.count__unit {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1 / 1.08;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 35%, #fbf3e0, #ecdcb8 80%, #dcc493);
+  box-shadow: inset 0 2px 8px rgba(110, 70, 25, .28), 0 0 0 1.5px #c9a24a, 0 0 0 4px #f3e6c8, 0 0 0 5px rgba(150, 110, 50, .6), 0 6px 14px rgba(90, 50, 15, .25);
+}
+.count__num { font-family: var(--f-caps); font-weight: 600; font-size: clamp(24px, 7.4vw, 40px); line-height: 1; color: var(--burgundy);
+  text-shadow: 0 1px 0 rgba(255, 250, 235, .8); font-variant-numeric: tabular-nums; }
+.count__num.tick { animation: tick .5s ease; }
+@keyframes tick { 0% { transform: translateY(-4px); opacity: .3; } 100% { transform: none; opacity: 1; } }
+.count__lbl { margin-top: 6px; font-family: var(--f-caps); font-size: clamp(8.5px, 2.3vw, 11px); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.count__done { margin-top: 6px; font-family: "Great Vibes", var(--f-script); font-size: clamp(30px, 8vw, 40px); color: var(--burgundy); }
+.count__until { margin-top: 22px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-dk); }
+
+/* wide screens: photo on the left, countdown on the right */
+@media (min-aspect-ratio: 6/5) and (min-width: 900px) {
+  .yes { height: 100vh; height: 100svh; min-height: 560px; }
+  .yes > .yesart { height: auto; bottom: 0; }
+  .yesart__photo { left: 30%; }
+  .yes__side { position: absolute; top: 0; bottom: 0; left: 50%; right: 4vw; margin: 0; padding: 6vh 0;
+    display: flex; align-items: center; justify-content: center; }
+  .yes__side .count { width: 100%; }
+  .yes__scroll { display: none !important; }
+}
 body.is-revealed .yesart__photo { transform: translateX(-50%) scale(1); }
 .yes__scroll {
   position: absolute; left: 0; right: 0; bottom: 3.5%; z-index: 2;
@@ -616,6 +652,7 @@ body.is-revealed .bg { transform: scale(1); }
   .spark, .mote, .falling { display: none; }
   .yesart__fx::before, .yes__scroll span { animation: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .count__num.tick { animation: none; }
   .cover__sheen { animation: none; }
   .bg { transform: none; }
 }

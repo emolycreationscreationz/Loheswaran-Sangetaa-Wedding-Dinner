@@ -14,6 +14,11 @@ window.INVITE = {
   groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",
   brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang, 43900 Sepang, Selangor",
 
+  // Countdown words (shown above the countdown)
+  countKicker: "Counting down to forever",
+  countQuote: "Two souls, one heart, and a lifetime of love waiting to unfold.",
+  countDone: "Today, two hearts become one",
+
   eventTitle: "Wedding Dinner",
   // Used for the countdown later. Malaysia time (+08:00).
   dateISO: "2026-12-13T19:31:00+08:00",

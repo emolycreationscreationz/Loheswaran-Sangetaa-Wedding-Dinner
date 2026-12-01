@@ -235,6 +235,28 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- countdown ---------- */
+  (function () {
+    var target = new Date(C.dateISO).getTime(), box = $("#countdown");
+    if (!box || isNaN(target)) return;
+    var els = {}; ["d", "h", "m", "s"].forEach(function (u) { els[u] = box.querySelector('[data-u="' + u + '"]'); });
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function set(u, v) { if (els[u].textContent !== v) { els[u].textContent = v; els[u].classList.remove("tick"); void els[u].offsetWidth; els[u].classList.add("tick"); } }
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        box.hidden = true; var d = $("#countDone"); d.textContent = C.countDone || "Today is the day"; d.hidden = false;
+        clearInterval(timer); return;
+      }
+      var s = Math.floor(diff / 1000);
+      set("d", String(Math.floor(s / 86400)).padStart(2, "0"));
+      set("h", pad(Math.floor(s % 86400 / 3600)));
+      set("m", pad(Math.floor(s % 3600 / 60)));
+      set("s", pad(s % 60));
+    }
+    var timer = setInterval(tick, 1000); tick();
+  })();
+
   /* ---------- Save the date: scratch cards ---------- */
   var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   var ev = new Date(C.dateISO);

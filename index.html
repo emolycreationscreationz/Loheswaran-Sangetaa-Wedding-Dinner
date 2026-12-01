@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body class="is-locked">
 
@@ -330,6 +330,25 @@
   <!-- first page after the envelope: couple photo, vintage -->
   <section class="yes" data-gframe aria-label="We said yes to forever">
     <div class="yesart"><div class="yesart__blur"></div><div class="yesart__photo"><div class="yesart__fx"></div></div></div>
+    <div class="yes__side">
+      <div class="details count" data-reveal>
+        <svg class="details__corner details__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--br" aria-hidden="true"><use href="#corner"/></svg>
+        <p class="details__kicker"><span data-t="countKicker"></span></p>
+        <p class="count__quote" data-t="countQuote"></p>
+        <svg class="count__divider" aria-hidden="true"><use href="#dividerBold"/></svg>
+        <div class="count__grid" id="countdown" role="timer" aria-live="off">
+          <div class="count__unit"><span class="count__num" data-u="d">00</span><span class="count__lbl">Days</span></div>
+          <div class="count__unit"><span class="count__num" data-u="h">00</span><span class="count__lbl">Hours</span></div>
+          <div class="count__unit"><span class="count__num" data-u="m">00</span><span class="count__lbl">Minutes</span></div>
+          <div class="count__unit"><span class="count__num" data-u="s">00</span><span class="count__lbl">Seconds</span></div>
+        </div>
+        <p class="count__done" id="countDone" hidden></p>
+        <p class="count__until"><span data-t="eventTitle"></span> · <span data-t="dateShort"></span></p>
+      </div>
+    </div>
     <p class="yes__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
   </section>
 
@@ -485,7 +504,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=33"></script>
-<script src="js/app.js?v=33"></script>
+<script src="js/config.js?v=35"></script>
+<script src="js/app.js?v=35"></script>
 </body>
 </html>
