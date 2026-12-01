@@ -16,12 +16,14 @@ js/app.js      envelope opening sequence, music
 The envelope is a photo: `assets/images/envelope-portrait.webp` (phones) and
 `assets/images/envelope-landscape.webp` (wide screens). The printed seal was removed from both
 photos and our own `L & S` wax seal (SVG) sits on top. `js/app.js` (`ENVELOPES`) holds where the
-seal and the top flap's seams are in each photo, so the clip shapes line up at any screen size.
-If you swap a photo, update those numbers (original image pixels).
+seal, the top flap's tip/edges and the gold cords are in each photo, so everything lines up at
+any screen size. If you swap a photo, update those numbers (original image pixels).
 
-Tapping the seal (or anywhere) makes the seams glow, then only the top flap lifts smoothly
-(the seal rides up with it), warm golden light pours out of the opening, the embossed roses
-glow, and it flashes into the invitation.
+Sequence: a slow sheen glides over the velvet while waiting → tap the seal (or anywhere): the
+seal glows and a line of light runs along the gold cords → only the top flap lifts smoothly with
+the seal riding on it, warm light and rays pour out, the embossed roses catch the glow, gold dust
+drifts up → the light swells to fill the screen → the arch background settles in and the names
+rise in one by one.
 
 - Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
 - Monogram letters: `monogram` in `js/config.js`.

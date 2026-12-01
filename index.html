@@ -188,12 +188,13 @@
   <div class="env-base" aria-hidden="true">
     <p class="cover__guest" id="guest" hidden></p>
   </div>
+  <svg class="seams" id="seamsBase" aria-hidden="true"></svg>
 
   <!-- the top flap: same photo, clipped to the top triangle -->
   <div class="flap flap--top">
     <div class="flap__shadow" aria-hidden="true"><i></i></div>
     <div class="flap__face" aria-hidden="true"></div>
-    <svg class="flap__edge" aria-hidden="true"><path id="edgeTop"/></svg>
+    <svg class="flap__edge" id="seamsTop" aria-hidden="true"></svg>
 
     <button class="seal" id="seal" type="button" aria-label="Open the invitation">
       <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -213,6 +214,7 @@
     </button>
   </div>
 
+  <div class="cover__sheen" aria-hidden="true"></div>
   <div class="cover__bloom" aria-hidden="true"></div>
   <p class="cover__hint" data-t="tapHint"></p>
   <div class="sparks" id="sparks" aria-hidden="true"></div>

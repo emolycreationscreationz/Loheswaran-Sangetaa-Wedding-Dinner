@@ -34,29 +34,51 @@
   var sparksBox = $("#sparks");
 
   /* ---------- line the envelope photo up with the screen ----------
-     Points are measured in the original image pixels:
-     seal = centre + radius of the printed seal, tl/tr = where the top flap's seams meet the top edge. */
+     All points are in the original image's pixels:
+       seal = centre + radius of the seal   tip = bottom point of the top flap
+       tl/tr = where the top flap's edges leave the picture
+       seams = other gold cords that light up (each drawn from its first point outward) */
   var ENVELOPES = {
-    portrait:  { w: 286,  h: 512, seal: [143, 249, 52], tl: [0, 0],   tr: [286, 0] },
-    landscape: { w: 1376, h: 768, seal: [688, 386, 75], tl: [488, 0], tr: [890, 0] }
+    portrait: {
+      w: 1116, h: 2000, seal: [570, 975, 196], tip: [563, 950], tl: [-17, 0], tr: [1168, 0],
+      seams: [[[563, 950], [-122, 2000]], [[563, 950], [1248, 2000]]]
+    },
+    landscape: {
+      w: 2000, h: 1116, seal: [998, 564, 106], tip: [1000, 688], tl: [-45, 0], tr: [1986, 0],
+      seams: [[[780, 560], [0, 1052]], [[1220, 560], [2000, 1040]]]
+    }
   };
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function seamPath(svg, d) {
+    var p = document.createElementNS(SVGNS, "path");
+    p.setAttribute("class", "seam");
+    p.setAttribute("d", d);
+    svg.appendChild(p);
+    var len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 3000) + 2;
+    p.style.setProperty("--len", len);
+  }
   function layoutEnvelope() {
     var W = window.innerWidth, H = window.innerHeight;
     var E = W / H >= 1 ? ENVELOPES.landscape : ENVELOPES.portrait;  // same rule as the CSS media query
     var s = Math.max(W / E.w, H / E.h);                               // background-size: cover
     var ox = (W - E.w * s) / 2, oy = (H - E.h * s) / 2;               // background-position: center
-    var X = function (x) { return ox + x * s; }, Y = function (y) { return oy + y * s; };
-    var cx = X(E.seal[0]), cy = Y(E.seal[1]);
-    var tlx = X(E.tl[0]), tly = Y(E.tl[1]), trx = X(E.tr[0]), try_ = Y(E.tr[1]);
+    var P = function (pt) { return [ox + pt[0] * s, oy + pt[1] * s]; };
+    var c = P(E.seal), t = P(E.tip), tl = P(E.tl), tr = P(E.tr);
     var st = cover.style;
-    st.setProperty("--cx", cx + "px");
-    st.setProperty("--cy", cy + "px");
-    st.setProperty("--tlx", tlx + "px");
-    st.setProperty("--tly", tly + "px");
-    st.setProperty("--trx", trx + "px");
-    st.setProperty("--try", try_ + "px");
+    st.setProperty("--cx", c[0] + "px");
+    st.setProperty("--cy", c[1] + "px");
+    st.setProperty("--tx", t[0] + "px");
+    st.setProperty("--ty", t[1] + "px");
+    st.setProperty("--tlx", tl[0] + "px");
+    st.setProperty("--tly", tl[1] + "px");
+    st.setProperty("--trx", tr[0] + "px");
+    st.setProperty("--try", tr[1] + "px");
     st.setProperty("--seal-d", E.seal[2] * 2 * s * 1.3 + "px");       // the SVG wax fills ~83% of its box
-    $("#edgeTop").setAttribute("d", "M" + tlx + " " + tly + "L" + cx + " " + cy + "L" + trx + " " + try_);
+    var top = $("#seamsTop"), base = $("#seamsBase");
+    top.innerHTML = ""; base.innerHTML = "";
+    seamPath(top, "M" + t + "L" + tl);
+    seamPath(top, "M" + t + "L" + tr);
+    E.seams.forEach(function (sm) { seamPath(base, "M" + P(sm[0]) + "L" + P(sm[1])); });
   }
   layoutEnvelope();
   window.addEventListener("resize", layoutEnvelope);
@@ -78,7 +100,7 @@
       s.style.width = s.style.height = sz + "px";
       sparksBox.appendChild(s);
     }
-    setTimeout(function () { sparksBox.innerHTML = ""; }, 5000);
+    
   }
 
   /* ---------- falling flowers over the background ---------- */
@@ -119,6 +141,19 @@
     fallTimer = setInterval(function () { if (!document.hidden) dropOne(); }, 650);
   }
 
+  function motes(n) {
+    if (reduce) return;
+    for (var i = 0; i < n; i++) {
+      var m = document.createElement("span");
+      m.className = "mote";
+      m.style.setProperty("--x", (Math.random() - .5) * 260 + "px");
+      m.style.setProperty("--y", -(120 + Math.random() * 380) + "px");
+      m.style.setProperty("--d", (3 + Math.random() * 2.5) + "s");
+      m.style.setProperty("--delay", (Math.random() * 2) + "s");
+      sparksBox.appendChild(m);
+    }
+  }
+
   /* ---------- music ---------- */
   var audio = $("#bgm");
   var mBtn = $("#musicBtn");
@@ -148,14 +183,15 @@
     if (cover.classList.contains("is-pressed")) return;
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    cover.classList.add("is-pressed");                                  // seal presses, seams glow
-    at(450, function () { cover.classList.add("is-open"); });             // top flap lifts, light pours out
-    at(1300, function () { sparks(26); });
-    at(3300, function () { cover.classList.add("is-flash"); });         // golden-white flash
-    at(4700, function () {
+    cover.classList.add("is-pressed");                             // seal glows, light runs along the cords
+    at(900, function () { cover.classList.add("is-open"); });      // top flap lifts, warm light pours out
+    at(1500, function () { sparks(22); motes(36); });
+    at(3600, function () { cover.classList.add("is-flash"); });    // light swells to fill the screen
+    at(5000, function () {
+      document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
-      startFalling();
       main.setAttribute("aria-hidden", "false");
+      startFalling();
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
       window.scrollTo(0, 0);
@@ -165,6 +201,8 @@
   function reset() {
     timers.forEach(clearTimeout); timers = [];
     cover.className = "cover";
+    sparksBox.innerHTML = "";
+    document.body.classList.remove("is-revealed");
     main.classList.remove("is-shown");
     main.setAttribute("aria-hidden", "true");
     document.body.classList.add("is-locked");
