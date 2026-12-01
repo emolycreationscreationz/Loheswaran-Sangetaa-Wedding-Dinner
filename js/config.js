@@ -14,7 +14,7 @@ window.INVITE = {
   groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",
   brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang, 43900 Sepang, Selangor",
 
-  eventTitle: "Wedding Reception",
+  eventTitle: "Wedding Dinner",
   // Used for the countdown later. Malaysia time (+08:00).
   dateISO: "2026-12-13T19:31:00+08:00",
   dateShort: "13 · 12 · 2026",
@@ -26,6 +26,11 @@ window.INVITE = {
 
   venue: "Community Hall, Sungai Pelek",
   venueNote: "Behind Sri Athisaya Vinayagar Temple",
+  // What Google Maps / Waze search for. Replace with an exact pin link if you have one.
+  mapQuery: "Community Hall Sungai Pelek, Sri Athisaya Vinayagar Temple, Sungai Pelek, Selangor",
+  mapsUrl: "",   // optional: paste a Google Maps share link to override mapQuery
+  wazeUrl: "",   // optional: paste a Waze share link to override mapQuery
+  durationHours: 4,   // for "Save to Calendar"
 
   contacts: [
     { label: "Groom", name: "Mr Barathan", phone: "018-8742833" },

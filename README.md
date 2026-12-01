@@ -41,6 +41,16 @@ a crown: stacked on phones, side by side with the L & S crest between them on de
 Text comes from `js/config.js` (`groomParents`, `brideParents`, `groomAddress`, `brideAddress`,
 `familyTitle`). Sections fade up as they scroll into view (`data-reveal`).
 
+## Wedding Dinner page: scratch date + venue
+
+The arch page shows "Wedding Dinner" and the names, then a "Save the Date" card: guests rub gold
+scratch-off foils to reveal the day, month, year and time (keyboard: focus a foil and press Enter).
+When all are revealed the full date appears with a shower of petals. Values come from
+`js/config.js` (`day`, `year`, `time`, `dateISO` for the month).
+
+Venue card: name + note from config, with **Google Maps**, **Waze** and **Save to Calendar** buttons.
+They search for `mapQuery`; paste exact share links into `mapsUrl` / `wazeUrl` to pin the exact spot.
+
 ## Vintage gold page frame
 
 Every page after the envelope (marked `data-gframe` in `index.html`) gets an ornate embossed gold

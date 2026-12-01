@@ -235,6 +235,94 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- Save the date: scratch cards ---------- */
+  var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  var ev = new Date(C.dateISO);
+  $$('[data-t="monthShort"]').forEach(function (el) { el.textContent = C.monthShort || MONTHS[(+C.dateISO.slice(5, 7)) - 1]; });
+  var scratches = $$("[data-scratch]");
+  function foilPaint(cv) {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!r.width) return;
+    var W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (cv.dataset.painted && cv.width === W && cv.height === H) return;   // keep scratch progress (e.g. mobile URL bar resize)
+    cv.width = W; cv.height = H; cv.dataset.painted = "1";
+    var x = cv.getContext("2d", { willReadFrequently: true }), w = cv.width, h = cv.height;
+    x.globalCompositeOperation = "source-over";
+    var g = x.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#f7e2a2"); g.addColorStop(.3, "#d4a649"); g.addColorStop(.5, "#fbeab0");
+    g.addColorStop(.72, "#c18d34"); g.addColorStop(1, "#ecd08a");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (var i = 0; i < w * h / 90; i++) {           // glitter
+      x.fillStyle = Math.random() < .5 ? "rgba(255,250,225,.55)" : "rgba(120,80,20,.25)";
+      x.fillRect(Math.random() * w, Math.random() * h, dpr, dpr);
+    }
+    x.strokeStyle = "rgba(255,248,220,.7)"; x.lineWidth = 1.2 * dpr;
+    var rr = Math.min(w, h) / 2 - 7 * dpr;
+    x.beginPath();
+    if (w > h * 1.5) { x.roundRect ? x.roundRect(7 * dpr, 7 * dpr, w - 14 * dpr, h - 14 * dpr, h) : x.rect(7 * dpr, 7 * dpr, w - 14 * dpr, h - 14 * dpr); }
+    else x.arc(w / 2, h / 2, rr, 0, Math.PI * 2);
+    x.stroke();
+    x.fillStyle = "rgba(110,70,15,.75)"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = "600 " + Math.round(Math.min(w, h) * .13) + "px Cinzel, serif";
+    x.fillText("SCRATCH", w / 2, h / 2);
+  }
+  function revealed(fig) {
+    if (fig.classList.contains("is-revealed")) return;
+    fig.classList.add("is-revealed");
+    var disc = fig.querySelector(".scratch__disc");
+    if (!reduce) for (var i = 0; i < 14; i++) {
+      var s = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 50;
+      s.className = "scratch-spark"; s.style.setProperty("--x", Math.cos(a) * d + "px"); s.style.setProperty("--y", Math.sin(a) * d + "px");
+      fig.style.position = "relative"; fig.appendChild(s); setTimeout(function (n) { n.remove(); }, 1000, s);
+    }
+    if (scratches.every(function (f) { return f.classList.contains("is-revealed"); })) {
+      var full = $("#dateFull");
+      full.textContent = (C.dayName ? C.dayName + ", " : "") + C.day + " " + C.month + " " + C.year + "  ·  " + C.time;
+      full.classList.add("is-in");
+      if (typeof dropOne === "function") for (var k = 0; k < 18; k++) setTimeout(dropOne, k * 60);
+    }
+  }
+  scratches.forEach(function (fig) {
+    var cv = fig.querySelector(".scratch__foil"), x = cv.getContext("2d", { willReadFrequently: true }), down = false, last = null, moves = 0;
+    function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+    function cleared() {
+      var d = x.getImageData(0, 0, cv.width, cv.height).data, n = 0, t = 0;
+      for (var i = 3; i < d.length; i += 4 * 16) { t++; if (d[i] < 40) n++; }
+      return n / t;
+    }
+    function scratchTo(p) {
+      x.globalCompositeOperation = "destination-out";
+      x.lineCap = x.lineJoin = "round"; x.lineWidth = Math.min(cv.width, cv.height) * .28;
+      x.beginPath(); x.moveTo(last ? last[0] : p[0], last ? last[1] : p[1]); x.lineTo(p[0], p[1]); x.stroke();
+      last = p;
+      if (++moves % 6 === 0 && cleared() > .5) revealed(fig);
+    }
+    // listen on the whole figure so a swipe that starts just outside the circle still scratches
+    fig.addEventListener("pointerdown", function (e) {
+      if (fig.classList.contains("is-revealed")) return;
+      down = true; last = null; fig.setPointerCapture(e.pointerId); scratchTo(pt(e)); e.preventDefault();
+    });
+    fig.addEventListener("pointermove", function (e) { if (down) scratchTo(pt(e)); });
+    ["pointerup", "pointercancel"].forEach(function (t) { fig.addEventListener(t, function () { if (!down) return; down = false; if (cleared() > .5) revealed(fig); }); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); revealed(fig); } });
+    fig.tabIndex = 0; fig.setAttribute("aria-label", fig.querySelector("figcaption").textContent + ": scratch to reveal (or press Enter)");
+  });
+  function paintAll() { scratches.forEach(function (f) { if (!f.classList.contains("is-revealed")) foilPaint(f.querySelector(".scratch__foil")); }); }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(paintAll);
+  var rzT; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(paintAll, 200); });
+
+  /* ---------- venue + calendar links ---------- */
+  var q = encodeURIComponent(C.mapQuery || C.venue);
+  $("#lnkMaps").href = C.mapsUrl || "https://www.google.com/maps/search/?api=1&query=" + q;
+  $("#lnkWaze").href = C.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes";
+  function gcal(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+  var end = new Date(ev.getTime() + (C.durationHours || 4) * 3600e3);
+  $("#lnkCal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent((C.eventTitle || "Wedding Dinner") + " · " + C.groom + " & " + C.bride) +
+    "&dates=" + gcal(ev) + "/" + gcal(end) +
+    "&location=" + encodeURIComponent(C.venue + (C.venueNote ? " (" + C.venueNote + ")" : "")) +
+    "&details=" + encodeURIComponent("We would be honoured by your presence.");
+
   /* ---------- gentle reveal as sections scroll into view ---------- */
   var revealEls = $$("[data-reveal]");
   if (reduce || !("IntersectionObserver" in window)) {
