@@ -230,7 +230,7 @@
     at(900, function () { cover.classList.add("is-open"); });      // top flap lifts, warm light pours out
     at(1500, function () { motes(30); });
     at(3500, function () { cover.classList.add("is-through"); });  // envelope falls away, we move into the painting
-    at(5300, function () {
+    at(4900, function () {
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
@@ -238,7 +238,7 @@
       document.body.classList.remove("is-locked");
       window.scrollTo(0, 0);
     });
-    at(6600, function () { cover.classList.add("is-gone"); });  // only after the page underneath is fully shown
+    at(5150, function () { cover.classList.add("is-gone"); });  // cross-fade: same photo underneath, countdown fades in
   }
 
   function reset() {

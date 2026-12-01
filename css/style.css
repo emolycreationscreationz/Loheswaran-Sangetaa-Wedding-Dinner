@@ -242,7 +242,7 @@ button { font: inherit; }
 .cover.is-through .cover__sheen,
 .cover.is-through .cover__grain { opacity: 0; transition: opacity 1.2s ease; }
 .cover.is-through .cover__age { opacity: 0; transition-delay: .4s; }
-.cover.is-gone { transition-duration: .6s; }
+.cover.is-gone { transition-duration: .9s; }
 
 /* sparks */
 .sparks { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -488,7 +488,7 @@ body.is-revealed .yesart__photo { transform: translateX(-50%) scale(1); }
 .family__panel[data-reveal] { transform: translateY(40px) scale(.98); }
 
 /* =================== MAIN · HERO =================== */
-.main { position: relative; z-index: 2; min-height: 100vh; opacity: 0; transition: opacity 1.2s ease; }
+.main { position: relative; z-index: 2; min-height: 100vh; opacity: 0; transition: opacity .25s ease; }
 .main.is-shown { opacity: 1; }
 body.is-revealed .bg { transform: scale(1); }
 .hero__text > *, .hero__scroll { opacity: 0; transform: translateY(16px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
