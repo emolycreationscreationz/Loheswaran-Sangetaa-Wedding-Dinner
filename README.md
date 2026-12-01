@@ -60,6 +60,14 @@ frame: filigree rose corners, a lace edge with beading, and a centre crest top a
 `js/app.js`; artwork is the `gfCorner` / `gfCrest` symbols in `index.html`; size via `--k` in CSS.
 Add `data-gframe` to any new section to give it the frame.
 
+## Loading speed
+
+The envelope appears instantly as a tiny blurred preview (inlined in `css/style.css`), then the
+photo loads: phones/laptops get `envelope-velvet-*-sm.webp`, upright tablets and very large screens
+the full-size files. Images for the inner pages are only fetched once the envelope photo has loaded
+(or the seal is tapped), so they don't slow the first screen. If you replace an envelope photo,
+regenerate the `-sm` version too.
+
 ## Updating images (important)
 
 `assets/*` is cached by browsers for 7 days (see `netlify.toml`). When you replace an image,

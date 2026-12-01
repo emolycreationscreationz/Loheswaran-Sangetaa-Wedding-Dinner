@@ -201,12 +201,29 @@
     if (audio.paused) { audio.play(); setMusicUI(true); } else { audio.pause(); setMusicUI(false); }
   });
 
+  /* ---------- load inner pages after the envelope ---------- */
+  var assetsOn = false;
+  function releaseAssets() {
+    if (assetsOn) return; assetsOn = true;
+    document.body.classList.add("assets");
+    requestAnimationFrame(function () { if (typeof paintAll === "function") paintAll(); });
+  }
+  (function () {
+    var m = getComputedStyle($(".env-base")).getPropertyValue("--env-img").match(/url\(["']?([^"')]+)/);
+    if (!m) return releaseAssets();
+    var img = new Image();
+    img.onload = img.onerror = function () { setTimeout(releaseAssets, 300); };
+    img.src = m[1];
+    setTimeout(releaseAssets, 2500);
+  })();
+
   /* ---------- opening sequence ---------- */
   var timers = [];
   function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
 
   function open() {
     if (cover.classList.contains("is-pressed")) return;
+    releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     cover.classList.add("is-pressed");                             // seal glows, light runs along the cords

@@ -86,8 +86,18 @@ button { font: inherit; }
 @keyframes rays { to { transform: rotate(360deg); } }
 
 /* envelope photo */
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {   /* tablets upright: full-size photo */
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-portrait.webp") !important; }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 1700px) {  /* very large screens: full-size photo */
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-landscape.webp") !important; }
+}
 .env-base, .flap__face {
-  background: #2c0d0d var(--env-img, url("../assets/images/envelope-velvet-portrait.webp")) no-repeat;
+  --env-img: url("../assets/images/envelope-velvet-portrait-sm.webp");
+  --env-ph: url("data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBQCdASoYACsAPtFWpk2oJCOiKrgMAQAaCWMAvVgLLUqDLstpK9I2/O4R5rOugRIOrSXeKhw/AAD+3SuF+7cNkF5OS4xqHY25tb+6T9T4RHw4OokEMe/4clK9qdaLYoXIQ4WxA1DYDFjz/wm93yelYHUCC/2l3wJkSOSwIHDq/RjtNN9/dlcHcZmPKql2qhRtNUAA");
+  background-color: #2c0d0d;
+  background-image: var(--env-img), var(--env-ph);   /* tiny blurred preview shows instantly underneath */
+  background-repeat: no-repeat;
   background-size: var(--bg-size, cover);
   background-position: var(--bg-pos, center);
 }
@@ -96,7 +106,7 @@ button { font: inherit; }
   clip-path: polygon(0 0, var(--tlx, 0) var(--tly, 0), var(--tx) var(--ty), var(--trx, 100%) var(--try, 0), 100% 0, 100% 100%, 0 100%);
 }
 @media (min-aspect-ratio: 1/1) {
-  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-landscape.webp"); }
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-landscape-sm.webp"); --env-ph: url("data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBACdASooABYAPtFWpU4oJCMiKrgMAQAaCWdo/FXWh0Ft/NUwbBmO0ZjAAAD+8N3Cjm7kDxunT9PiQH64V1BKqLibkQj9cbUwC5q/EViN3p1NYsui4G6nYV6+tF3ar4DrdGbHg57isyAA"); }
 }
 .env-base::after, .flap__face::after { /* warm light that hits the envelope while opening */
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -248,6 +258,10 @@ button { font: inherit; }
   15% { opacity: 1; }
   100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
 }
+
+/* inner pages wait until the envelope has loaded (or the seal is tapped) */
+body:not(.assets) .main, body:not(.assets) .bg { display: none; }
+body:not(.assets) .yesart__photo, body:not(.assets) .yesart__blur { background-image: none !important; }
 
 /* =================== BACKGROUND + FALLING FLOWERS =================== */
 .bg {
