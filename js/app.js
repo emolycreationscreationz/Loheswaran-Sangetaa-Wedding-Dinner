@@ -33,6 +33,34 @@
   var seal = $("#seal");
   var sparksBox = $("#sparks");
 
+  /* ---------- line the envelope photo up with the screen ----------
+     Points are measured in the original image pixels:
+     seal = centre + radius of the printed seal, tl/tr = where the top flap's seams meet the top edge. */
+  var ENVELOPES = {
+    portrait:  { w: 286,  h: 512, seal: [143, 249, 52], tl: [0, 0],   tr: [286, 0] },
+    landscape: { w: 1376, h: 768, seal: [688, 386, 75], tl: [488, 0], tr: [890, 0] }
+  };
+  function layoutEnvelope() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var E = W / H >= 1 ? ENVELOPES.landscape : ENVELOPES.portrait;  // same rule as the CSS media query
+    var s = Math.max(W / E.w, H / E.h);                               // background-size: cover
+    var ox = (W - E.w * s) / 2, oy = (H - E.h * s) / 2;               // background-position: center
+    var X = function (x) { return ox + x * s; }, Y = function (y) { return oy + y * s; };
+    var cx = X(E.seal[0]), cy = Y(E.seal[1]);
+    var tlx = X(E.tl[0]), tly = Y(E.tl[1]), trx = X(E.tr[0]), try_ = Y(E.tr[1]);
+    var st = cover.style;
+    st.setProperty("--cx", cx + "px");
+    st.setProperty("--cy", cy + "px");
+    st.setProperty("--tlx", tlx + "px");
+    st.setProperty("--tly", tly + "px");
+    st.setProperty("--trx", trx + "px");
+    st.setProperty("--try", try_ + "px");
+    st.setProperty("--seal-d", E.seal[2] * 2 * s * 1.3 + "px");       // the SVG wax fills ~83% of its box
+    $("#edgeTop").setAttribute("d", "M" + tlx + " " + tly + "L" + cx + " " + cy + "L" + trx + " " + try_);
+  }
+  layoutEnvelope();
+  window.addEventListener("resize", layoutEnvelope);
+
   /* ---------- golden sparks from the centre ---------- */
   function sparks(n) {
     if (reduce) return;

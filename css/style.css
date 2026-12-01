@@ -19,7 +19,9 @@
   --f-caps: "Cinzel", serif;
   --f-serif: "Cormorant Garamond", Georgia, serif;
 
-  --cy: 47%;                     /* where the four flaps meet */
+  --cx: 50%;                     /* where the seams meet (set from the photo by app.js) */
+  --cy: 47%;
+  --seal-d: min(32vw, 150px);
   --open: 2.6s;
   --ease: cubic-bezier(.45, .05, .2, 1);
 }
@@ -42,7 +44,7 @@ button { font: inherit; }
   position: fixed; inset: 0; z-index: 50;
   overflow: hidden;
   perspective: 1100px;
-  perspective-origin: 50% var(--cy);
+  perspective-origin: var(--cx) var(--cy);
   background: #1a0806;
   transition: opacity 1.1s ease, visibility 1.1s;
 }
@@ -51,7 +53,7 @@ button { font: inherit; }
 /* behind the flaps */
 .cover__inside {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at 50% var(--cy), #fffbea 0%, #ffe3a0 9%, #e9a85a 24%, #9b4f28 46%, #3b150e 72%, #1a0806 100%);
+  background: radial-gradient(circle at var(--cx) var(--cy), #fffbea 0%, #ffe3a0 9%, #e9a85a 24%, #9b4f28 46%, #3b150e 72%, #1a0806 100%);
   opacity: 0;
   transition: opacity 1.2s ease;
 }
@@ -71,62 +73,50 @@ button { font: inherit; }
   transition: transform 1.4s cubic-bezier(.5, 0, .3, 1), opacity .6s ease;
 }
 
-/* flaps */
-.flap {
+/* envelope photo */
+.env-base, .flap__face {
+  background: #2c0d0d var(--env-img, url("../assets/images/envelope-portrait.webp")) center / cover no-repeat;
+}
+.env-base {
   position: absolute; inset: 0;
-  transition: transform var(--open) var(--ease);
-  will-change: transform;
+  clip-path: polygon(0 0, var(--tlx, 0) var(--tly, 0), var(--cx) var(--cy), var(--trx, 100%) var(--try, 0), 100% 0, 100% 100%, 0 100%);
 }
-.flap__face {
-  position: absolute; inset: 0;
-  background-color: var(--cocoa-2);
+@media (min-aspect-ratio: 1/1) {
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-landscape.webp"); }
 }
-.flap__face::before { /* leather/velvet sheen */
+.env-base::after, .flap__face::after { /* warm light that hits the envelope while opening */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 50% var(--cy), rgba(120, 50, 40, .35) 0%, rgba(0, 0, 0, 0) 55%);
+  opacity: 0; transition: opacity 2.2s ease .5s;
 }
-.flap__face::after { /* warm light that hits the flap while opening */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 50% var(--cy), rgba(255, 214, 140, .85) 0%, rgba(230, 150, 80, .45) 30%, rgba(120, 50, 20, 0) 70%);
-  opacity: 0; transition: opacity 1.2s ease;
-  mix-blend-mode: screen;
+.env-base::after { /* colour-dodge makes the embossed roses glow gold */
+  background: radial-gradient(circle at var(--cx) var(--cy), rgba(255, 200, 120, .95) 0%, rgba(230, 150, 70, .55) 22%, rgba(170, 90, 40, .22) 48%, rgba(120, 60, 30, 0) 75%);
+  mix-blend-mode: color-dodge;
 }
-.flap__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-.flap--left   { transform-origin: 0 50%; }
-.flap--right  { transform-origin: 100% 50%; }
-.flap--bottom { transform-origin: 50% 100%; }
-.flap--top    { transform-origin: 50% 0; }
-
-.flap__shadow { position: absolute; inset: 0; filter: blur(7px); pointer-events: none; }
-.flap__shadow i { position: absolute; inset: 0; background: rgba(0, 0, 0, .55);
-  clip-path: polygon(0 0, 100% 0, 50% calc(var(--cy) + 10px)); transform: translateY(6px); }
-.flap--left .flap__face   { clip-path: polygon(0 0, 52% var(--cy), 0 100%); background: linear-gradient(90deg, #321210, #45191a 80%); }
-.flap--right .flap__face  { clip-path: polygon(100% 0, 48% var(--cy), 100% 100%); background: linear-gradient(270deg, #2e110f, #40171a 80%); }
-.flap--bottom .flap__face { clip-path: polygon(0 100%, 50% var(--cy), 100% 100%); background: linear-gradient(0deg, #2a0f0d, #3a1614 85%); }
-.flap--top .flap__face    { clip-path: polygon(0 0, 100% 0, 50% var(--cy)); background: linear-gradient(180deg, #33130f, #45191a 90%); }
-.flap--top { transform: rotateX(0deg) translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flap--top .flap__face::after { /* the lifted flap turns a warm rose-tan in the light */
+.flap { position: absolute; inset: 0; transition: transform var(--open) var(--ease); will-change: transform; }
+.flap--top {
+  transform-origin: 50% var(--tly, 0);
+  transform: rotateX(0deg) translateZ(0);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.flap__face { position: absolute; inset: 0; clip-path: polygon(var(--tlx, 0) var(--tly, 0), var(--trx, 100%) var(--try, 0), var(--cx) var(--cy)); }
+.flap__face::after { /* the lifted flap turns a warm rose-tan in the light */
   background: linear-gradient(180deg, rgba(190, 120, 95, .35) 0%, rgba(235, 170, 120, .75) 70%, rgba(255, 215, 150, .95) 100%);
-  mix-blend-mode: screen; }
+  mix-blend-mode: screen; transition-delay: 0s;
+}
+.flap__shadow { position: absolute; inset: 0; filter: blur(7px); pointer-events: none; }
+.flap__shadow i { position: absolute; inset: 0; background: rgba(0, 0, 0, .6);
+  clip-path: polygon(var(--tlx, 0) var(--tly, 0), var(--trx, 100%) var(--try, 0), var(--cx) calc(var(--cy) + 10px)); transform: translateY(6px); }
 
-/* embossed roses: shadow + highlight + base, plus a gold layer that lights up */
-.emb { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.emb--dark  { stroke: rgba(0, 0, 0, .55); stroke-width: 2.4; transform: translate(1.2px, 1.6px); }
-.emb--light { stroke: rgba(255, 196, 170, .16); stroke-width: 1.6; transform: translate(-.9px, -1.1px); }
-.emb--base  { stroke: #4f1f1b; stroke-width: 1.5; }
-.emb--gold  { stroke: #ffd98c; stroke-width: 1.4; opacity: 0; transition: opacity 1.3s ease;
-  filter: drop-shadow(0 0 2px rgba(255, 210, 120, .9)) drop-shadow(0 0 6px rgba(255, 180, 80, .6)); }
-
-/* gold seam lines */
+/* glowing seam along the top flap */
 .flap__edge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.flap__edge path { fill: none; stroke: var(--gold); stroke-width: 1.3; vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 1px rgba(255, 220, 150, .6)); transition: stroke .8s ease, filter .8s ease; }
+.flap__edge path { fill: none; stroke: #ffe7b0; stroke-width: 2; opacity: 0;
+  filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 8px rgba(255, 190, 90, .8)); transition: opacity .6s ease; }
 
 /* wax seal (rides on the top flap) */
 .seal {
   position: absolute; left: 50%; top: var(--cy);
-  width: min(32vw, 34vh, 150px); aspect-ratio: 1;
+  width: var(--seal-d); aspect-ratio: 1;
   transform: translate(-50%, -50%);
   padding: 0; border: 0; background: none; cursor: pointer;
   border-radius: 50%;
@@ -146,10 +136,11 @@ button { font: inherit; }
 @keyframes halo { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 
 .cover__hint {
-  position: absolute; left: 0; right: 0; top: calc(var(--cy) + min(16vw, 17vh, 75px) + 26px);
+  position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--seal-d) / 2 + 22px);
   text-align: center; pointer-events: none;
   font-family: var(--f-caps); font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
-  color: rgba(243, 220, 164, .85);
+  color: rgba(243, 220, 164, .95);
+  text-shadow: 0 0 6px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .7);
   animation: hint 2.6s ease-in-out infinite;
   transition: opacity .5s ease;
 }
@@ -174,20 +165,18 @@ button { font: inherit; }
 .cover.is-pressed .seal { animation: press .45s ease forwards; }
 .cover.is-pressed .seal::after { display: none; }
 .cover.is-pressed .cover__hint { opacity: 0; animation: none; }
-.cover.is-pressed .flap__edge path { stroke: #ffe7b0; filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 8px rgba(255, 190, 90, .8)); }
+.cover.is-pressed .flap__edge path { opacity: 1; }
+
 @keyframes press { 0% { transform: translate(-50%, -50%) scale(1); } 45% { transform: translate(-50%, -50%) scale(.9); } 100% { transform: translate(-50%, -50%) scale(1); } }
 
 /* 2. light pours out, flaps fold back, roses turn gold */
 .cover.is-open .cover__inside { opacity: 1; transition-duration: 2s; }
 .cover.is-open .cover__glow { opacity: 1; transform: scale(3.2); transition: transform 2.6s var(--ease), opacity 1.2s ease; }
-.cover.is-open .flap__face::after { opacity: 1; }
-.cover.is-open .emb--gold { opacity: 1; }
+.cover.is-open .flap__face::after { opacity: 1; transition-duration: 1.6s; }
 .cover.is-open .cover__grain { opacity: .08; }
 .cover.is-open .flap--top    { transform: rotateX(52deg) translateZ(0); }
-.cover.is-open .flap--left .flap__face::after,
-.cover.is-open .flap--right .flap__face::after,
-.cover.is-open .flap--bottom .flap__face::after { opacity: .75; transition-duration: 2.2s; transition-delay: .5s; }
-.cover.is-open .emb--gold { transition-duration: 2.2s; transition-delay: .6s; }
+.cover.is-open .env-base::after { opacity: .7; }
+
 
 /* 3. white-gold flash, then the invitation */
 .cover__bloom { /* soft light spilling over the flaps; becomes the final flash */
