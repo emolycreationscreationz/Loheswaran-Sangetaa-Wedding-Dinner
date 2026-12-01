@@ -12,9 +12,8 @@
   var mono = C.monogram || [];
   $$('[data-t="mono0"]').forEach(function (el) { el.textContent = mono[0] || ""; });
   $$('[data-t="mono1"]').forEach(function (el) { el.textContent = mono[1] || ""; });
-  var monoText = $$(".seal__mono text");
-  if (mono[0]) { monoText[0].textContent = monoText[1].textContent = mono[0]; }
-  if (mono[1]) { monoText[3].textContent = monoText[4].textContent = mono[1]; }
+  if (mono[0]) $$(".seal__mono .m0").forEach(function (t) { t.textContent = mono[0]; });
+  if (mono[1]) $$(".seal__mono .m1").forEach(function (t) { t.textContent = mono[1]; });
 
   /* ---------- personalised guest name: ?to=Name ---------- */
   try {

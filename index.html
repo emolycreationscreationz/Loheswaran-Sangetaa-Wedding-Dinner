@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#2c0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/images/envelope-velvet-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/envelope-velvet-landscape.webp" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body class="is-locked">
 
@@ -205,12 +205,20 @@
         <circle cx="60" cy="60" r="37" fill="none" stroke="#c9b08a" stroke-width="2.2"/>
         <circle cx="60" cy="60" r="37" fill="none" stroke="#fffaf0" stroke-width="1" transform="translate(-.8 -.8)" opacity=".8"/>
         <circle cx="60" cy="60" r="33" fill="none" stroke="#c9b08a" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
-        <g class="seal__mono" font-family="Pinyon Script, cursive" text-anchor="middle">
-          <text x="44" y="70" font-size="34" fill="#fffaf0" transform="translate(-.8 -.8)">L</text>
-          <text x="44" y="70" font-size="34" fill="#b39572">L</text>
-          <text x="61" y="66" font-size="16" fill="#b39572">&amp;</text>
-          <text x="77" y="78" font-size="34" fill="#fffaf0" transform="translate(-.8 -.8)">S</text>
-          <text x="77" y="78" font-size="34" fill="#b39572">S</text>
+        <defs>
+          <linearGradient id="gSealGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff4c8"/>
+            <stop offset=".28" stop-color="#f0cf7a"/>
+            <stop offset=".5" stop-color="#c4912f"/>
+            <stop offset=".62" stop-color="#e9c66d"/>
+            <stop offset=".8" stop-color="#fbe7a6"/>
+            <stop offset="1" stop-color="#9a6a1e"/>
+          </linearGradient>
+        </defs>
+        <g class="seal__mono" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="40" text-anchor="middle">
+          <text x="60" y="73" fill="#6e4a17" opacity=".55" transform="translate(.9 1.2)"><tspan class="m0">L</tspan><tspan font-size="20" dx="3" dy="-4">&amp;</tspan><tspan class="m1" dx="3" dy="4">S</tspan></text>
+          <text x="60" y="73" fill="#fffbe8" opacity=".9" transform="translate(-.6 -.7)"><tspan class="m0">L</tspan><tspan font-size="20" dx="3" dy="-4">&amp;</tspan><tspan class="m1" dx="3" dy="4">S</tspan></text>
+          <text x="60" y="73" fill="url(#gSealGold)" stroke="#8a5f1c" stroke-width=".35" paint-order="stroke"><tspan class="m0">L</tspan><tspan font-size="20" dx="3" dy="-4">&amp;</tspan><tspan class="m1" dx="3" dy="4">S</tspan></text>
         </g>
       </svg>
     </button>
@@ -305,7 +313,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=16"></script>
-<script src="js/app.js?v=16"></script>
+<script src="js/config.js?v=17"></script>
+<script src="js/app.js?v=17"></script>
 </body>
 </html>
