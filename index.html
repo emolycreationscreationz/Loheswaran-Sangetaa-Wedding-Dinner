@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-locked">
@@ -301,52 +303,28 @@
   <div class="cover__grain" aria-hidden="true"></div>
 </section>
 
+<!-- ======================= BACKGROUND (fixed, behind everything) ======================= -->
+<div class="bg" aria-hidden="true"></div>
+<div class="falling" id="falling" aria-hidden="true"></div>
+
 <!-- ======================= MAIN INVITATION ======================= -->
 <main class="main" id="main" aria-hidden="true">
   <section class="hero">
-    <svg class="hero__arch" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f7ecdc"/>
-          <stop offset=".55" stop-color="#f3e2d0"/>
-          <stop offset="1" stop-color="#e9d6c3"/>
-        </linearGradient>
-        <linearGradient id="gStone" x1="0" x2="1">
-          <stop offset="0" stop-color="#e2d2b8"/><stop offset=".5" stop-color="#f4ead8"/><stop offset="1" stop-color="#d8c5a6"/>
-        </linearGradient>
-      </defs>
-      <rect width="390" height="760" fill="#efe3cf"/>
-      <path d="M62 760V290A133 133 0 0 1 328 290V760Z" fill="url(#gSky)"/>
-      <!-- pillars -->
-      <path d="M20 760V280A175 175 0 0 1 370 280V760H328V290A133 133 0 0 0 62 290V760Z" fill="url(#gStone)"/>
-      <g fill="none" stroke="#b9a07a" stroke-width="1.2">
-        <path d="M62 760V290A133 133 0 0 1 328 290V760"/>
-        <path d="M20 760V280A175 175 0 0 1 370 280V760"/>
-        <path d="M41 760V285A154 154 0 0 1 349 285V760" stroke-opacity=".5" stroke-dasharray="3 4"/>
-        <path d="M20 300H62M328 300H370M20 312H62M328 312H370"/>
-        <path d="M20 700H62M328 700H370M20 712H62M328 712H370"/>
-      </g>
-      <!-- soft water at the bottom -->
-      <path d="M62 640C140 628 250 628 328 640V760H62Z" fill="#dcd3c6" opacity=".6"/>
-      <g stroke="#fff" stroke-opacity=".7" stroke-width="1"><path d="M110 664H160M210 676H280M140 694H200M230 712H300"/></g>
-    </svg>
-    <svg class="hero__flower hero__flower--arch" aria-hidden="true"><use href="#bouquet"/></svg>
-    <svg class="hero__flower hero__flower--bl" aria-hidden="true"><use href="#bouquet"/></svg>
-    <svg class="hero__flower hero__flower--br" aria-hidden="true"><use href="#bouquet"/></svg>
-
     <div class="hero__text">
       <p class="hero__script">Wedding Day</p>
       <p class="hero__date" data-t="dateShort"></p>
       <h2 class="hero__name" data-t="groom"></h2>
       <p class="hero__amp">&amp;</p>
       <h2 class="hero__name" data-t="bride"></h2>
-      <p class="hero__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
     </div>
+    <p class="hero__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
   </section>
 
   <section class="soon">
-    <p>The rest of the invitation is being prepared.</p>
-    <button class="soon__replay" id="replay" type="button">↺ Replay envelope</button>
+    <div class="panel">
+      <p>The rest of the invitation is being prepared.</p>
+      <button class="soon__replay" id="replay" type="button">↺ Replay envelope</button>
+    </div>
   </section>
 </main>
 

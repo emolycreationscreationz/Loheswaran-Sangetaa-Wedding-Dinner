@@ -22,6 +22,14 @@ and it flashes into the invitation.
 - Monogram letters: `monogram` in `js/config.js`.
 - Music: put an mp3 in `assets/music/` and set `music` in `js/config.js`. It starts when the envelope opens.
 
+## Background & falling flowers
+
+The painted arch/swan scene is a fixed background behind the whole invitation:
+`assets/images/bg-portrait.webp` on phones, `assets/images/bg-landscape.webp` on wide screens.
+Replace those files to change it. Petals and small blossoms drift down over it after the
+envelope opens (turned off automatically for visitors who prefer reduced motion).
+Content sections sit on translucent ivory `.panel` cards so text stays readable.
+
 ## Deploy
 
 Netlify/Vercel: connect the repo, publish directory `.`, no build command.

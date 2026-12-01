@@ -53,6 +53,44 @@
     setTimeout(function () { sparksBox.innerHTML = ""; }, 5000);
   }
 
+  /* ---------- falling flowers over the background ---------- */
+  var fallBox = $("#falling");
+  var PALETTE = [
+    ["#f6d9d3", "#e3a7a6"], ["#fbefe6", "#ecc9bc"], ["#f2c6c0", "#c97a7f"],
+    ["#f7e2c8", "#e2b48a"], ["#b4505d", "#7e1f2c"], ["#fbf4ea", "#e8d5c4"]
+  ];
+  var fallTimer = null;
+  function dropOne(startY) {
+    if (fallBox.childElementCount > 34) return;
+    var d = document.createElement("span");
+    var i = document.createElement("i");
+    var kind = Math.random();
+    var size = 9 + Math.random() * 12;
+    d.className = "fl " + (kind < .22 ? "fl--blossom" : kind < .6 ? "fl--petal" : "fl--round");
+    if (kind < .22) size += 4;
+    var col = PALETTE[(Math.random() * PALETTE.length) | 0];
+    i.style.background = "radial-gradient(circle at 30% 30%, " + col[0] + ", " + col[1] + ")";
+    d.style.width = size + "px";
+    d.style.height = size * (kind < .22 ? 1 : 1.25) + "px";
+    d.style.left = Math.random() * 100 + "%";
+    if (startY) d.style.top = startY + "vh";
+    d.style.opacity = (.75 + Math.random() * .25).toFixed(2);
+    d.style.setProperty("--sx", (25 + Math.random() * 60) * (Math.random() < .5 ? -1 : 1) + "px");
+    i.style.setProperty("--r0", (Math.random() * 360 | 0) + "deg");
+    i.style.setProperty("--r1", (Math.random() * 360 + 180 | 0) + "deg");
+    var dur = 9 + Math.random() * 8;
+    d.style.animationDuration = dur + "s";
+    i.style.animationDuration = (1.6 + Math.random() * 2) + "s";
+    d.appendChild(i);
+    fallBox.appendChild(d);
+    setTimeout(function () { d.remove(); }, dur * 1000 + 500);
+  }
+  function startFalling() {
+    if (reduce || fallTimer) return;
+    for (var k = 0; k < 10; k++) dropOne(Math.random() * 60 - 10);
+    fallTimer = setInterval(function () { if (!document.hidden) dropOne(); }, 650);
+  }
+
   /* ---------- music ---------- */
   var audio = $("#bgm");
   var mBtn = $("#musicBtn");
@@ -88,6 +126,7 @@
     at(3300, function () { cover.classList.add("is-flash"); });         // golden-white flash
     at(4700, function () {
       main.classList.add("is-shown");
+      startFalling();
       main.setAttribute("aria-hidden", "false");
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
