@@ -13,8 +13,8 @@ js/app.js      envelope opening sequence, music
 
 ## Envelope opening
 
-The envelope is a photo: `assets/images/envelope-portrait.webp` (phones) and
-`assets/images/envelope-landscape.webp` (wide screens). The printed seal was removed from both
+The envelope is a photo: `assets/images/envelope-velvet-portrait.webp` (phones) and
+`assets/images/envelope-velvet-landscape.webp` (wide screens). The printed seal was removed from both
 photos and our own `L & S` wax seal (SVG) sits on top. `js/app.js` (`ENVELOPES`) holds where the
 seal, the top flap's tip/edges and the gold cords are in each photo, so everything lines up at
 any screen size. If you swap a photo, update those numbers (original image pixels).
@@ -36,6 +36,12 @@ The painted arch/swan scene is a fixed background behind the whole invitation:
 Replace those files to change it. Petals and small blossoms drift down over it after the
 envelope opens (turned off automatically for visitors who prefer reduced motion).
 Content sections sit on translucent ivory `.panel` cards so text stays readable.
+
+## Updating images (important)
+
+`assets/*` is cached by browsers for 7 days (see `netlify.toml`). When you replace an image,
+give it a **new file name** (and update the reference), otherwise visitors may keep seeing
+the old one. After changing CSS/JS, bump the `?v=` number on their links in `index.html`.
 
 ## Deploy
 

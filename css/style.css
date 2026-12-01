@@ -77,7 +77,7 @@ button { font: inherit; }
 
 /* envelope photo */
 .env-base, .flap__face {
-  background: #2c0d0d var(--env-img, url("../assets/images/envelope-portrait.webp")) no-repeat;
+  background: #2c0d0d var(--env-img, url("../assets/images/envelope-velvet-portrait.webp")) no-repeat;
   background-size: var(--bg-size, cover);
   background-position: var(--bg-pos, center);
 }
@@ -86,7 +86,7 @@ button { font: inherit; }
   clip-path: polygon(0 0, var(--tlx, 0) var(--tly, 0), var(--tx) var(--ty), var(--trx, 100%) var(--try, 0), 100% 0, 100% 100%, 0 100%);
 }
 @media (min-aspect-ratio: 1/1) {
-  .env-base, .flap__face { --env-img: url("../assets/images/envelope-landscape.webp"); }
+  .env-base, .flap__face { --env-img: url("../assets/images/envelope-velvet-landscape.webp"); }
 }
 .env-base::after, .flap__face::after { /* warm light that hits the envelope while opening */
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -115,10 +115,11 @@ button { font: inherit; }
 /* glowing seams: a line of light runs outward from the centre when the seal is pressed */
 .flap__edge, .seams { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .seam { fill: none; stroke: #fff0c4; stroke-width: 2.2; stroke-linecap: round;
-  stroke-dasharray: var(--len, 2000) var(--len, 2000); stroke-dashoffset: var(--len, 2000);
+  stroke-dasharray: var(--len, 2000) calc(var(--len, 2000) + 20); stroke-dashoffset: var(--len, 2000);
+  opacity: 0;
   filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 9px rgba(255, 180, 80, .85));
-  transition: stroke-dashoffset 1.3s cubic-bezier(.3, .1, .2, 1); }
-.cover.is-pressed .seam { stroke-dashoffset: 0; }
+  transition: stroke-dashoffset 1.3s cubic-bezier(.3, .1, .2, 1), opacity .2s ease; }
+.cover.is-pressed .seam { stroke-dashoffset: 0; opacity: 1; }
 .cover.is-open .seams .seam { transition: opacity 1.5s ease .8s; opacity: .55; }
 
 /* slow sheen gliding over the velvet while waiting */
@@ -136,8 +137,8 @@ button { font: inherit; }
 /* wax seal (rides on the top flap) */
 .seal {
   position: absolute; left: var(--cx); top: var(--cy);
-  width: var(--seal-d); aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  width: var(--seal-d); height: var(--seal-d);
+  margin: calc(var(--seal-d) / -2) 0 0 calc(var(--seal-d) / -2);   /* centred without transform, so the pulse can't shift it */
   padding: 0; border: 0; background: none; cursor: pointer;
   border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
@@ -152,11 +153,11 @@ button { font: inherit; }
   animation: halo 2.6s ease-out infinite;
 }
 .seal:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 8px; }
-@keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.035); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
 @keyframes halo { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 
 .cover__hint {
-  position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--seal-d) / 2 + 22px);
+  position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--seal-d) / 2 + 26px);
   text-align: center; pointer-events: none;
   font-family: var(--f-caps); font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
   color: rgba(243, 220, 164, .95);
@@ -187,7 +188,7 @@ button { font: inherit; }
 .cover.is-pressed .cover__hint { opacity: 0; animation: none; }
 
 .cover.is-pressed .seal svg { filter: drop-shadow(0 0 10px rgba(255, 214, 140, .9)) drop-shadow(0 0 26px rgba(255, 180, 90, .55)); transition: filter .8s ease; }
-@keyframes press { 0% { transform: translate(-50%, -50%) scale(1); } 45% { transform: translate(-50%, -50%) scale(.9); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes press { 0% { transform: scale(1); } 45% { transform: scale(.9); } 100% { transform: scale(1); } }
 
 /* 2. light pours out, flaps fold back, roses turn gold */
 .cover.is-open .cover__inside { opacity: 1; transition-duration: 2s; }
