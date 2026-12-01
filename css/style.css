@@ -399,8 +399,8 @@ body.is-revealed .yesart__photo { transform: translateX(-50%) scale(1); }
 .family__head { position: relative; z-index: 2; margin-bottom: 30px; }
 .family__crown { display: block; width: 70px; height: 29px; margin: 0 auto 10px; }
 .family__kicker { font-family: var(--f-caps); font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-dk); }
-.family__title { margin: 10px auto 0; max-width: 16ch; font-family: var(--f-script); font-weight: 400;
-  font-size: clamp(36px, 9.5vw, 54px); line-height: 1.12; color: var(--burgundy); }
+.family__title { margin: 10px auto 0; max-width: 18ch; font-family: var(--f-script); font-weight: 400;
+  font-size: clamp(31px, 8.2vw, 54px); line-height: 1.15; color: var(--burgundy); text-wrap: balance; }
 .family__divider { display: block; width: 210px; height: 22px; margin: 14px auto 0; }
 
 .family__body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }

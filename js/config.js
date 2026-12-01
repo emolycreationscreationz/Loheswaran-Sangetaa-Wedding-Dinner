@@ -10,7 +10,7 @@ window.INVITE = {
   groomParents: "Mr. Ganesan & Mrs. Lee Siew Chen",
   brideParents: "Late Mr. Subramaniam & Mrs. Meenachi",
 
-  familyTitle: "With blessings of our beloved family",
+  familyTitle: "Together with the blessings of our beloved families",
   groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",
   brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang, 43900 Sepang, Selangor",
 
