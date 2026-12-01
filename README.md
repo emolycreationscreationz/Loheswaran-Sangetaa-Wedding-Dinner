@@ -41,6 +41,13 @@ a crown: stacked on phones, side by side with the L & S crest between them on de
 Text comes from `js/config.js` (`groomParents`, `brideParents`, `groomAddress`, `brideAddress`,
 `familyTitle`). Sections fade up as they scroll into view (`data-reveal`).
 
+## Vintage gold page frame
+
+Every page after the envelope (marked `data-gframe` in `index.html`) gets an ornate embossed gold
+frame: filigree rose corners, a lace edge with beading, and a centre crest top and bottom. Added by
+`js/app.js`; artwork is the `gfCorner` / `gfCrest` symbols in `index.html`; size via `--k` in CSS.
+Add `data-gframe` to any new section to give it the frame.
+
 ## Updating images (important)
 
 `assets/*` is cached by browsers for 7 days (see `netlify.toml`). When you replace an image,

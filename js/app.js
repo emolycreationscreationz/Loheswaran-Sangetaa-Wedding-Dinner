@@ -15,6 +15,14 @@
   if (mono[0]) $$(".seal__mono .m0").forEach(function (t) { t.textContent = mono[0]; });
   if (mono[1]) $$(".seal__mono .m1").forEach(function (t) { t.textContent = mono[1]; });
 
+  /* ---------- vintage gold frame on every page ---------- */
+  var FRAME = '<div class="gframe" aria-hidden="true">' +
+    ["tl", "tr", "bl", "br"].map(function (k) { return '<svg class="gframe__c gframe__c--' + k + '"><use href="#gfCorner"/></svg>'; }).join("") +
+    ["t", "b", "l", "r"].map(function (k) { return '<span class="gframe__e gframe__e--' + k + '"></span>'; }).join("") +
+    '<svg class="gframe__crest gframe__crest--t"><use href="#gfCrest"/></svg>' +
+    '<svg class="gframe__crest gframe__crest--b"><use href="#gfCrest"/></svg></div>';
+  $$("[data-gframe]").forEach(function (s) { s.insertAdjacentHTML("beforeend", FRAME); });
+
   /* ---------- personalised guest name: ?to=Name ---------- */
   try {
     var to = new URLSearchParams(location.search).get("to");
