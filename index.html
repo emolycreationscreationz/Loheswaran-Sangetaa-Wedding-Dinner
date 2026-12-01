@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="is-locked">
 
@@ -317,12 +317,28 @@
 
         <div class="family__mono" aria-hidden="true">
           <span class="family__line"></span>
-          <span class="family__crest"><b data-t="mono0"></b><i>&amp;</i><b data-t="mono1"></b></span>
+          <svg class="family__crest" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gCrestGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff7d6"/><stop offset=".25" stop-color="#f1cf74"/>
+                <stop offset=".5" stop-color="#c49030"/><stop offset=".7" stop-color="#ecc666"/>
+                <stop offset=".88" stop-color="#fbe8a8"/><stop offset="1" stop-color="#9a6a1e"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="55" fill="#fbf3e2"/>
+            <circle cx="60" cy="60" r="55" fill="none" stroke="url(#gCrestGold)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="47" fill="none" stroke="url(#gCrestGold)" stroke-width="1.4"/>
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#c99a45" stroke-width="1.6" stroke-dasharray=".1 4" stroke-linecap="round"/>
+            <g font-family="Great Vibes, Pinyon Script, cursive" font-size="31" text-anchor="middle" transform="translate(-23 -26) scale(1.4)">
+              <text x="57" y="71" fill="#6e4a14" transform="translate(.5 .7)"><tspan class="m0">L</tspan><tspan font-size="14" dx="5.5" dy="-3">&amp;</tspan><tspan class="m1" dx="4" dy="3">S</tspan></text>
+              <text x="57" y="71" fill="url(#gCrestGold)" stroke="#6e4a14" stroke-width=".25" paint-order="stroke"><tspan class="m0">L</tspan><tspan font-size="14" dx="5.5" dy="-3">&amp;</tspan><tspan class="m1" dx="4" dy="3">S</tspan></text>
+            </g>
+          </svg>
           <span class="family__line"></span>
         </div>
 
         <div class="person">
-          <h3 class="person__name"><span data-t="bride"></span> <small data-t="brideTitle"></small></h3>
+          <h3 class="person__name"><span data-t="bride"></span></h3>
           <p class="person__rel">Daughter of</p>
           <p class="person__parents" data-t="brideParents"></p>
           <span class="person__rule" aria-hidden="true"></span>
@@ -356,7 +372,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=19"></script>
-<script src="js/app.js?v=19"></script>
+<script src="js/config.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
 </body>
 </html>
