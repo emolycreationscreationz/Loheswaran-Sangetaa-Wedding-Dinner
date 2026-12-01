@@ -533,7 +533,10 @@ body.is-revealed .bg { transform: scale(1); }
 .details__full.is-in { opacity: 1; transform: none; }
 .details__divider { display: block; width: 210px; height: 22px; margin: 28px auto 24px; }
 
-.venue__pin { display: block; width: 26px; height: 34px; margin: 0 auto 8px; }
+.venue__pin { display: block; width: 32px; height: 42px; margin: 0 auto 10px; filter: drop-shadow(0 3px 3px rgba(90, 55, 15, .35)) drop-shadow(0 0 8px rgba(240, 200, 110, .45)); }
+.venue__kicker { font-size: 14px; font-weight: 600; letter-spacing: .45em;
+  background: linear-gradient(180deg, #e9c46a, #b8862c 55%, #8f6420); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)); }
 .venue__name { margin-top: 8px; font-family: "Great Vibes", var(--f-script); font-size: clamp(34px, 9vw, 46px); line-height: 1.1; color: var(--burgundy); text-wrap: balance; }
 .venue__note { margin-top: 4px; font-size: 17px; color: var(--ink-soft); }
 .venue__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
