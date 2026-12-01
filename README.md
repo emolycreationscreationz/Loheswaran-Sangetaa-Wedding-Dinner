@@ -34,12 +34,12 @@ the softened arch painting. Scroll down for the family introduction.
 
 ## Family introduction
 
-"With blessings of our beloved family" in gold on a royal burgundy damask wall (candle glow,
-gilded double border, gold corner flourishes, crown). Each family sits in its own copy of the
-rose frame artwork (`assets/images/family-frame.webp`, never stretched): stacked on phones,
-side by side with an L & S crest between them on desktop. Text comes from `js/config.js`
-(`groomParents`, `brideParents`, `groomAddress`, `brideAddress`, `familyTitle`).
-Sections fade up as they scroll into view (`data-reveal`).
+Vintage floral wallpaper (`assets/images/family-floral.webp`) across the whole section on every
+screen (tiled at natural size on phones, cover on wide screens) with a warm sepia vignette.
+Both families sit together on one parchment panel with a gilded double frame, gold corners and
+a crown: stacked on phones, side by side with the L & S crest between them on desktop.
+Text comes from `js/config.js` (`groomParents`, `brideParents`, `groomAddress`, `brideAddress`,
+`familyTitle`). Sections fade up as they scroll into view (`data-reveal`).
 
 ## Updating images (important)
 
