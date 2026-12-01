@@ -507,7 +507,7 @@ body.is-revealed .bg { transform: scale(1); }
   padding: 0 24px; text-align: center;
 }
 .hero__text > * { text-shadow: 0 0 18px rgba(255, 248, 232, .95), 0 0 6px rgba(255, 248, 232, .9); }
-.hero__script { font-family: var(--f-script); font-size: clamp(30px, 9vw, 44px); color: var(--rose); line-height: 1; }
+.hero__script { font-family: "Great Vibes", var(--f-script); font-size: clamp(36px, 10vw, 52px); color: #a3404f; line-height: 1.05; -webkit-text-stroke: .5px #a3404f; }
 .hero__date { font-family: var(--f-serif); font-weight: 500; font-size: clamp(18px, 5vw, 24px); letter-spacing: .14em; color: var(--rose); margin-top: 6px; }
 .hero__name { margin: 3vh 0 0; font-family: var(--f-script); font-weight: 400; font-size: clamp(50px, 15vw, 86px); line-height: 1; color: var(--burgundy); }
 .hero__name + .hero__amp + .hero__name { margin-top: 0; }
