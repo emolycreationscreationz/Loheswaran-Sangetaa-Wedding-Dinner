@@ -23,7 +23,14 @@ Sequence: a slow sheen glides over the velvet while waiting → tap the seal (or
 seal glows and a line of light runs along the gold cords → only the top flap lifts smoothly with
 the seal riding on it, revealing the vintage arch painting inside (sepia, candle-lit, grain) with
 gold dust drifting up → the envelope falls away as if you move through the opening, straight into
-the same painting, which becomes the invitation's background → the names rise in one by one.
+the couple photo, which is the first page.
+
+## "We said YES" page
+
+First page after the envelope: `assets/images/couple-yes.webp` with a vintage treatment (sepia,
+vignette, warm light leak, flickering film grain, dust). The same art is shown inside the envelope,
+so opening hands over seamlessly. Phones: full-screen. Wide screens: shown as a framed print over
+the softened arch painting. Scroll down for the names page.
 
 - Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
 - Monogram letters: `monogram` in `js/config.js`.

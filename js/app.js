@@ -209,10 +209,10 @@
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       startFalling();
-      cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
       window.scrollTo(0, 0);
     });
+    at(6600, function () { cover.classList.add("is-gone"); });  // only after the page underneath is fully shown
   }
 
   function reset() {

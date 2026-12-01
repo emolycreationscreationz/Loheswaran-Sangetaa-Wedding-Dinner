@@ -13,9 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/images/envelope-velvet-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/envelope-velvet-landscape.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body class="is-locked">
 
@@ -180,6 +181,7 @@
 <section class="cover" id="cover" aria-label="Invitation envelope">
   <!-- what is behind the flaps: warm light -->
   <div class="cover__inside" aria-hidden="true">
+    <div class="yesart"><div class="yesart__blur"></div><div class="yesart__photo"><div class="yesart__fx"></div></div></div>
     <div class="cover__age"></div>
     <div class="cover__rays"></div>
   </div>
@@ -227,6 +229,12 @@
 
 <!-- ======================= MAIN INVITATION ======================= -->
 <main class="main" id="main" aria-hidden="true">
+  <!-- first page after the envelope: couple photo, vintage -->
+  <section class="yes" aria-label="We said yes to forever">
+    <div class="yesart"><div class="yesart__blur"></div><div class="yesart__photo"><div class="yesart__fx"></div></div></div>
+    <p class="yes__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
+  </section>
+
   <section class="hero">
     <div class="hero__text">
       <p class="hero__script">Wedding Day</p>
@@ -251,7 +259,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
