@@ -21,9 +21,9 @@ any screen size. If you swap a photo, update those numbers (original image pixel
 
 Sequence: a slow sheen glides over the velvet while waiting → tap the seal (or anywhere): the
 seal glows and a line of light runs along the gold cords → only the top flap lifts smoothly with
-the seal riding on it, warm light and rays pour out, the embossed roses catch the glow, gold dust
-drifts up → the light swells to fill the screen → the arch background settles in and the names
-rise in one by one.
+the seal riding on it, revealing the vintage arch painting inside (sepia, candle-lit, grain) with
+gold dust drifting up → the envelope falls away as if you move through the opening, straight into
+the same painting, which becomes the invitation's background → the names rise in one by one.
 
 - Personalised guest name: add `?to=Name` to the link, e.g. `…/?to=Mr%20%26%20Mrs%20Kumar`.
 - Monogram letters: `monogram` in `js/config.js`.

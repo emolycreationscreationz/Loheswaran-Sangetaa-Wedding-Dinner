@@ -52,28 +52,40 @@ button { font: inherit; }
 }
 .cover.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* behind the flaps */
+/* behind the flap: the invitation's own vintage painting, so opening leads straight into it.
+   Same image + same starting scale as .bg, so the hand-over is seamless. */
 .cover__inside {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--tx) var(--ty), #fffbea 0%, #ffe3a0 9%, #e9a85a 24%, #9b4f28 46%, #3b150e 72%, #1a0806 100%);
+  background: #2a160e url("../assets/images/bg-portrait.webp") center / cover no-repeat;
+  transform: scale(1.08);
   opacity: 0;
+  transition: opacity 1.8s ease;
+}
+@media (min-aspect-ratio: 1/1) { .cover__inside { background-image: url("../assets/images/bg-landscape.webp"); } }
+.cover__age { /* aged, candle-lit look while still inside the envelope */
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at var(--tx) calc(var(--ty) * .7), rgba(255, 226, 170, .45) 0%, rgba(255, 210, 150, 0) 45%),
+    radial-gradient(ellipse at 50% 45%, rgba(40, 18, 8, 0) 35%, rgba(40, 18, 8, .75) 100%),
+    linear-gradient(rgba(120, 72, 36, .38), rgba(90, 50, 24, .38));
+  transition: opacity 1.8s ease;
+}
+.cover__age::after { /* paper grain + faint foxing */
+  content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(120, 70, 30, .35) 0 2%, transparent 7%),
+    radial-gradient(circle at 82% 68%, rgba(120, 70, 30, .3) 0 1.5%, transparent 6%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cover__rays { /* soft, slow shafts of light — kept very faint */
+  position: absolute; inset: -40%;
+  background: repeating-conic-gradient(from 0deg at var(--tx) calc(var(--ty) * .6), rgba(255, 236, 200, .07) 0 3deg, rgba(255, 236, 200, 0) 3deg 13deg);
+  -webkit-mask: radial-gradient(circle at var(--tx) calc(var(--ty) * .6), #000 0%, transparent 40%);
+          mask: radial-gradient(circle at var(--tx) calc(var(--ty) * .6), #000 0%, transparent 40%);
+  animation: rays 30s linear infinite;
   transition: opacity 1.2s ease;
 }
-.cover__rays {
-  position: absolute; inset: -40%;
-  background: repeating-conic-gradient(from 0deg at var(--tx) calc(var(--ty) * .6), rgba(255, 236, 190, .22) 0 3deg, rgba(255, 236, 190, 0) 3deg 11deg);
-  -webkit-mask: radial-gradient(circle at var(--tx) calc(var(--ty) * .6), #000 0%, transparent 45%);
-          mask: radial-gradient(circle at var(--tx) calc(var(--ty) * .6), #000 0%, transparent 45%);
-  animation: rays 18s linear infinite;
-}
 @keyframes rays { to { transform: rotate(360deg); } }
-.cover__glow {
-  position: absolute; left: var(--tx); top: var(--ty);
-  width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
-  background: radial-gradient(circle, #fffef6 0%, #fff4d6 40%, rgba(255, 228, 160, 0) 70%);
-  transform: scale(0); opacity: 0;
-  transition: transform 1.4s cubic-bezier(.5, 0, .3, 1), opacity .6s ease;
-}
 
 /* envelope photo */
 .env-base, .flap__face {
@@ -192,29 +204,35 @@ button { font: inherit; }
 
 /* 2. light pours out, flaps fold back, roses turn gold */
 .cover.is-open .cover__inside { opacity: 1; transition-duration: 2s; }
-.cover.is-open .cover__glow { opacity: 1; transform: scale(3.2); transition: transform 2.6s var(--ease), opacity 1.2s ease; }
 .cover.is-open .flap__face::after { opacity: 1; transition-duration: 1.6s; }
 .cover.is-open .cover__grain { opacity: .08; }
 .cover.is-open .flap--top    { transform: rotateX(52deg) translateZ(0); }
 .cover.is-open .env-base::after { opacity: .7; }
 
 
-/* 3. white-gold flash, then the invitation */
-.cover__bloom { /* soft light spilling over the flaps; becomes the final flash */
+/* 3. move through the opening into the invitation */
+.cover__bloom { /* soft warm light at the opening */
   position: absolute; left: var(--tx); top: calc(var(--ty) - 3%); z-index: 4;
   width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, #fffaf0 0%, rgba(255, 240, 205, .85) 28%, rgba(255, 210, 140, .35) 50%, rgba(255, 200, 120, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 238, 200, .8) 0%, rgba(255, 220, 160, .45) 30%, rgba(255, 200, 120, 0) 70%);
   mix-blend-mode: screen;
   opacity: 0; transform: scale(.3);
   transition: opacity 2s ease .5s, transform 2.6s var(--ease) .3s;
 }
-.cover.is-open .cover__bloom { opacity: .85; transform: scale(1.15); }
-.cover.is-flash .cover__bloom {
-  background: radial-gradient(circle, #fffaf0 0%, #fff6e2 38%, rgba(255, 230, 180, .8) 52%, rgba(255, 210, 140, 0) 70%);
-  mix-blend-mode: normal; opacity: 1; transform: scale(18);
-  transition: transform 1.9s cubic-bezier(.55, 0, .45, 1), opacity .4s ease;
-}
-@media (min-width: 700px) { .cover.is-flash .cover__bloom { transform: scale(30); } }
+.cover.is-open .cover__bloom { opacity: .6; transform: scale(1); }
+
+.env-base, .seams { transform-origin: var(--tx) var(--ty); }
+.cover.is-through .env-base,
+.cover.is-through .seams { transform: scale(1.35); opacity: 0;
+  transition: transform 2s cubic-bezier(.5, 0, .3, 1), opacity 1.6s ease .15s; }
+.cover.is-through .flap--top { transform: rotateX(52deg) translateZ(0) translateY(-18%) scale(1.25); opacity: 0;
+  transition: transform 2s cubic-bezier(.5, 0, .3, 1), opacity 1.4s ease; }
+.cover.is-through .cover__bloom,
+.cover.is-through .cover__rays,
+.cover.is-through .cover__sheen,
+.cover.is-through .cover__grain { opacity: 0; transition: opacity 1.2s ease; }
+.cover.is-through .cover__age { opacity: 0; transition-delay: .4s; }
+.cover.is-gone { transition-duration: .6s; }
 
 /* sparks */
 .sparks { position: absolute; inset: 0; pointer-events: none; z-index: 5; }

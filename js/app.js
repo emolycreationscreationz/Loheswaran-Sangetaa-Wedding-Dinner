@@ -192,9 +192,9 @@
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     cover.classList.add("is-pressed");                             // seal glows, light runs along the cords
     at(900, function () { cover.classList.add("is-open"); });      // top flap lifts, warm light pours out
-    at(1500, function () { sparks(22); motes(36); });
-    at(3600, function () { cover.classList.add("is-flash"); });    // light swells to fill the screen
-    at(5000, function () {
+    at(1500, function () { motes(30); });
+    at(3500, function () { cover.classList.add("is-through"); });  // envelope falls away, we move into the painting
+    at(5300, function () {
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
