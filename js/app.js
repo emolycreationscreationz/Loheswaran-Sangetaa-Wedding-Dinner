@@ -39,13 +39,21 @@
        tl/tr = where the top flap's edges leave the picture
        seams = other gold cords that light up (each drawn from its first point outward) */
   var ENVELOPES = {
+    // Measured from the photos (gold cord centre lines fitted from the pixels).
+    // tip/tl/tr: where the top flap is cut — just below its cords, so the cords lift with the flap.
+    // glowTop: centre line of the top flap's two cords [meeting point, left end, right end].
+    // seams: the other cords, each [start, end]. cord: cord thickness.
     portrait: {
-      w: 1116, h: 2000, seal: [570, 975, 196], tip: [563, 950], tl: [-17, 0], tr: [1168, 0],
-      seams: [[[563, 950], [-122, 2000]], [[563, 950], [1248, 2000]]]
+      w: 1116, h: 2000, seal: [570, 975, 196], cord: 8,
+      tip: [556.9, 981.3], tl: [-27.5, 0], tr: [1135.6, 0],
+      glowTop: [[556.9, 963.6], [-17.0, 0], [1125.2, 0]],
+      seams: [[[553, 879], [-10.0, 2000]], [[553, 879], [1171.9, 2000]]]
     },
     landscape: {
-      w: 2000, h: 1116, seal: [998, 564, 106], tip: [1000, 688], tl: [-45, 0], tr: [1986, 0],
-      seams: [[[780, 560], [0, 1052]], [[1220, 560], [2000, 1040]]]
+      w: 2000, h: 1116, seal: [998, 564, 106], cord: 13,
+      tip: [999.8, 707.1], tl: [25.0, 0], tr: [1989.9, 0],
+      glowTop: [[999.8, 697.2], [38.6, 0], [1976.1, 0]],
+      seams: [[[790, 545], [0, 1087.6]], [[1214.1, 544.1], [2000, 1084.4]]]
     }
   };
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -80,11 +88,13 @@
     st.setProperty("--tly", tl[1] + "px");
     st.setProperty("--trx", tr[0] + "px");
     st.setProperty("--try", tr[1] + "px");
+    st.setProperty("--seam-w", Math.max(1.6, E.cord * s * .42) + "px");
     st.setProperty("--seal-d", E.seal[2] * 2 * s * 1.3 + "px");       // the SVG wax fills ~83% of its box
     var top = $("#seamsTop"), base = $("#seamsBase");
     top.innerHTML = ""; base.innerHTML = "";
-    seamPath(top, "M" + t + "L" + tl);
-    seamPath(top, "M" + t + "L" + tr);
+    var g = E.glowTop.map(P);
+    seamPath(top, "M" + g[0] + "L" + g[1]);
+    seamPath(top, "M" + g[0] + "L" + g[2]);
     E.seams.forEach(function (sm) { seamPath(base, "M" + P(sm[0]) + "L" + P(sm[1])); });
   }
   layoutEnvelope();

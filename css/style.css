@@ -126,7 +126,7 @@ button { font: inherit; }
 
 /* glowing seams: a line of light runs outward from the centre when the seal is pressed */
 .flap__edge, .seams { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.seam { fill: none; stroke: #fff0c4; stroke-width: 2.2; stroke-linecap: round;
+.seam { fill: none; stroke: #fff0c4; stroke-width: var(--seam-w, 2.2px); stroke-linecap: round;
   stroke-dasharray: var(--len, 2000) calc(var(--len, 2000) + 20); stroke-dashoffset: var(--len, 2000);
   opacity: 0;
   filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 9px rgba(255, 180, 80, .85));
@@ -164,7 +164,9 @@ button { font: inherit; }
   border: 1px solid rgba(243, 220, 164, .55);
   animation: halo 2.6s ease-out infinite;
 }
+.seal:focus { outline: none; }
 .seal:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 8px; }
+.cover.is-pressed .seal { outline: none !important; }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
 @keyframes halo { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 
