@@ -679,6 +679,8 @@ body.is-revealed .bg { transform: scale(1); }
   .seal { transition: opacity .9s ease, filter .6s ease; }
   .cover.is-open .seal { opacity: 0; transition-delay: .6s; }
   .cover.is-open .flap--top { transform: rotateX(78deg) translateZ(0); }
+  /* lower cord glow fades as soon as the flap lifts (no stray lines at the bottom) */
+  .cover.is-open .seams .seam, .cover.is-open .flap__edge .seam { opacity: 0 !important; transition: opacity .6s ease .1s !important; }
   .cover.is-open .flap__face::after { opacity: .85; }
   /* quick, clean hand-over: no ghosted seams over the photo */
   .cover.is-through .env-base,
