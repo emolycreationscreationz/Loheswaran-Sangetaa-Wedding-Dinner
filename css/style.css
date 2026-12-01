@@ -449,9 +449,9 @@ body.is-revealed .bg { transform: scale(1); }
 .main.is-shown .hero__text > :nth-child(5) { transition-delay: 1.5s; }
 .main.is-shown .hero__scroll { transition-delay: 2.1s; }
 .hero { position: relative; }
-.hero__top { position: relative; min-height: 64vh; min-height: 64svh; }
+.hero__top { position: relative; }
 .hero__text {
-  position: relative; padding-top: 15vh !important; padding-bottom: 5vh !important;
+  position: relative; padding-top: 14vh !important; padding-bottom: 28px !important;
   display: flex; flex-direction: column; align-items: center;
   padding: 0 24px; text-align: center;
 }
