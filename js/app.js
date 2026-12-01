@@ -336,5 +336,4 @@
 
   seal.addEventListener("click", open);
   cover.addEventListener("click", function (e) { if (!seal.contains(e.target)) open(); });
-  $("#replay").addEventListener("click", reset);
 })();

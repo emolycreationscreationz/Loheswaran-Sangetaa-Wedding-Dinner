@@ -48,6 +48,8 @@ scratch-off foils to reveal the day, month, year and time (keyboard: focus a foi
 When all are revealed the full date appears with a shower of petals. Values come from
 `js/config.js` (`day`, `year`, `time`, `dateISO` for the month).
 
+Footer: "Made by EmolyCreations".
+
 Venue card: name + note from config, with **Google Maps**, **Waze** and **Save to Calendar** buttons.
 They search for `mapQuery`; paste exact share links into `mapsUrl` / `wazeUrl` to pin the exact spot.
 

@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/couple-yes.webp">
 <link rel="preload" as="image" href="assets/images/bg-portrait.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/images/bg-landscape.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body class="is-locked">
 
@@ -389,12 +389,15 @@
         <p class="hero__amp">&amp;</p>
         <h2 class="hero__name" data-t="bride"></h2>
       </div>
-      <p class="hero__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
     </div>
 
     <div class="hero__details">
       <div class="details" data-reveal>
-        <p class="details__kicker">Save the Date</p>
+        <svg class="details__corner details__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="details__corner details__corner--br" aria-hidden="true"><use href="#corner"/></svg>
+        <p class="details__kicker"><span>Save the Date</span></p>
         <h3 class="details__title">Scratch to reveal</h3>
         <p class="details__hint">Rub the gold with your finger</p>
 
@@ -452,12 +455,10 @@
     </div>
   </section>
 
-  <section class="soon">
-    <div class="panel">
-      <p>The rest of the invitation is being prepared.</p>
-      <button class="soon__replay" id="replay" type="button">↺ Replay envelope</button>
-    </div>
-  </section>
+  <footer class="credit">
+    <svg class="credit__divider" aria-hidden="true"><use href="#divider"/></svg>
+    <p class="credit__text">Made by <span>EmolyCreations</span></p>
+  </footer>
 </main>
 
 <button class="music-btn" id="musicBtn" type="button" aria-label="Pause music" hidden>
@@ -465,7 +466,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=27"></script>
-<script src="js/app.js?v=27"></script>
+<script src="js/config.js?v=28"></script>
+<script src="js/app.js?v=28"></script>
 </body>
 </html>
