@@ -1013,3 +1013,25 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
   .count .details__kicker { font-size: 10.5px !important; letter-spacing: .18em !important; padding: 0 30px; gap: 8px !important; }
   .count .details__kicker::before, .count .details__kicker::after { width: 12px !important; }
 }
+
+/* =================== "We said YES": gold ribbon border on the photo =================== */
+.yribbon { position: absolute; inset: 0; z-index: 3; pointer-events: none; --rb: 7px; --ri: 14px; }
+.yribbon__defs { position: absolute; }
+.yribbon__band { position: absolute; background: linear-gradient(90deg, #a5741f, #f3d488 18%, #c9963a 40%, #fff0b8 55%, #b8862c 75%, #e8c46a);
+  box-shadow: 0 1px 0 rgba(255, 246, 214, .7) inset, 0 -1px 0 rgba(90, 55, 10, .5) inset, 0 2px 4px rgba(40, 10, 5, .45); }
+.yribbon__band::after { content: ""; position: absolute; inset: 2px; border: 1px dashed rgba(255, 246, 214, .65); }
+.yribbon__band--t, .yribbon__band--b { left: var(--ri); right: var(--ri); height: var(--rb); }
+.yribbon__band--t { top: var(--ri); }
+.yribbon__band--b { bottom: var(--ri); }
+.yribbon__band--l, .yribbon__band--r { top: var(--ri); bottom: var(--ri); width: var(--rb);
+  background: linear-gradient(180deg, #a5741f, #f3d488 18%, #c9963a 40%, #fff0b8 55%, #b8862c 75%, #e8c46a); }
+.yribbon__band--l { left: var(--ri); }
+.yribbon__band--r { right: var(--ri); }
+.yribbon__c { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 1px 1px rgba(40, 10, 5, .5)); }
+.yribbon__c--tl { top: calc(var(--ri) + 4px); left: calc(var(--ri) + 4px); }
+.yribbon__c--tr { top: calc(var(--ri) + 4px); right: calc(var(--ri) + 4px); transform: scaleX(-1); }
+.yribbon__c--bl { bottom: calc(var(--ri) + 4px); left: calc(var(--ri) + 4px); transform: scaleY(-1); }
+.yribbon__c--br { bottom: calc(var(--ri) + 4px); right: calc(var(--ri) + 4px); transform: scale(-1, -1); }
+.yribbon__bow { position: absolute; left: 50%; top: calc(var(--ri) - 22px); width: 112px; height: 77px; transform: translateX(-50%);
+  filter: drop-shadow(0 3px 4px rgba(40, 10, 5, .5)); }
+@media (min-aspect-ratio: 4/5) { .yribbon { --rb: 5px; --ri: 10px; } .yribbon__c { width: 44px; height: 44px; } .yribbon__bow { width: 88px; height: 60px; top: calc(var(--ri) - 18px); } }
