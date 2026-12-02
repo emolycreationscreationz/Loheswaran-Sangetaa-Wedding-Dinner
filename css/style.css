@@ -738,7 +738,7 @@ body { background: #3b0d16 url("../assets/images/velvet.webp") center top / 100%
   filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)); }
 /* =================== SPACING + ORNAMENT =================== */
 /* tighter gaps */
-.family { padding-top: 6px !important; padding-bottom: 20px !important; }
+.family { padding-top: 6px !important; padding-bottom: 34px !important; }
 .family__head { margin-bottom: 18px !important; }
 .hero__text { padding-top: 34px !important; padding-bottom: 26px !important; }
 .hero__details { padding-top: 0 !important; }
@@ -768,3 +768,14 @@ body { background: #3b0d16 url("../assets/images/velvet.webp") center top / 100%
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='180' viewBox='0 0 140 180'%3E%3Cg fill='none' stroke='%23a8803f' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M70 14c18 16 26 36 0 64-26-28-18-48 0-64Z'/%3E%3Cpath d='M70 28c8 8 12 22 0 36-12-14-8-28 0-36Z'/%3E%3Cpath d='M70 78c-10 12-32 14-42 2 12-6 28-6 42-2Zm0 0c10 12 32 14 42 2-12-6-28-6-42-2Z'/%3E%3Cpath d='M70 78v34M56 118c5-10 23-10 28 0-5 10-23 10-28 0Z'/%3E%3Cpath d='M0 100c18 16 26 36 0 64M140 100c-18 16-26 36 0 64M0 20c16-12 30-8 36 4M140 20c-16-12-30-8-36 4'/%3E%3C/g%3E%3Cg fill='%23a8803f' fill-opacity='.16'%3E%3Ccircle cx='70' cy='150' r='3'/%3E%3Ccircle cx='0' cy='180' r='2.5'/%3E%3Ccircle cx='140' cy='180' r='2.5'/%3E%3C/g%3E%3C/svg%3E"); }
 .main { position: relative; }
 .main > * { position: relative; z-index: 1; }
+
+/* tap hint: bold gold on a soft burgundy ribbon */
+.cover__hint { left: 50% !important; right: auto !important; transform: translateX(-50%); white-space: nowrap;
+  padding: 7px 18px 7px 22px; border-radius: 999px;
+  font-weight: 700 !important; font-size: 12px !important; letter-spacing: .32em !important;
+  color: #f3d27e !important; text-shadow: 0 1px 0 rgba(60, 15, 10, .8) !important;
+  background: rgba(92, 14, 30, .9); box-shadow: inset 0 0 0 1px rgba(232, 196, 120, .8), 0 4px 12px rgba(40, 5, 12, .35); }
+
+@keyframes hintGold { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+.cover__hint { animation: hintGold 2.6s ease-in-out infinite !important; }
+.cover.is-pressed .cover__hint { opacity: 0 !important; animation: none !important; }
