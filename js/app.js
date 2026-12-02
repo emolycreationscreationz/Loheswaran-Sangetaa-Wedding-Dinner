@@ -172,6 +172,65 @@
     setTimeout(releaseAssets, 2500);
   })();
 
+  /* ---------- tulle flaps: soft fabric pull-back ----------
+     Each flap starts as the triangle from its screen edge to the seal. As it opens, its tip glides back
+     toward the edge while the cut edge relaxes into a soft curve with a gentle ripple, and the fabric
+     drifts outward and fades slightly: tulle being drawn back, not paper folding. */
+  var FLAPS = ["t", "b", "l", "r"].map(function (k) { return { k: k, el: $(".lflap--" + k + " .lf--front"), box: $(".lflap--" + k) }; });
+  function flapShape(k, p, time) {
+    var W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
+    var A, B, M;                                   // corners of the flap's edge, mid-point of that edge
+    if (k === "t") { A = [-2, -2]; B = [W + 2, -2]; M = [cx, -2]; }
+    if (k === "b") { A = [-2, H + 2]; B = [W + 2, H + 2]; M = [cx, H + 2]; }
+    if (k === "l") { A = [-2, -2]; B = [-2, H + 2]; M = [-2, cy]; }
+    if (k === "r") { A = [W + 2, -2]; B = [W + 2, H + 2]; M = [W + 2, cy]; }
+    var tip = [cx + (M[0] - cx) * p, cy + (M[1] - cy) * p];
+    var nx = (cx - M[0]), ny = (cy - M[1]), nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;   // inward normal
+    var bow = nl * .16 * Math.sin(Math.PI * Math.min(p * 1.15, 1));                              // soft billow
+    var pts = [], N = 40;
+    for (var i = 0; i <= N; i++) {
+      var u = i / N;
+      // straight triangle edge through the tip (closed) ...
+      var tx = u < .5 ? A[0] + (tip[0] - A[0]) * u * 2 : tip[0] + (B[0] - tip[0]) * (u - .5) * 2;
+      var ty = u < .5 ? A[1] + (tip[1] - A[1]) * u * 2 : tip[1] + (B[1] - tip[1]) * (u - .5) * 2;
+      // ... relaxing into a rounded curve
+      var bx = A[0] + (B[0] - A[0]) * u, by = A[1] + (B[1] - A[1]) * u;
+      var arch = Math.sin(Math.PI * u);
+      var kx = bx + nx * (nl * (1 - p) * .9 * arch), ky = by + ny * (nl * (1 - p) * .9 * arch);
+      var mix = Math.min(1, p * 1.6);
+      var x = tx + (kx - tx) * mix, y = ty + (ky - ty) * mix;
+      var ripple = Math.sin(u * Math.PI * 7 + time * 5.5) * 7 * Math.sin(Math.PI * p) * arch;
+      x += nx * (bow * arch * .25 + ripple); y += ny * (bow * arch * .25 + ripple);
+      pts.push(x.toFixed(1) + "px " + y.toFixed(1) + "px");
+    }
+    var poly = "polygon(" + A[0] + "px " + A[1] + "px, " + pts.join(", ") + ", " + B[0] + "px " + B[1] + "px)";
+    var drift = -nl * .18 * p;                    // fabric drawn back toward its edge
+    return { poly: poly, tr: "translate(" + (nx * drift).toFixed(1) + "px," + (ny * drift).toFixed(1) + "px)" };
+  }
+  function easeFabric(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  var flapRAF = null;
+  function runFlaps(order, dur, gap) {
+    var t0 = performance.now();
+    function frame(now) {
+      var all = true, time = (now - t0) / 1000;
+      FLAPS.forEach(function (f) {
+        var i = order.indexOf(f.k), t = Math.max(0, Math.min(1, (now - t0 - i * gap) / dur));
+        if (t < 1) all = false;
+        var p = easeFabric(t), s = flapShape(f.k, p, time);
+        f.el.style.clipPath = f.el.style.webkitClipPath = s.poly;
+        f.el.style.transform = s.tr;
+        f.el.style.opacity = (1 - Math.max(0, p - .7) / .3 * .9).toFixed(3);
+        f.box.classList.toggle("is-done", t >= 1);
+      });
+      flapRAF = all ? null : requestAnimationFrame(frame);
+    }
+    flapRAF = requestAnimationFrame(frame);
+  }
+  function resetFlaps() {
+    if (flapRAF) cancelAnimationFrame(flapRAF); flapRAF = null;
+    FLAPS.forEach(function (f) { f.el.style.clipPath = f.el.style.webkitClipPath = f.el.style.transform = f.el.style.opacity = ""; f.box.classList.remove("is-done"); });
+  }
+
   /* ---------- opening sequence ---------- */
   var timers = [];
   function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
@@ -182,11 +241,12 @@
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     cover.classList.add("is-pressed");                                  // a hairline crack runs across the seal
-    at(500, function () { cover.classList.add("is-cracked"); });        // the seal halves lift away
-    at(900, function () { cover.classList.add("is-t", "is-open"); });   // flaps unfold: top...
-    at(1500, function () { cover.classList.add("is-b"); });             // ...bottom
-    at(2100, function () { cover.classList.add("is-l"); });             // ...left
-    at(2700, function () { cover.classList.add("is-r"); });             // ...right
+    at(850, function () {                                              // tulle drawn back: top, bottom, left, right
+      cover.classList.add("is-open");
+      if (reduce) { FLAPS.forEach(function (f) { f.box.classList.add("is-done"); }); return; }
+      runFlaps(["t", "b", "l", "r"], 1700, 450);
+    });
+    at(3000, function () { cover.classList.add("is-lifted"); });   // seal lifts off once the tulle has drawn back
     at(4700, function () {
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
@@ -201,6 +261,7 @@
   function reset() {
     timers.forEach(clearTimeout); timers = [];
     cover.className = "cover";
+    resetFlaps();
     sparksBox.innerHTML = "";
     document.body.classList.remove("is-revealed");
     main.classList.remove("is-shown");
