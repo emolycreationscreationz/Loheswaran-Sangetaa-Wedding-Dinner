@@ -48,13 +48,13 @@ button { font: inherit; }
   background: #8f7584;
   transition: opacity .9s ease, visibility .9s;
   --cx: 50%; --cy: 50%;
-  --env-img: url("../assets/images/envelope-lace-portrait.webp");
-  --env-ph: url("data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADQBgCdASoUACQAPtFkqE8oJaOiKrgIAQAaCWcAxvXeZYQGUl1OvCg0HAkCFlX9CfAzxnP/uPb63n7dXaCJPmgA+EEfxnxKthFZrMv1eXYJe8leibVBhJFtaLNH0+E0nHvVKBv+Dmelojto2jZ4QMExj2P6+I+bF+em3Mv0niVpH2ahlHA9Vj6F4ccmezYVHiNVK2aPhRLUsjVYYlYrm22xpwbzNcrDuDjaiInn/3H1Ru/mfFE7ZKHEXABO4daQfMK37Me/z/DiG7jQCcZtzg+4g7vitHrLvalDHG540/905f8YuR6/3Y8hzRAqP0uNIkpTxHo7iRXu+a0BLAgsAA==");
-  --seal-img: url("../assets/images/seal-lace-portrait.webp");
+  --env-img: url("../assets/images/envelope-lace2-portrait.webp");
+  --env-ph: url("data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAACwBgCdASoUACQAPtFgp08oJaMiKrgIAQAaCWcAxkGMYrbXTY0mz2Yo31xVHn0gDTYPK0gL3ZfCVhgc7UYqQAD+sQj/OQskUx6mtIbvaKsu2icf1F1ZEHppT3rWWqHus1tx1HbYHzzDvq/fsIGwIIQxzegMSuNte3HGcCaRrkew93clVqmkHgltTSVmOGKZSaYQBDtYnB/szZw0pdYIdXFygSUNmI02qfwnDCQ51jsWJICKPPaymwd9GglZG4Bg+DaxmTablI0s1HszL257dXxs33qf6YY9hlH3pitVYFCrJJjpLL0NVxz1UGtM88L422tcaiybmiLh02WngIKNExs9sZgk/tzQWygnLfbOKDoKSqTxgDe1vXSesqKQ+0+oTKSiVUlpsso+DZPtVwhm3DRwS8QAgAAA");
+  --seal-img: url("../assets/images/seal-lace2-portrait.webp");
 }
 @media (min-aspect-ratio: 1/1) {
-  .cover { --env-img: url("../assets/images/envelope-lace-landscape.webp"); --env-ph: url("data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASogABIAPtFWo0uoJKMhsAgBABoJZwDMI3qYoHGbVHaXl511c5mrd5c6HztwaefS8PEjKAD+kV0MUxfr0f0qc74Cg3H1qxT1QHQguaj1R5aDp3vS4B7taIigvTsVq+0HfGmMhKFwGCuLjt7O6aKrVDieapxF+rTURiYx7W+bt4wYxhMZggNB77K3mS9OXCajK86Q0T4yXapm+5tIXxFCRvv1nQsZEhXWmMp2qW16q8l+VIVdvXfDrFs9xAj6euR5nYgAAA==");
-    --seal-img: url("../assets/images/seal-lace-landscape.webp"); }
+  .cover { --env-img: url("../assets/images/envelope-lace2-landscape.webp"); --env-ph: url("data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAwBgCdASogABIAPtFYpEuoJSOhsAgBABoJZwDO8bYxlgADrSnEap4xlv0Orn2dZ7CajcKqpM62dkAAAP7XMrmd/WxwaMNyzzdz1tv9pMdWjSwjMAK/UXjUQ4MgN3sehWURftMCCAr58AbKOWqFNrUoPKJdtgSoPzp+GfzlIXm3NHKYvaxs2hOrHW9/Q9Hfpf/tu+OhXn8vmKhGZ8Qsxe26yqPvyc3mVmwV0DxABdaw7/8FLtmOZILVe0qLZyBDBIohtTtECcUsLQLWp3dFdRmlCyYwW6NZAAA=");
+    --seal-img: url("../assets/images/seal-lace2-landscape.webp"); }
 }
 .cover.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -65,7 +65,7 @@ button { font: inherit; }
     radial-gradient(ellipse at 50% 42%, rgba(255, 240, 248, .35) 0%, rgba(255, 240, 248, 0) 55%),
     radial-gradient(ellipse at 50% 50%, rgba(80, 50, 70, 0) 55%, rgba(80, 50, 70, .35) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .45 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #bba3b1, #a68a9a 60%, #9a7e8e);
+    linear-gradient(160deg, #b99aa6, #a07a8a 60%, #8e6576);
 }
 .lace { position: absolute; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .35)) drop-shadow(0 2px 2px rgba(70, 40, 60, .35)); --lb: 52px; --lc: 120px; }
 @media (max-width: 600px) { .lace { --lb: 38px; --lc: 88px; } }

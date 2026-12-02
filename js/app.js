@@ -46,8 +46,8 @@
      seal = centre + radius of the printed seal in the photo (original pixels). The photo is placed
      so the seal sits exactly in the middle of the screen, scaled just enough to cover every edge. */
   var ENVELOPES = {
-    portrait:  { w: 768,  h: 1376, seal: [380.5, 685.5, 131] },
-    landscape: { w: 1376, h: 768,  seal: [689.5, 383.5, 143] }
+    portrait:  { w: 768,  h: 1376, seal: [383, 689, 138] },
+    landscape: { w: 1376, h: 768,  seal: [688, 385, 145] }
   };
   function layoutEnvelope() {
     var W = window.innerWidth, H = window.innerHeight;
