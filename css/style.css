@@ -1004,3 +1004,12 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .family__crown { width: 84px !important; height: 35px !important; margin-bottom: 8px !important; filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)) drop-shadow(0 2px 2px rgba(110, 70, 20, .35)); }
 .family__crown g[fill="none"] { stroke-width: 2.6 !important; }
 @media (max-width: 899px) { .count .details__kicker { font-size: 11.5px !important; letter-spacing: .22em !important; } }
+
+/* keep the countdown label inside the arch curve */
+.count { padding-top: 92px !important; }
+.count .details__kicker { padding: 0 34px; }
+.count .details__kicker::before, .count .details__kicker::after { width: 18px !important; flex: none; }
+@media (max-width: 420px) {
+  .count .details__kicker { font-size: 10.5px !important; letter-spacing: .18em !important; padding: 0 30px; gap: 8px !important; }
+  .count .details__kicker::before, .count .details__kicker::after { width: 12px !important; }
+}
