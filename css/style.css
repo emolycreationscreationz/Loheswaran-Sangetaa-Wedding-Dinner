@@ -715,3 +715,24 @@ body { background: #3b0d16 url("../assets/images/velvet.webp") center top / 100%
 /* footer on paper */
 .credit__text { color: var(--gold-dk) !important; }
 .family, .hero__details { padding-top: 24px !important; padding-bottom: 34px !important; }
+/* =================== WARM VINTAGE PAPER + bolder credit =================== */
+.main {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 236, 200, .55) 0%, rgba(255, 236, 200, 0) 45%) padding-box,
+    radial-gradient(ellipse at 50% 50%, rgba(120, 70, 40, 0) 55%, rgba(120, 60, 40, .22) 100%) padding-box,
+    radial-gradient(circle at 12% 22%, rgba(150, 95, 50, .10) 0 2%, transparent 7%) padding-box,
+    radial-gradient(circle at 88% 64%, rgba(150, 95, 50, .09) 0 2.5%, transparent 8%) padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E") padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%23a8803f' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M60 12c14 14 20 30 0 52-20-22-14-38 0-52Z'/%3E%3Cpath d='M60 64c-8 10-26 12-34 2 10-4 22-4 34-2Zm0 0c8 10 26 12 34 2-10-4-22-4-34-2Z'/%3E%3Cpath d='M60 64v30M48 100c4-8 20-8 24 0-4 8-20 8-24 0Z'/%3E%3Cpath d='M0 90c14 14 22 30 0 54M120 90c-14 14-22 30 0 54'/%3E%3C/g%3E%3C/svg%3E") padding-box,
+    linear-gradient(175deg, #f6ecdc, #efe1ca 55%, #e9d8bd) padding-box !important;
+}
+/* section headings a touch warmer */
+.details__kicker, .family__kicker, .venue__kicker { color: #9a6f2e !important; }
+.person__addr, .person__rel, .details__hint { color: #6b4a34 !important; }
+
+/* footer credit: bold */
+.credit__text { font-weight: 700 !important; font-size: 13px !important; letter-spacing: .32em !important; color: #8a6224 !important; }
+.credit__text span { font-size: 38px !important; -webkit-text-stroke: .7px #b98d45;
+  background: linear-gradient(180deg, #e9c46a, #b8862c 55%, #8f6420) !important; -webkit-background-clip: text !important; background-clip: text !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 225, .8)); }
