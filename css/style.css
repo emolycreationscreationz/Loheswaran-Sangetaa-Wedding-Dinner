@@ -600,3 +600,74 @@ body.is-revealed .bg { transform: scale(1); }
 
 /* seal follows the top flap (positioned by js) */
 .cover.is-open .seal { transition: none !important; }
+/* =================== LACE THEME: inside pages =================== */
+/* burgundy damask velvet behind everything (fixed layer), no arch / floral wallpaper, no petals */
+.bg { background: #3b0d16 url("../assets/images/velvet.webp") center / cover no-repeat !important; transform: none !important; }
+.falling, .gframe { display: none !important; }
+
+/* lace-framed ivory card: the client's lace frame, corners intact, edges repeat to fit any height */
+.lacecard, .details, .family__panel {
+  background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border-style: solid;
+  --k: .3;
+  border-width: calc(260px * var(--k)) calc(150px * var(--k)) calc(290px * var(--k));
+  border-image: url("../assets/images/frame-lace-portrait.webp") 260 150 290 / calc(260px * var(--k)) calc(150px * var(--k)) calc(290px * var(--k)) round;
+  filter: drop-shadow(0 18px 30px rgba(20, 0, 6, .55));
+  padding: 6px 4px 10px !important;
+}
+.details::before, .details::after, .family__panel::before { display: none !important; }
+/* plain ivory centre (smooth, no repeated bands) */
+.lacecard, .details, .family__panel {
+  background: radial-gradient(ellipse at 50% 40%, #f6f5f2 0%, #ecebe7 70%, #e2e0db 100%) padding-box !important;
+}
+body { background: #3b0d16 url("../assets/images/velvet.webp") center top / 100% auto repeat-y; }
+@media (max-width: 899px) {
+  .details__kicker { letter-spacing: .22em !important; font-size: 10px !important; }
+  .details__kicker::before, .details__kicker::after { width: 18px !important; }
+}
+.details__corner, .family__corner, .family__crown { display: none !important; }
+@media (min-width: 900px) {
+  .lacecard, .details, .family__panel {
+    --k: .4;
+    border-width: calc(200px * var(--k)) calc(260px * var(--k)) calc(215px * var(--k));
+    border-image: url("../assets/images/frame-lace-landscape.webp") 200 260 215 / calc(200px * var(--k)) calc(260px * var(--k)) calc(215px * var(--k)) round;
+    padding: 10px 10px 14px !important;
+  }
+}
+
+/* lace trim between sections */
+.laceband { position: relative; z-index: 2; height: clamp(110px, 18vw, 170px); margin: -10px 0;
+  background: url("../assets/images/lace-band.webp") 50% 50% / auto 100% repeat-x;
+  filter: drop-shadow(0 6px 10px rgba(20, 0, 6, .5)); }
+.laceband--thin { height: clamp(80px, 12vw, 120px); }
+
+/* ---------- page 1: couple photo + countdown ---------- */
+.yesart { background: transparent !important; }
+.yesart__blur { display: none !important; }
+.yesart__photo { filter: saturate(.9) contrast(1.02) !important; }
+.yesart__fx { background: radial-gradient(ellipse at 50% 50%, rgba(40, 0, 10, 0) 55%, rgba(40, 0, 10, .45) 100%) !important; }
+.yesart__fx::before { opacity: .08 !important; }
+.yesart__fx::after { display: none; }
+.yes__side::before, .yes__side::after { display: none !important; }
+@media (min-aspect-ratio: 4/5) {
+  .yesart__photo { border: 8px solid #f6f1ea !important; outline: 1px solid rgba(255, 255, 255, .5) !important; outline-offset: -14px !important;
+    box-shadow: 0 0 0 1px rgba(120, 30, 50, .4), 0 24px 50px rgba(15, 0, 4, .65) !important; }
+}
+.count { max-width: 620px !important; }
+.count__grid { gap: clamp(6px, 2vw, 14px) !important; }
+
+/* ---------- family: card on velvet ---------- */
+.family { background: none !important; padding: 40px 14px 50px !important; }
+.family::before, .family::after { display: none !important; }
+.family__panel { max-width: 1000px !important; }
+
+/* ---------- wedding dinner: names on ivory tulle ---------- */
+.hero__top { background: #efe9e4 url("../assets/images/tulle.webp") center / cover no-repeat; }
+.hero__text { padding-top: 9vh !important; padding-bottom: 7vh !important; }
+.hero__text > * { text-shadow: 0 0 14px rgba(255, 252, 248, .95), 0 0 4px rgba(255, 252, 248, .9) !important; }
+.hero__details { padding: 40px 14px 70px !important; }
+
+/* ---------- footer on velvet ---------- */
+.credit { background: none !important; padding: 26px 16px 40px !important; }
+.credit__text { color: rgba(246, 236, 238, .85) !important; }

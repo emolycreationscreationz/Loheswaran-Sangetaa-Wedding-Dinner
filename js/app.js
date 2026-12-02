@@ -117,6 +117,7 @@
     setTimeout(function () { d.remove(); }, dur * 1000 + 500);
   }
   function startFalling() {
+    return;   // petal shower removed for the lace theme
     if (reduce || fallTimer) return;
     for (var k = 0; k < 10; k++) dropOne(Math.random() * 60 - 10);
     fallTimer = setInterval(function () { if (!document.hidden) dropOne(); }, 650);
@@ -341,7 +342,7 @@
       var full = $("#dateFull");
       full.textContent = (C.dayName ? C.dayName + ", " : "") + C.day + " " + C.month + " " + C.year + "  ·  " + C.time;
       full.classList.add("is-in");
-      if (typeof dropOne === "function") for (var k = 0; k < 18; k++) setTimeout(dropOne, k * 60);
+      
     }
   }
   scratches.forEach(function (fig) {
