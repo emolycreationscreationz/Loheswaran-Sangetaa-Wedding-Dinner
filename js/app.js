@@ -221,6 +221,11 @@
         f.el.style.transform = s.tr;
         f.el.style.opacity = (1 - Math.max(0, p - .7) / .3 * .9).toFixed(3);
         f.box.classList.toggle("is-done", t >= 1);
+        if (f.k === "t") {                      // the wax seal rides up with the top flap
+          var H2 = window.innerHeight / 2, dy = -H2 * 1.18 * p * .92;
+          seal.style.transform = "translateY(" + dy.toFixed(1) + "px) scale(" + (1 - .12 * p).toFixed(3) + ")";
+          seal.style.opacity = (1 - Math.max(0, p - .55) / .45).toFixed(3);
+        }
       });
       flapRAF = all ? null : requestAnimationFrame(frame);
     }
@@ -250,7 +255,6 @@
       if (reduce) { FLAPS.forEach(function (f) { f.box.classList.add("is-done"); }); return; }
       runFlaps(["t", "b", "l", "r"], 1900, 0);
     });
-    at(1200, function () { cover.classList.add("is-lifted"); });   // seal lifts away as the tulle clears it
     at(2300, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
@@ -262,6 +266,7 @@
     timers.forEach(clearTimeout); timers = [];
     cover.className = "cover";
     resetFlaps();
+    seal.style.transform = seal.style.opacity = "";
     sparksBox.innerHTML = "";
     document.body.classList.remove("is-revealed");
     main.classList.remove("is-shown");
