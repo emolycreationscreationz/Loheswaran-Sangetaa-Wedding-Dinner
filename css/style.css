@@ -1313,3 +1313,24 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-part3 .sp--l { transform: translateY(-4.4%) scale(.82, 1.06) !important; }
 .cover--satin.is-part3 .sp--r { transform: translateY(-4.4%) scale(.91, 1) !important; }
 .cover--satin.is-part3 .sp--b { transform: scale(1.08, .68) !important; }
+/* =================== SATIN ENVELOPE v7: the envelope itself opens onto warm light (no second picture) =================== */
+.sinside { display: none !important; }
+/* warm light inside the envelope */
+.sin3 { display: block !important; z-index: 0;
+  background: radial-gradient(ellipse 38% 46% at 50% 52%, #fffdf6 0%, #fff4dc 30%, rgba(246, 214, 160, .95) 58%, rgba(214, 160, 96, .9) 80%, #9a5a2c 100%) !important; }
+/* inner back flap seen once the top flap lifts: same red satin, shorter point */
+.sdark3 { display: block !important; z-index: 0; clip-path: polygon(-1% -1%, 101% -1%, 50% 28%) !important;
+  background: url("../assets/images/satin-env.webp") center top / 100% 66% no-repeat !important; filter: brightness(.82) saturate(1.05); }
+.sdark3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 0, 8, .1), rgba(40, 0, 8, .35)); }
+/* sides and bottom never fade: they gather back like cloth */
+.sp, .cover--satin.is-part3 .sp { opacity: 1 !important; filter: none !important; }
+.cover--satin.is-part3 .sp { transition: transform 1.6s cubic-bezier(.45, .05, .2, 1) !important; }
+.cover--satin.is-part3 .sp--l { transform: scale(.64, 1) !important; }
+.cover--satin.is-part3 .sp--r { transform: scale(.64, 1) !important; }
+.cover--satin.is-part3 .sp--b { transform: scale(1, .56) !important; }
+/* soft shadow where the cloth meets the light */
+.sp--l, .sp--r, .sp--b { box-shadow: none; }
+.sin3::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 52%, transparent 55%, rgba(60, 10, 10, .35) 100%); }
+/* light swells, then the invitation */
+.slight3 { background: radial-gradient(ellipse at 50% 52%, #fffefa 0%, #fff6e4 45%, rgba(255, 238, 210, .85) 100%) !important; transition: opacity .8s ease !important; }
