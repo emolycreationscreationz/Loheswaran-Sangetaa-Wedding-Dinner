@@ -1349,3 +1349,39 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-swap .slight3 { opacity: .5 !important; transition: opacity .25s ease !important; }
 .cover--satin.is-video:not(.is-swap) .slight3 { opacity: 0; transition: opacity .6s ease !important; }
 .cover--satin.is-light3 .slight3 { opacity: .9 !important; transition: opacity .8s ease !important; }
+/* =================== SATIN ENVELOPE v9: paper flap opens onto the client's video =================== */
+.sin3, .sdark3, .sinside { display: none !important; }
+/* the video is the inside of the envelope, paused on its first frame until the hand-over */
+.svid { z-index: 0 !important; opacity: 1 !important; transition: none !important; }
+/* dark cavity behind the lifting flap */
+.scav { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  clip-path: polygon(-1% -1%, 101% -1%, var(--mx) var(--my));
+  background: radial-gradient(ellipse at 50% 85%, #2a0509 0%, #120204 60%, #1d0307 100%); transition: opacity .35s ease; }
+.cover--satin.is-flip9 .scav { opacity: 1; }
+.cover--satin.is-part9 .scav { opacity: 0; transition: opacity .7s ease; }
+.sp { z-index: 2 !important; }
+
+/* top flap flips up like paper: front face, then its lit pink underside */
+.sflap { z-index: 3; transform-origin: 50% 0; transform-style: preserve-3d; transform: rotateX(0); }
+.sflap__front { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sflap__back { display: block !important; position: absolute; inset: 0; transform: rotateX(180deg);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  clip-path: polygon(-1% 101%, 101% 101%, var(--mx) calc(100% - var(--my)));
+  background: radial-gradient(ellipse at 50% 100%, #f2a9ae 0%, #e07f88 35%, #c4505d 75%, #a83a48 100%); }
+.cover--satin.is-flip9 .sflap { animation: paperFlip 1.15s cubic-bezier(.45, .05, .3, 1) forwards !important; }
+@keyframes paperFlip {
+  0%   { transform: rotateX(0deg); filter: brightness(1) saturate(1); opacity: 1; }
+  55%  { transform: rotateX(-62deg); filter: brightness(1.55) saturate(.72); opacity: 1; }
+  85%  { transform: rotateX(-84deg); filter: brightness(1.7) saturate(.6); opacity: 1; }
+  100% { transform: rotateX(-90deg); filter: brightness(1.7) saturate(.6); opacity: 0; }
+}
+}
+
+/* sides gather onto the video's first frame, then step aside as the video plays on */
+.cover--satin.is-part9 .sp { transition: transform 1.1s cubic-bezier(.45, .05, .25, 1) !important; }
+.cover--satin.is-part9 .sp--l { transform: translateY(-4.4%) scale(.82, 1.06) !important; }
+.cover--satin.is-part9 .sp--r { transform: translateY(-4.4%) scale(.91, 1) !important; }
+.cover--satin.is-part9 .sp--b { transform: scale(1.08, .68) !important; }
+.cover--satin.is-play9 .sp { opacity: 0 !important; transition: transform .4s ease, opacity .28s ease !important; }
+
+.cover--satin.is-light3 .slight3 { opacity: .9 !important; transition: opacity .8s ease !important; }

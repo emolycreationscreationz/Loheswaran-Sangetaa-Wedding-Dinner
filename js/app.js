@@ -204,24 +204,21 @@
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    // unlock the video for mobile autoplay within the tap
     if (envVideo) { var pp = envVideo.play(); if (pp && pp.then) pp.then(function () { envVideo.pause(); envVideo.currentTime = 0; }).catch(function () {}); }
     cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
-    at(3200, function () { cover.classList.add("is-flap3"); });         // top flap pulls up
-    at(3800, function () { cover.classList.add("is-part3"); });         // sides gather, bottom folds
-    at(5150, function () {                                              // hand over to the video
-      if (!envVideo || envVideo.readyState < 2) { finishOpening(); return; }
-      cover.classList.add("is-swap");
+    at(3200, function () { cover.classList.add("is-flip9"); });         // top flap flips up like paper
+    at(4050, function () { cover.classList.add("is-part9"); });         // sides gather onto the inside
+    at(5000, function () {                                              // the inside (video) carries on opening
+      cover.classList.add("is-play9");
+      if (!envVideo || envVideo.readyState < 2) { at(500, finishOpening); return; }
       envVideo.currentTime = 0;
       envVideo.playbackRate = 1.15;
       var p = envVideo.play();
       if (p && p.catch) p.catch(function () { finishOpening(); });
-      at(120, function () { cover.classList.add("is-video"); });
-      at(450, function () { cover.classList.remove("is-swap"); });
       envVideo.onended = finishOpening;
-      at(6000, finishOpening);                                          // safety net
+      at(6000, finishOpening);
     });
   }
 
