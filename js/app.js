@@ -195,15 +195,15 @@
     cover.classList.add("is-pressed");                       // gold glow runs out to the edges; logo floats and turns
     at(2300, function () { magic(36); });                    // ...then dissolves into sparkles
     at(2900, function () { cover.classList.add("is-gone-logo"); });
-    at(3000, function () { cover.classList.add("is-top"); }); // top flap first
-    at(3350, function () {                                   // then left, right and bottom together
-      cover.classList.add("is-sides", "is-open");
+    at(3000, function () {                                   // top flap folds open, the first page shows inside
+      cover.classList.add("is-top", "is-open");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       window.scrollTo(0, 0);
     });
-    at(5300, function () {
+    at(3600, function () { cover.classList.add("is-sides"); });   // then left, right and bottom together
+    at(5600, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
     });
