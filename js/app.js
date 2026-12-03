@@ -69,7 +69,7 @@
       s.style.setProperty("--sy0", cy + (Math.random() - .5) * r.height * .5 + "px");
       s.style.setProperty("--x", Math.cos(a) * d + "px");
       s.style.setProperty("--y", Math.sin(a) * d - 40 + "px");
-      s.style.setProperty("--sz", (5 + Math.random() * 9) + "px");
+      s.style.setProperty("--sz", (3 + Math.random() * 4) + "px");
       s.style.setProperty("--d", (1.1 + Math.random() * 1.1) + "s");
       s.style.setProperty("--delay", (Math.random() * .5) + "s");
       sparksBox.appendChild(s);
@@ -188,22 +188,23 @@
   function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
 
   function open() {
-    if (cover.classList.contains("is-pressed")) return;
+    if (cover.classList.contains("is-tap")) return;
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    cover.classList.add("is-pressed");                       // gold glow runs out to the edges; logo floats and turns
-    at(2300, function () { magic(36); });                    // ...then dissolves into sparkles
-    at(2900, function () { cover.classList.add("is-gone-logo"); });
-    at(3000, function () {                                   // top flap folds open, the first page shows inside
-      cover.classList.add("is-top", "is-open");
+    cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
+    at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
+    at(3100, function () { cover.classList.add("is-dust"); magic(26); });   // ...and becomes gold dust
+    at(3250, function () { cover.classList.add("is-top2"); });          // top flap folds up
+    at(4000, function () { cover.classList.add("is-sides2"); });        // the other three sides open together
+    at(5200, function () {                                              // open envelope fades into the invitation
+      cover.classList.add("is-fade", "is-open");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       window.scrollTo(0, 0);
     });
-    at(3600, function () { cover.classList.add("is-sides"); });   // then left, right and bottom together
-    at(5600, function () {
+    at(6300, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
     });

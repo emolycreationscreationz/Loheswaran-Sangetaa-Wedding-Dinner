@@ -1151,9 +1151,9 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 /* gold glow uses a mask of the raised details, so only flowers, leaves and piping light up */
 .senv__gold { mix-blend-mode: screen !important; background: url("../assets/images/satin-env-gold.webp") center / 100% 100% no-repeat !important;
   filter: drop-shadow(0 0 6px rgba(255, 200, 110, .55)); }
-.cover--satin.is-pressed .senv__gold { opacity: 1 !important; }
 
-.cover--satin.is-top .senv__gold { opacity: 0 !important; transition: opacity .7s ease !important; }
+
+
 /* =================== SATIN ENVELOPE v3 =================== */
 /* clean gathered fabric under the medallion (no blur / bloom) */
 .cover--satin.is-pressed .sp { background-image: url("../assets/images/satin-env-open2.webp") !important; }
@@ -1170,8 +1170,8 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
   -webkit-mask-position: var(--mx) var(--my); mask-position: var(--mx) var(--my);
   -webkit-mask-size: 0% 0%; mask-size: 0% 0%;
   transition: -webkit-mask-size 2.4s cubic-bezier(.3, .5, .3, 1), mask-size 2.4s cubic-bezier(.3, .5, .3, 1), opacity .5s ease !important; }
-.cover--satin.is-pressed .senv__gold { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; opacity: 1 !important; }
-.cover--satin.is-top .senv__gold { opacity: 0 !important; transition: opacity .6s ease !important; }
+
+
 
 /* flaps fold open on their hinges like a real envelope */
 .senv { perspective: 1400px; perspective-origin: var(--mx) var(--my); transform-style: preserve-3d; }
@@ -1189,3 +1189,47 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-sides .sp--r { animation: foldR 1.8s cubic-bezier(.5, .05, .35, 1) forwards; }
 .cover--satin.is-sides .sp--b { animation: foldB 1.8s cubic-bezier(.5, .05, .35, 1) forwards; }
 .cover--satin.is-top .sp--t, .cover--satin.is-sides .sp--l, .cover--satin.is-sides .sp--r, .cover--satin.is-sides .sp--b { transform: none; }
+/* =================== SATIN ENVELOPE v4 (matches the reference video) =================== */
+.senv { perspective: 1600px; perspective-origin: 50% 0%; }
+.sinside, .sflap__front, .sflap__back { position: absolute; inset: 0; }
+.sinside { background: url("../assets/images/satin-env-inside.webp") center / 100% 100% no-repeat; z-index: 0; }
+.sp { animation: none !important; transform: none; opacity: 1; z-index: 1;
+  transition: transform 1.1s cubic-bezier(.4, 0, .2, 1), opacity 1.1s ease !important; }
+.cover--satin.is-spin .sp, .cover--satin.is-spin .sflap__front { background-image: url("../assets/images/satin-env-open3.webp") !important; }
+
+/* top flap: folds up over the top edge, showing its satin underside */
+.sflap { position: absolute; inset: 0; z-index: 3; transform-origin: 50% 0; transform-style: preserve-3d;
+  transition: transform 1.25s cubic-bezier(.45, .05, .25, 1), opacity .5s ease .95s; }
+.sflap__front { background: url("../assets/images/satin-env.webp") center / 100% 100% no-repeat;
+  clip-path: polygon(-1% -1%, 101% -1%, var(--mx) var(--my)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sflap__back { transform: rotateX(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  clip-path: polygon(-1% 101%, 101% 101%, var(--mx) calc(100% - var(--my)));
+  background: linear-gradient(180deg, #b8323f, #e06a72 55%, #f19aa0); }
+.cover--satin.is-top2 .sflap { transform: rotateX(178deg); opacity: 0; }
+
+/* the other three sides ease outward and dissolve into the open envelope */
+.cover--satin.is-sides2 .sp--l { transform: translateX(-6%); opacity: 0; }
+.cover--satin.is-sides2 .sp--r { transform: translateX(6%); opacity: 0; }
+.cover--satin.is-sides2 .sp--b { transform: translateY(6%); opacity: 0; }
+
+/* finally the open envelope fades softly into the invitation */
+.cover--satin.is-fade .sinside { opacity: 0; transition: opacity 1.1s ease; }
+
+/* gold shimmer: a soft ring that sweeps out across the flowers and is gone */
+.senv__gold { opacity: 0; transition: none !important; -webkit-mask-size: auto !important; mask-size: auto !important;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), transparent 0, transparent calc(var(--r) - 30%), #000 calc(var(--r) - 14%), #000 calc(var(--r) + 4%), transparent calc(var(--r) + 20%)) !important;
+          mask-image: radial-gradient(circle at var(--mx) var(--my), transparent 0, transparent calc(var(--r) - 30%), #000 calc(var(--r) - 14%), #000 calc(var(--r) + 4%), transparent calc(var(--r) + 20%)) !important;
+  -webkit-mask-position: 0 0 !important; mask-position: 0 0 !important; --r: 0%; }
+@property --r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes sweep { 0% { --r: 0%; opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { --r: 130%; opacity: 0; } }
+.cover--satin.is-glow .senv__gold { animation: sweep 2.3s cubic-bezier(.3, .1, .45, 1) forwards !important; }
+
+/* logo: gentle float, one slow turn in place, then turns to gold dust */
+.slogo { animation: lbreathe 3s ease-in-out infinite; }
+.cover--satin.is-tap .slogo { pointer-events: none; }
+.cover--satin.is-tap .slogo::after { display: none; }
+.cover--satin.is-tap .cover__hint { opacity: 0 !important; animation: none !important; }
+.cover--satin.is-spin .slogo { animation: lturn 1.4s cubic-bezier(.45, .05, .4, 1) forwards !important; }
+@keyframes lturn { 0% { transform: translateY(0) rotateY(0); } 15% { transform: translateY(-2%) rotateY(0); } 100% { transform: translateY(-2%) rotateY(360deg); } }
+.cover--satin.is-dust .slogo { animation: none !important; transform: translateY(-2%); opacity: 0; filter: blur(5px);
+  transition: opacity .55s ease, filter .55s ease; }
