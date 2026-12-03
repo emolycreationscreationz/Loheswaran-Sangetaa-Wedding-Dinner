@@ -1334,3 +1334,18 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
   background: radial-gradient(ellipse 60% 70% at 50% 52%, transparent 55%, rgba(60, 10, 10, .35) 100%); }
 /* light swells, then the invitation */
 .slight3 { background: radial-gradient(ellipse at 50% 52%, #fffefa 0%, #fff6e4 45%, rgba(255, 238, 210, .85) 100%) !important; transition: opacity .8s ease !important; }
+/* =================== SATIN ENVELOPE v8: our opening hands over to the client's video =================== */
+/* inner red flap matches the video's top flap */
+.sdark3 { clip-path: polygon(-1% -1%, 101% -1%, 50% 24%) !important; background-size: 100% 57% !important; }
+/* sides gather to the pose the video starts from */
+.cover--satin.is-part3 .sp--l { transform: translateY(-4.4%) scale(.82, 1.06) !important; }
+.cover--satin.is-part3 .sp--r { transform: translateY(-4.4%) scale(.91, 1) !important; }
+.cover--satin.is-part3 .sp--b { transform: scale(1.08, .68) !important; }
+/* the video sits on top, invisible until the hand-over */
+.svid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 5; opacity: 0;
+  transition: opacity .45s ease; pointer-events: none; background: transparent; }
+.cover--satin.is-video .svid { opacity: 1; }
+/* a soft warm glow covers the hand-over moment */
+.cover--satin.is-swap .slight3 { opacity: .5 !important; transition: opacity .25s ease !important; }
+.cover--satin.is-video:not(.is-swap) .slight3 { opacity: 0; transition: opacity .6s ease !important; }
+.cover--satin.is-light3 .slight3 { opacity: .9 !important; transition: opacity .8s ease !important; }

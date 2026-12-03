@@ -187,27 +187,41 @@
   var timers = [];
   function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
 
+  var envVideo = $("#envVideo");
+  if (envVideo) { try { envVideo.load(); } catch (e) {} }
+  function finishOpening() {
+    if (cover.classList.contains("is-light3")) return;
+    cover.classList.add("is-light3");                                   // light swells, invitation underneath
+    document.body.classList.add("is-revealed");
+    main.classList.add("is-shown");
+    main.setAttribute("aria-hidden", "false");
+    window.scrollTo(0, 0);
+    at(450, function () { cover.classList.add("is-fade3", "is-open"); });
+    at(1500, function () { cover.classList.add("is-gone"); document.body.classList.remove("is-locked"); });
+  }
   function open() {
     if (cover.classList.contains("is-tap")) return;
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+    // unlock the video for mobile autoplay within the tap
+    if (envVideo) { var pp = envVideo.play(); if (pp && pp.then) pp.then(function () { envVideo.pause(); envVideo.currentTime = 0; }).catch(function () {}); }
     cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
-    at(3200, function () { cover.classList.add("is-flap3"); });         // top flap pulls up, dark inside
-    at(3800, function () { cover.classList.add("is-part3"); });         // sides part into a glowing cream X, bottom drops
-    at(5000, function () {                                              // light swells, invitation underneath
-      cover.classList.add("is-light3");
-      document.body.classList.add("is-revealed");
-      main.classList.add("is-shown");
-      main.setAttribute("aria-hidden", "false");
-      window.scrollTo(0, 0);
-    });
-    at(5400, function () { cover.classList.add("is-fade3", "is-open"); });
-    at(6400, function () {
-      cover.classList.add("is-gone");
-      document.body.classList.remove("is-locked");
+    at(3200, function () { cover.classList.add("is-flap3"); });         // top flap pulls up
+    at(3800, function () { cover.classList.add("is-part3"); });         // sides gather, bottom folds
+    at(5150, function () {                                              // hand over to the video
+      if (!envVideo || envVideo.readyState < 2) { finishOpening(); return; }
+      cover.classList.add("is-swap");
+      envVideo.currentTime = 0;
+      envVideo.playbackRate = 1.15;
+      var p = envVideo.play();
+      if (p && p.catch) p.catch(function () { finishOpening(); });
+      at(120, function () { cover.classList.add("is-video"); });
+      at(450, function () { cover.classList.remove("is-swap"); });
+      envVideo.onended = finishOpening;
+      at(6000, finishOpening);                                          // safety net
     });
   }
 
