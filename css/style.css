@@ -1296,3 +1296,14 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-light3 .senv { }
 .cover--satin.is-fade3 { opacity: 0 !important; transition: opacity .9s ease !important; }
 .cover--satin.is-fade3::before { opacity: 0; }
+/* =================== SATIN ENVELOPE v6: cloth gathers (no cutting) into the open envelope =================== */
+.sin3, .sdark3 { display: none !important; }
+.sinside { display: block !important; z-index: 0; }
+.senv { transition: none !important; --plx: 50% !important; --prx: 50% !important; --pby: 42.44% !important; }
+.sp--l { clip-path: polygon(-1% -1%, var(--mx) var(--my), -1% 101%) !important; transform-origin: 0 50%; }
+.sp--r { clip-path: polygon(101% -1%, var(--mx) var(--my), 101% 101%) !important; transform-origin: 100% 50%; }
+.sp--b { clip-path: polygon(-1% 101%, var(--mx) var(--my), 101% 101%) !important; transform-origin: 50% 100%; }
+.cover--satin.is-part3 .sp { transition: transform 1.45s cubic-bezier(.45, .05, .25, 1), opacity .5s ease .95s !important; opacity: 0 !important; }
+.cover--satin.is-part3 .sp--l { transform: scaleX(.7) !important; }
+.cover--satin.is-part3 .sp--r { transform: scaleX(.7) !important; }
+.cover--satin.is-part3 .sp--b { transform: scaleY(.52) !important; }
