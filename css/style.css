@@ -1245,3 +1245,14 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
   transition: opacity .5s ease; }
 .cover--satin.is-top2 .sinside::after { opacity: 1; }
 .cover--satin.is-sides2 .sinside::after { opacity: 0; transition: opacity 1s ease .1s; }
+
+/* no second (open-envelope) picture: the invitation is directly underneath.
+   Top lifts away, then left / right / bottom part cleanly (solid, no cross-fade ghosting). */
+.sinside { display: none !important; }
+.cover--satin.is-top2 { background: transparent !important; }
+.cover--satin.is-top2::before { opacity: 0; transition: opacity .8s ease; }
+.sp { transition: transform 1.6s cubic-bezier(.45, 0, .2, 1), opacity .45s ease 1.2s !important; }
+.cover--satin.is-sides2 .sp--l { transform: translateX(-105%) !important; opacity: 0 !important; }
+.cover--satin.is-sides2 .sp--r { transform: translateX(105%) !important; opacity: 0 !important; }
+.cover--satin.is-sides2 .sp--b { transform: translateY(105%) !important; opacity: 0 !important; }
+.sp { filter: drop-shadow(0 0 14px rgba(20, 0, 4, .55)); }

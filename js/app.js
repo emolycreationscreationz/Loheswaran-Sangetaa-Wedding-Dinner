@@ -195,16 +195,15 @@
     cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
     at(3100, function () { cover.classList.add("is-dust"); magic(26); });   // ...and becomes gold dust
-    at(3250, function () { cover.classList.add("is-top2"); });          // top flap folds up
-    at(4000, function () { cover.classList.add("is-sides2"); });        // the other three sides open together
-    at(5200, function () {                                              // open envelope fades into the invitation
-      cover.classList.add("is-fade", "is-open");
+    at(3250, function () {                                              // top flap lifts; the invitation is underneath
+      cover.classList.add("is-top2", "is-open");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       window.scrollTo(0, 0);
     });
-    at(6300, function () {
+    at(3800, function () { cover.classList.add("is-sides2"); });        // left, right and bottom part together
+    at(5300, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
     });
