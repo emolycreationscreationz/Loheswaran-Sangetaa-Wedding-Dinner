@@ -196,7 +196,7 @@
     main.classList.add("is-shown");
     main.setAttribute("aria-hidden", "false");
     window.scrollTo(0, 0);
-    at(450, function () { cover.classList.add("is-fade3", "is-open"); });
+    at(150, function () { cover.classList.add("is-fade3", "is-open"); });
     at(1500, function () { cover.classList.add("is-gone"); document.body.classList.remove("is-locked"); });
   }
   function open() {
@@ -208,17 +208,18 @@
     cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
-    at(3200, function () { cover.classList.add("is-flip9"); });         // top flap flips up like paper
-    at(4050, function () { cover.classList.add("is-part9"); });         // sides gather onto the inside
-    at(5000, function () {                                              // the inside (video) carries on opening
+    at(3200, function () { cover.classList.add("is-flip9"); });         // top flap tilts back like paper
+    at(3950, function () { cover.classList.add("is-part9"); });         // sides and bottom fold open on their hinges
+    at(4650, function () {                                              // the inside (video) carries on opening
       cover.classList.add("is-play9");
-      if (!envVideo || envVideo.readyState < 2) { at(500, finishOpening); return; }
+      if (!envVideo || envVideo.readyState < 2) { at(300, finishOpening); return; }
       envVideo.currentTime = 0;
-      envVideo.playbackRate = 1.15;
+      envVideo.playbackRate = 1.1;
       var p = envVideo.play();
       if (p && p.catch) p.catch(function () { finishOpening(); });
+      envVideo.ontimeupdate = function () { if (envVideo.currentTime >= 2.3) finishOpening(); };   // fade once the cream is open
       envVideo.onended = finishOpening;
-      at(6000, finishOpening);
+      at(3200, finishOpening);
     });
   }
 

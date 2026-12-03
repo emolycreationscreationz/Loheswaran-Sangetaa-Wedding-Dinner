@@ -1385,3 +1385,18 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-play9 .sp { opacity: 0 !important; transition: transform .4s ease, opacity .28s ease !important; }
 
 .cover--satin.is-light3 .slight3 { opacity: .9 !important; transition: opacity .8s ease !important; }
+/* =================== SATIN ENVELOPE v10 =================== */
+.scav { display: none !important; }
+.senv { perspective: 1300px !important; perspective-origin: 50% 45% !important; transform-style: preserve-3d; }
+/* sides and bottom fold open on their hinges like real envelope flaps, turning fully away */
+.sp--l { transform-origin: 0 50% !important; }
+.sp--r { transform-origin: 100% 50% !important; }
+.sp--b { transform-origin: 50% 100% !important; }
+.cover--satin.is-part9 .sp { opacity: 1 !important; transition: transform 1.05s cubic-bezier(.5, .05, .3, 1), filter 1.05s ease !important; filter: brightness(.6) !important; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cover--satin.is-part9 .sp--l { transform: rotateY(-96deg) !important; }
+.cover--satin.is-part9 .sp--r { transform: rotateY(96deg) !important; }
+.cover--satin.is-part9 .sp--b { transform: rotateX(-96deg) !important; transition-delay: .08s !important; }
+.cover--satin.is-play9 .sp { opacity: 0 !important; transition: opacity .2s ease !important; }
+/* gentle fade into the first page (no white flash) */
+.cover--satin.is-light3 .slight3 { opacity: .3 !important; transition: opacity 1s ease !important; }
+.cover--satin.is-fade3 { transition: opacity 1.2s ease !important; }
