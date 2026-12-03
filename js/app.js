@@ -194,16 +194,18 @@
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
-    at(3100, function () { cover.classList.add("is-dust"); magic(26); });   // ...and becomes gold dust
-    at(3250, function () {                                              // top flap lifts; the invitation is underneath
-      cover.classList.add("is-top2", "is-open");
+    at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
+    at(3200, function () { cover.classList.add("is-flap3"); });         // top flap pulls up, dark inside
+    at(3800, function () { cover.classList.add("is-part3"); });         // sides part into a glowing cream X, bottom drops
+    at(5000, function () {                                              // light swells, invitation underneath
+      cover.classList.add("is-light3");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       window.scrollTo(0, 0);
     });
-    at(3800, function () { cover.classList.add("is-sides2"); });        // left, right and bottom part together
-    at(5300, function () {
+    at(5400, function () { cover.classList.add("is-fade3", "is-open"); });
+    at(6400, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
     });

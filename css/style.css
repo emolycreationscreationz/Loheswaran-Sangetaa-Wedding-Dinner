@@ -1256,3 +1256,43 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-sides2 .sp--r { transform: translateX(105%) !important; opacity: 0 !important; }
 .cover--satin.is-sides2 .sp--b { transform: translateY(105%) !important; opacity: 0 !important; }
 .sp { filter: drop-shadow(0 0 14px rgba(20, 0, 4, .55)); }
+/* =================== SATIN ENVELOPE v5 (reference video 2) =================== */
+@property --plx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --prx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pby { syntax: "<percentage>"; inherits: true; initial-value: 42.44%; }
+.senv { --plx: 50%; --prx: 50%; --pby: 42.44%;
+  transition: --plx 1.5s cubic-bezier(.45, .05, .25, 1), --prx 1.5s cubic-bezier(.45, .05, .25, 1), --pby 1.5s cubic-bezier(.45, .05, .25, 1) .08s; }
+.cover--satin.is-part3 .senv { --plx: 21%; --prx: 79%; --pby: 80%; }
+
+/* inside: glowing cream satin, and the dark back of the envelope above it */
+.sin3, .sdark3, .slight3 { position: absolute; inset: 0; pointer-events: none; }
+.sin3 { z-index: 0;
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 252, 242, .95) 0%, rgba(250, 232, 200, .7) 30%, rgba(225, 190, 140, .35) 60%, rgba(150, 90, 50, .2) 100%),
+              url("../assets/images/satin-beige-tall.webp") center / cover; }
+.sdark3 { z-index: 0; clip-path: polygon(-1% -1%, 101% -1%, var(--mx) var(--my));
+  background: radial-gradient(ellipse at 50% 10%, #6a1422 0%, #3e0912 55%, #5a0f1c 100%); }
+.sp { transition: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
+.sp--l { clip-path: polygon(-1% -1%, var(--plx) var(--my), -1% 101%) !important; }
+.sp--r { clip-path: polygon(101% -1%, var(--prx) var(--my), 101% 101%) !important; }
+.sp--b { clip-path: polygon(-1% 101%, var(--mx) var(--pby), 101% 101%) !important; }
+.cover--satin.is-part3 .sp--l { transform: translateX(-3%) !important; transition: transform 1.5s cubic-bezier(.45, .05, .25, 1) !important; }
+.cover--satin.is-part3 .sp--r { transform: translateX(3%) !important; transition: transform 1.5s cubic-bezier(.45, .05, .25, 1) !important; }
+
+/* top flap pulls up into the top edge, catching the light as it turns */
+.sflap { transition: none !important; }
+.cover--satin.is-top2 .sflap { transform: none; }
+.cover--satin.is-flap3 .sflap { animation: flapUp .85s cubic-bezier(.5, .05, .35, 1) forwards; }
+@keyframes flapUp {
+  0%   { transform: scaleY(1); filter: brightness(1) saturate(1); }
+  45%  { transform: scaleY(.55); filter: brightness(1.45) saturate(.75); }
+  100% { transform: scaleY(0); filter: brightness(1.6) saturate(.6); }
+}
+
+/* light swells and the invitation appears */
+.slight3 { z-index: 6; opacity: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 252, 244, 1) 0%, rgba(255, 244, 222, .9) 40%, rgba(255, 236, 205, .6) 100%);
+  transition: opacity .7s ease; }
+.cover--satin.is-light3 .slight3 { opacity: .85; }
+.cover--satin.is-light3 .senv { }
+.cover--satin.is-fade3 { opacity: 0 !important; transition: opacity .9s ease !important; }
+.cover--satin.is-fade3::before { opacity: 0; }
