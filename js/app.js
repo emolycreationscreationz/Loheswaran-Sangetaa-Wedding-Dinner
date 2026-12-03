@@ -190,14 +190,13 @@
   var envVideo = $("#envVideo");
   if (envVideo) { try { envVideo.load(); } catch (e) {} }
   function finishOpening() {
-    if (cover.classList.contains("is-light3")) return;
-    cover.classList.add("is-light3");                                   // light swells, invitation underneath
+    if (cover.classList.contains("is-fade12")) return;
     document.body.classList.add("is-revealed");
     main.classList.add("is-shown");
     main.setAttribute("aria-hidden", "false");
     window.scrollTo(0, 0);
-    at(150, function () { cover.classList.add("is-fade3", "is-open"); });
-    at(1500, function () { cover.classList.add("is-gone"); document.body.classList.remove("is-locked"); });
+    cover.classList.add("is-fade12", "is-open");
+    at(1200, function () { cover.classList.add("is-gone"); document.body.classList.remove("is-locked"); });
   }
   function open() {
     if (cover.classList.contains("is-tap")) return;
@@ -205,21 +204,17 @@
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
     if (envVideo) { var pp = envVideo.play(); if (pp && pp.then) pp.then(function () { envVideo.pause(); envVideo.currentTime = 0; }).catch(function () {}); }
-    cover.classList.add("is-tap", "is-glow");                           // gold shimmer passes across the flowers
-    at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
-    at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
-    at(3200, function () { cover.classList.add("is-flip9"); });         // top flap tilts back like paper
-    at(3750, function () { cover.classList.add("is-wipe"); });          // light opens from the seal, revealing the inside
-    at(5300, function () {                                              // the inside (video) carries on opening
-      cover.classList.add("is-play9");
-      if (!envVideo || envVideo.readyState < 2) { at(300, finishOpening); return; }
+    cover.classList.add("is-tap", "is-glow");                           // gold glow passes across the flowers
+    at(1700, function () { cover.classList.add("is-spin"); });          // logo floats and turns once
+    at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and disappears in gold dust
+    at(3450, function () {                                              // envelope opens: top first, then the three sides
+      if (!envVideo || envVideo.readyState < 2) { finishOpening(); return; }
       envVideo.currentTime = 0;
-      envVideo.playbackRate = 1.1;
       var p = envVideo.play();
+      cover.classList.add("is-play12");
       if (p && p.catch) p.catch(function () { finishOpening(); });
-      envVideo.ontimeupdate = function () { if (envVideo.currentTime >= 2.3) finishOpening(); };   // fade once the cream is open
       envVideo.onended = finishOpening;
-      at(3200, finishOpening);
+      at(4000, finishOpening);
     });
   }
 

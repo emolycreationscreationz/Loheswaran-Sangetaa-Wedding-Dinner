@@ -1414,3 +1414,13 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-wipe .sring { opacity: 1; transition: opacity .3s ease; }
 .cover--satin.is-play9 .sring { opacity: 0; transition: opacity .5s ease; }
 .cover--satin.is-play9 .sp { opacity: 0 !important; }
+/* =================== SATIN ENVELOPE v12: closed -> open rendered animation =================== */
+.sp--whole { position: absolute; inset: 0; z-index: 1; clip-path: none !important; -webkit-mask-image: none !important; mask-image: none !important;
+  background: url("../assets/images/satin-env.webp") center / 100% 100% no-repeat !important; transform: none !important; opacity: 1 !important; }
+.cover--satin.is-spin .sp--whole { background-image: url("../assets/images/satin-env-open3.webp") !important; }
+.senv__gold { z-index: 2 !important; }
+/* the opening animation: its first frame is exactly the closed envelope without the logo */
+.svid { z-index: 3 !important; opacity: 0 !important; transition: none !important; object-fit: fill; }
+.cover--satin.is-play12 .svid { opacity: 1 !important; }
+.cover--satin.is-fade12 { opacity: 0 !important; transition: opacity 1.1s ease !important; }
+.cover--satin.is-fade12::before { opacity: 0; }
