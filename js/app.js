@@ -42,69 +42,22 @@
   var seal = $("#seal");
   var sparksBox = $("#sparks");
 
-  /* ---------- line the envelope photo up with the screen ----------
-     All points are in the original image's pixels:
-       seal = centre + radius of the seal   tip = bottom point of the top flap
-       tl/tr = where the top flap's edges leave the picture
-       seams = other gold cords that light up (each drawn from its first point outward) */
-  var ENVELOPES = {
-    // Measured from the photos (gold cord centre lines fitted from the pixels).
-    // tip/tl/tr: where the top flap is cut — just below its cords, so the cords lift with the flap.
-    // glowTop: centre line of the top flap's two cords [meeting point, left end, right end].
-    // seams: the other cords, each [start, end]. cord: cord thickness.
-    portrait: {
-      w: 1116, h: 2000, seal: [570, 975, 196], cord: 8,
-      tip: [556.9, 981.3], tl: [-27.5, 0], tr: [1135.6, 0],
-      glowTop: [[556.9, 963.6], [-17.0, 0], [1125.2, 0]],
-      seams: [[[556.9, 963.6], [-10.0, 2000]], [[556.9, 963.6], [1171.9, 2000]]]
-    },
-    landscape: {
-      w: 2000, h: 1116, seal: [998, 564, 106], cord: 13,
-      tip: [999.8, 707.1], tl: [25.0, 0], tr: [1989.9, 0],
-      glowTop: [[999.8, 697.2], [38.6, 0], [1976.1, 0]],
-      seams: [[[790, 545], [0, 1087.6]], [[1214.1, 544.1], [2000, 1084.4]]]
-    }
-  };
-  var SVGNS = "http://www.w3.org/2000/svg";
-  function seamPath(svg, d) {
-    var p = document.createElementNS(SVGNS, "path");
-    p.setAttribute("class", "seam");
-    p.setAttribute("d", d);
-    svg.appendChild(p);
-    var len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 3000) + 2;
-    p.style.setProperty("--len", len);
-  }
+  /* ---------- satin envelope: logo medallion centred on screen ----------
+     Image is 768x1376; the medallion's box (incl. padding) is 222,358 - 546,810. */
+  var ENV = { w: 768, h: 1376, logo: [222, 358, 546, 810] };
   function layoutEnvelope() {
-    var W = window.innerWidth, H = window.innerHeight;
-    var E = W / H >= 1 ? ENVELOPES.landscape : ENVELOPES.portrait;  // same rule as the CSS media query
-    // Place the photo so its seal sits exactly in the middle of the screen, scaled just enough
-    // that the picture still covers every edge.
-    var sx = E.seal[0], sy = E.seal[1];
-    var s = Math.max(W / E.w, H / E.h,
-                     W / (2 * sx), W / (2 * (E.w - sx)),
-                     H / (2 * sy), H / (2 * (E.h - sy)));
-    var ox = W / 2 - sx * s, oy = H / 2 - sy * s;
-    var P = function (pt) { return [ox + pt[0] * s, oy + pt[1] * s]; };
-    var c = P(E.seal), t = P(E.tip), tl = P(E.tl), tr = P(E.tr);
+    var W = window.innerWidth, H = window.innerHeight, s, ox, oy;
+    var lcx = (ENV.logo[0] + ENV.logo[2]) / 2, lcy = (ENV.logo[1] + ENV.logo[3]) / 2;
+    if (W / H >= .8) { s = H / ENV.h; ox = (W - ENV.w * s) / 2; oy = 0; }          // desktop: whole envelope, centred
+    else {                                                                        // phones: fill screen, medallion centred
+      s = Math.max(W / ENV.w, H / ENV.h, W / (2 * lcx), W / (2 * (ENV.w - lcx)), H / (2 * lcy), H / (2 * (ENV.h - lcy)));
+      ox = W / 2 - lcx * s; oy = H / 2 - lcy * s;
+    }
     var st = cover.style;
-    st.setProperty("--bg-size", E.w * s + "px " + E.h * s + "px");
-    st.setProperty("--bg-pos", ox + "px " + oy + "px");
-    st.setProperty("--cx", c[0] + "px");
-    st.setProperty("--cy", c[1] + "px");
-    st.setProperty("--tx", t[0] + "px");
-    st.setProperty("--ty", t[1] + "px");
-    st.setProperty("--tlx", tl[0] + "px");
-    st.setProperty("--tly", tl[1] + "px");
-    st.setProperty("--trx", tr[0] + "px");
-    st.setProperty("--try", tr[1] + "px");
-    st.setProperty("--seam-w", Math.max(1.6, E.cord * s * .42) + "px");
-    st.setProperty("--seal-d", E.seal[2] * 2 * s * 1.3 + "px");       // the SVG wax fills ~83% of its box
-    var top = $("#seamsTop"), base = $("#seamsBase");
-    top.innerHTML = ""; base.innerHTML = "";
-    var g = E.glowTop.map(P);
-    seamPath(top, "M" + g[0] + "L" + g[1]);
-    seamPath(top, "M" + g[0] + "L" + g[2]);
-    E.seams.forEach(function (sm) { seamPath(base, "M" + sm.map(P).join("L")); });
+    st.setProperty("--ex", ox + "px"); st.setProperty("--ey", oy + "px");
+    st.setProperty("--ew", ENV.w * s + "px"); st.setProperty("--eh", ENV.h * s + "px");
+    st.setProperty("--lx", ox + ENV.logo[0] * s + "px"); st.setProperty("--ly", oy + ENV.logo[1] * s + "px");
+    st.setProperty("--lw", (ENV.logo[2] - ENV.logo[0]) * s + "px"); st.setProperty("--lh", (ENV.logo[3] - ENV.logo[1]) * s + "px");
   }
   layoutEnvelope();
   window.addEventListener("resize", layoutEnvelope);
@@ -210,11 +163,9 @@
     requestAnimationFrame(function () { if (typeof paintAll === "function") paintAll(); });
   }
   (function () {
-    var m = getComputedStyle($(".env-base")).getPropertyValue("--env-img").match(/url\(["']?([^"')]+)/);
-    if (!m) return releaseAssets();
     var img = new Image();
     img.onload = img.onerror = function () { setTimeout(releaseAssets, 300); };
-    img.src = m[1];
+    img.src = "assets/images/satin-env.webp";
     setTimeout(releaseAssets, 2500);
   })();
 
@@ -227,19 +178,19 @@
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    cover.classList.add("is-pressed");                             // seal glows, light runs along the cords
-    at(900, function () { cover.classList.add("is-open"); });      // top flap lifts, warm light pours out
-    at(1500, function () { motes(30); });
-    at(3500, function () { cover.classList.add("is-through"); });  // envelope falls away, we move into the painting
-    at(3400, function () {
+    cover.classList.add("is-pressed");                                  // logo pops, glows and spins away
+    at(1050, function () { cover.classList.add("is-gone-logo"); });
+    at(1400, function () {                                              // envelope parts equally and fades
+      cover.classList.add("is-open");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
-      startFalling();
-      document.body.classList.remove("is-locked");
       window.scrollTo(0, 0);
     });
-    at(3650, function () { cover.classList.add("is-gone"); });  // cross-fade: same photo underneath, countdown fades in
+    at(4300, function () {
+      cover.classList.add("is-gone");
+      document.body.classList.remove("is-locked");
+    });
   }
 
   function reset() {

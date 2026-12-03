@@ -1035,3 +1035,65 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .yribbon__bow { position: absolute; left: 50%; top: calc(var(--ri) - 22px); width: 112px; height: 77px; transform: translateX(-50%);
   filter: drop-shadow(0 3px 4px rgba(40, 10, 5, .5)); }
 @media (min-aspect-ratio: 4/5) { .yribbon { --rb: 5px; --ri: 10px; } .yribbon__c { width: 44px; height: 44px; } .yribbon__bow { width: 88px; height: 60px; top: calc(var(--ri) - 18px); } }
+/* =================== SATIN ENVELOPE COVER (logo spins away, envelope parts) =================== */
+.cover--satin { background: #3a0710 !important; perspective: 1200px; }
+.cover--satin::before { /* desktop: blurred satin beside the portrait envelope */
+  content: ""; position: absolute; inset: -40px; background: url("../assets/images/satin-env.webp") center / cover;
+  filter: blur(28px) brightness(.55); transition: opacity 1.6s ease; }
+.cover--satin.is-open { background: transparent !important; }
+.cover--satin.is-open::before { opacity: 0; }
+.senv { position: absolute; left: var(--ex, 0); top: var(--ey, 0); width: var(--ew, 100%); height: var(--eh, 100%); }
+.senv__half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
+  background: url("../assets/images/satin-env.webp") 0 0 / var(--ew, 100vw) var(--eh, 100vh) no-repeat;
+  box-shadow: 0 0 30px rgba(20, 0, 4, .0); will-change: transform, opacity;
+  transition: transform 2.6s cubic-bezier(.55, .05, .25, 1), opacity 2.4s ease .3s, box-shadow 1s ease; }
+.senv__half--l { left: 0; }
+.senv__half--r { right: 0; background-position: calc(var(--ew, 100vw) / -2) 0; }
+.cover--satin.is-gone-logo .senv__half { background-image: url("../assets/images/satin-env-open.webp"); }
+.cover--satin.is-open .senv__half { opacity: 0; box-shadow: 0 0 40px rgba(20, 0, 4, .5); }
+.cover--satin.is-open .senv__half--l { transform: translateX(-62%); }
+.cover--satin.is-open .senv__half--r { transform: translateX(62%); }
+
+/* the logo medallion */
+.slogo { position: absolute; left: var(--lx); top: var(--ly); width: var(--lw); height: var(--lh); z-index: 5;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform-style: preserve-3d; animation: lbreathe 3s ease-in-out infinite; }
+.slogo__img { position: absolute; inset: 0; background: url("../assets/images/satin-env-logo.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(40, 0, 6, .45)); }
+.slogo::after { content: ""; position: absolute; inset: 6% 2%; border-radius: 50%; border: 1.5px solid rgba(255, 236, 214, .7);
+  animation: halo 2.6s ease-out infinite; pointer-events: none; }
+.slogo:focus { outline: none; }
+.slogo:focus-visible .slogo__img { outline: 2px solid #fff3dd; outline-offset: 4px; border-radius: 40%; }
+@keyframes lbreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.cover--satin.is-pressed .slogo { animation: lspin 1.5s cubic-bezier(.45, .05, .35, 1) forwards; pointer-events: none; }
+.cover--satin.is-pressed .slogo::after { display: none; }
+.cover--satin.is-pressed .slogo__img { filter: drop-shadow(0 0 14px rgba(255, 226, 170, .95)) drop-shadow(0 0 34px rgba(255, 190, 120, .7)); transition: filter .4s ease; }
+@keyframes lspin {
+  0%   { transform: scale(1) rotateY(0); opacity: 1; }
+  22%  { transform: scale(1.18) rotateY(0); opacity: 1; }
+  70%  { transform: scale(1.05) rotateY(540deg); opacity: 1; }
+  100% { transform: scale(.15) rotateY(900deg); opacity: 0; }
+}
+.senv__glow { position: absolute; left: calc(var(--lx) + var(--lw) / 2); top: calc(var(--ly) + var(--lh) / 2); z-index: 4;
+  width: var(--lw); height: var(--lw); margin: calc(var(--lw) / -2); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 246, 228, .95) 0%, rgba(255, 220, 180, .6) 35%, rgba(255, 190, 140, 0) 70%);
+  opacity: 0; transform: scale(.4); transition: opacity .8s ease, transform 1.6s cubic-bezier(.3, .6, .3, 1); }
+.cover--satin.is-gone-logo .senv__glow { opacity: 1; transform: scale(1.8); }
+.cover--satin.is-open .senv__glow { opacity: 0; transform: scale(3); transition: opacity 1.8s ease .4s, transform 2.4s ease; }
+
+.cover--satin .cover__hint { top: calc(var(--ly) + var(--lh) + 26px) !important; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none !important; box-shadow: none !important; padding: 0 !important; color: #fbeee2 !important; font-weight: 600 !important;
+  letter-spacing: .34em !important; text-shadow: 0 1px 4px rgba(40, 0, 6, .9) !important; }
+.cover__hint-arrow { font-size: 18px; line-height: .6; letter-spacing: 0; animation: bob 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .slogo, .slogo::after { animation: none; } }
+
+/* hide the seam and the patched centre: halves overlap by 1px, glow blooms over the centre as the logo vanishes */
+.senv__half { width: calc(50% + 1px); }
+.senv__glow { background: radial-gradient(circle, rgba(255, 248, 236, 1) 0%, rgba(255, 236, 205, .92) 30%, rgba(255, 205, 160, .55) 52%, rgba(255, 190, 140, 0) 72%) !important; }
+.cover--satin.is-gone-logo .senv__glow { opacity: 1; transform: scale(1.55); transition: opacity .35s ease, transform .9s cubic-bezier(.3, .6, .3, 1) !important; }
+.cover--satin.is-open .senv__glow { opacity: 0; transform: scale(3.2); transition: opacity 1.6s ease .2s, transform 2.2s ease !important; }
+
+.cover--satin.is-open .senv__half { box-shadow: none !important; }
+/* keep the logo-free image decoded in advance so the swap never flashes */
+.cover--satin::after { content: ""; position: absolute; width: 1px; height: 1px; opacity: .01; pointer-events: none;
+  background: url("../assets/images/satin-env-open.webp") 0 0 / 768px 1376px; }
