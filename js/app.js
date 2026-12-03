@@ -42,17 +42,13 @@
   var seal = $("#seal");
   var sparksBox = $("#sparks");
 
-  /* ---------- satin envelope: logo medallion centred on screen ----------
+  /* ---------- satin envelope: the full image, never cropped ----------
      Image is 768x1376; the medallion's box (incl. padding) is 222,358 - 546,810. */
   var ENV = { w: 768, h: 1376, logo: [222, 358, 546, 810] };
   function layoutEnvelope() {
-    var W = window.innerWidth, H = window.innerHeight, s, ox, oy;
-    var lcx = (ENV.logo[0] + ENV.logo[2]) / 2, lcy = (ENV.logo[1] + ENV.logo[3]) / 2;
-    if (W / H >= .8) { s = H / ENV.h; ox = (W - ENV.w * s) / 2; oy = 0; }          // desktop: whole envelope, centred
-    else {                                                                        // phones: fill screen, medallion centred
-      s = Math.max(W / ENV.w, H / ENV.h, W / (2 * lcx), W / (2 * (ENV.w - lcx)), H / (2 * lcy), H / (2 * (ENV.h - lcy)));
-      ox = W / 2 - lcx * s; oy = H / 2 - lcy * s;
-    }
+    var W = window.innerWidth, H = window.innerHeight;
+    var s = Math.min(W / ENV.w, H / ENV.h);                     // contain: whole envelope always visible
+    var ox = (W - ENV.w * s) / 2, oy = (H - ENV.h * s) / 2;
     var st = cover.style;
     st.setProperty("--ex", ox + "px"); st.setProperty("--ey", oy + "px");
     st.setProperty("--ew", ENV.w * s + "px"); st.setProperty("--eh", ENV.h * s + "px");
@@ -61,6 +57,24 @@
   }
   layoutEnvelope();
   window.addEventListener("resize", layoutEnvelope);
+
+  /* magic sparkles where the logo disappears */
+  function magic(n) {
+    if (reduce) return;
+    var r = $("#seal").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .4;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 30 + Math.random() * r.width * .9;
+      s.className = "star";
+      s.style.setProperty("--sx0", cx + (Math.random() - .5) * r.width * .5 + "px");
+      s.style.setProperty("--sy0", cy + (Math.random() - .5) * r.height * .5 + "px");
+      s.style.setProperty("--x", Math.cos(a) * d + "px");
+      s.style.setProperty("--y", Math.sin(a) * d - 40 + "px");
+      s.style.setProperty("--sz", (5 + Math.random() * 9) + "px");
+      s.style.setProperty("--d", (1.1 + Math.random() * 1.1) + "s");
+      s.style.setProperty("--delay", (Math.random() * .5) + "s");
+      sparksBox.appendChild(s);
+    }
+  }
 
   /* ---------- golden sparks from the centre ---------- */
   function sparks(n) {
@@ -178,16 +192,18 @@
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    cover.classList.add("is-pressed");                                  // logo pops, glows and spins away
-    at(1050, function () { cover.classList.add("is-gone-logo"); });
-    at(1400, function () {                                              // envelope parts equally and fades
-      cover.classList.add("is-open");
+    cover.classList.add("is-pressed");                       // gold glow runs out to the edges; logo floats and turns
+    at(2300, function () { magic(36); });                    // ...then dissolves into sparkles
+    at(2900, function () { cover.classList.add("is-gone-logo"); });
+    at(3000, function () { cover.classList.add("is-top"); }); // top flap first
+    at(3350, function () {                                   // then left, right and bottom together
+      cover.classList.add("is-sides", "is-open");
       document.body.classList.add("is-revealed");
       main.classList.add("is-shown");
       main.setAttribute("aria-hidden", "false");
       window.scrollTo(0, 0);
     });
-    at(4300, function () {
+    at(5300, function () {
       cover.classList.add("is-gone");
       document.body.classList.remove("is-locked");
     });

@@ -1097,3 +1097,60 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 /* keep the logo-free image decoded in advance so the swap never flashes */
 .cover--satin::after { content: ""; position: absolute; width: 1px; height: 1px; opacity: .01; pointer-events: none;
   background: url("../assets/images/satin-env-open.webp") 0 0 / 768px 1376px; }
+/* =================== SATIN ENVELOPE v2: full image, gold glow wave, magic logo, flaps =================== */
+.cover--satin .senv__half { display: none; }
+.senv { --mx: 50%; --my: 42.44%; overflow: visible; }
+.sp { position: absolute; inset: 0; will-change: transform, opacity;
+  background: url("../assets/images/satin-env.webp") center / 100% 100% no-repeat; }
+.cover--satin.is-pressed .sp { background-image: url("../assets/images/satin-env-open.webp"); }
+.sp--t { clip-path: polygon(-1% -1%, 101% -1%, var(--mx) var(--my)); z-index: 3; }
+.sp--l { clip-path: polygon(-1% -1%, var(--mx) var(--my), -1% 101%); z-index: 2; }
+.sp--r { clip-path: polygon(101% -1%, var(--mx) var(--my), 101% 101%); z-index: 2; }
+.sp--b { clip-path: polygon(-1% 101%, var(--mx) var(--my), 101% 101%); z-index: 1; }
+.sp--t { transition: transform 1.5s cubic-bezier(.55, .05, .3, 1), opacity 1.3s ease .2s; }
+.sp--l, .sp--r, .sp--b { transition: transform 1.8s cubic-bezier(.55, .05, .3, 1), opacity 1.6s ease .25s; }
+.cover--satin.is-top .sp--t { transform: translateY(-70%); opacity: 0; }
+.cover--satin.is-sides .sp--l { transform: translateX(-70%); opacity: 0; }
+.cover--satin.is-sides .sp--r { transform: translateX(70%); opacity: 0; }
+.cover--satin.is-sides .sp--b { transform: translateY(70%); opacity: 0; }
+
+/* gold glow running from the wax out to all four edges, lighting the flowers and piping */
+.senv__gold { position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: color-dodge;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 214, 120, .95) 0%, rgba(240, 180, 80, .8) 35%, rgba(220, 160, 70, .7) 70%, rgba(200, 140, 60, .6) 100%);
+  clip-path: circle(0% at var(--mx) var(--my)); opacity: 0;
+  transition: clip-path 2.2s cubic-bezier(.3, .5, .3, 1), opacity .6s ease; }
+.cover--satin.is-pressed .senv__gold { clip-path: circle(120% at var(--mx) var(--my)); opacity: .9; }
+.cover--satin.is-top .senv__gold { opacity: 0; transition: opacity .8s ease; }
+
+/* logo: float up, one gentle turn, then dissolve into sparkles */
+.cover--satin.is-pressed .slogo { animation: lmagic 3s cubic-bezier(.45, .05, .35, 1) forwards !important; pointer-events: none; }
+@keyframes lmagic {
+  0%   { transform: translateY(0) scale(1) rotateY(0); opacity: 1; filter: blur(0); }
+  18%  { transform: translateY(-6%) scale(1.08) rotateY(0); opacity: 1; filter: blur(0); }
+  78%  { transform: translateY(-9%) scale(1.08) rotateY(360deg); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(-14%) scale(.6) rotateY(360deg); opacity: 0; filter: blur(6px); }
+}
+.cover--satin.is-pressed .senv__glow { opacity: .9; transform: scale(1.1); transition: opacity .6s ease, transform 1.2s ease; }
+.cover--satin.is-gone-logo .senv__glow { opacity: 1; transform: scale(1.5); }
+.cover--satin.is-top .senv__glow { opacity: 0; transform: scale(2.4); transition: opacity 1.4s ease, transform 2s ease !important; }
+
+/* magic sparkles */
+.star { position: absolute; left: var(--sx0); top: var(--sy0); width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2);
+  z-index: 6; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fffbea 0 18%, rgba(255, 226, 150, .9) 30%, rgba(255, 210, 120, 0) 62%);
+  animation: twinkle var(--d) ease-out var(--delay) forwards; }
+.star::before, .star::after { content: ""; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, #fff6d2, transparent); }
+.star::before { width: 220%; height: 2px; margin: -1px 0 0 -110%; }
+.star::after { width: 2px; height: 220%; margin: -110% 0 0 -1px; background: linear-gradient(180deg, transparent, #fff6d2, transparent); }
+@keyframes twinkle {
+  0% { transform: translate(0, 0) scale(.2) rotate(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1) rotate(90deg); opacity: 0; }
+}
+
+/* gold glow uses a mask of the raised details, so only flowers, leaves and piping light up */
+.senv__gold { mix-blend-mode: screen !important; background: url("../assets/images/satin-env-gold.webp") center / 100% 100% no-repeat !important;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 110, .55)); }
+.cover--satin.is-pressed .senv__gold { opacity: 1 !important; }
+
+.cover--satin.is-top .senv__gold { opacity: 0 !important; transition: opacity .7s ease !important; }
