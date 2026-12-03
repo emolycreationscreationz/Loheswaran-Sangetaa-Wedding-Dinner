@@ -1307,3 +1307,9 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-part3 .sp--l { transform: scaleX(.7) !important; }
 .cover--satin.is-part3 .sp--r { transform: scaleX(.7) !important; }
 .cover--satin.is-part3 .sp--b { transform: scaleY(.52) !important; }
+
+/* tuned: each side gathers to where it sits in the open picture, then a short soft blend */
+.cover--satin.is-part3 .sp { transition: transform 1.5s cubic-bezier(.45, .05, .2, 1), opacity .38s ease 1.2s, filter .38s ease 1.2s !important; filter: blur(1.5px) !important; }
+.cover--satin.is-part3 .sp--l { transform: translateY(-4.4%) scale(.82, 1.06) !important; }
+.cover--satin.is-part3 .sp--r { transform: translateY(-4.4%) scale(.91, 1) !important; }
+.cover--satin.is-part3 .sp--b { transform: scale(1.08, .68) !important; }
