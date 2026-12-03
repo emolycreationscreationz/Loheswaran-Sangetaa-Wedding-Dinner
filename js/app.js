@@ -209,8 +209,8 @@
     at(1700, function () { cover.classList.add("is-spin"); });          // logo turns once, gently
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and becomes gold dust
     at(3200, function () { cover.classList.add("is-flip9"); });         // top flap tilts back like paper
-    at(3950, function () { cover.classList.add("is-part9"); });         // sides and bottom fold open on their hinges
-    at(4650, function () {                                              // the inside (video) carries on opening
+    at(3750, function () { cover.classList.add("is-wipe"); });          // light opens from the seal, revealing the inside
+    at(5300, function () {                                              // the inside (video) carries on opening
       cover.classList.add("is-play9");
       if (!envVideo || envVideo.readyState < 2) { at(300, finishOpening); return; }
       envVideo.currentTime = 0;

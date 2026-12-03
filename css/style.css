@@ -1400,3 +1400,17 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 /* gentle fade into the first page (no white flash) */
 .cover--satin.is-light3 .slight3 { opacity: .3 !important; transition: opacity 1s ease !important; }
 .cover--satin.is-fade3 { transition: opacity 1.2s ease !important; }
+/* =================== SATIN ENVELOPE v11: soft light opening from the seal (no folding pieces) =================== */
+@property --w { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.senv { --w: 0%; }
+.cover--satin.is-part9 .sp { transform: none !important; filter: none !important; opacity: 1 !important; transition: none !important; }
+.sp { -webkit-mask-image: radial-gradient(ellipse 58% 62% at var(--mx) var(--my), transparent calc(var(--w) - 14%), #000 var(--w));
+              mask-image: radial-gradient(ellipse 58% 62% at var(--mx) var(--my), transparent calc(var(--w) - 14%), #000 var(--w)); }
+.cover--satin.is-wipe .senv { --w: 175%; transition: --w 1.6s cubic-bezier(.45, .05, .4, 1) !important; }
+/* warm glowing edge that travels with the opening */
+.sring { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 58% 62% at var(--mx) var(--my), transparent calc(var(--w) - 30%), rgba(255, 238, 205, .22) calc(var(--w) - 14%), rgba(255, 230, 190, .16) calc(var(--w) - 4%), transparent calc(var(--w) + 10%));
+  mix-blend-mode: screen; }
+.cover--satin.is-wipe .sring { opacity: 1; transition: opacity .3s ease; }
+.cover--satin.is-play9 .sring { opacity: 0; transition: opacity .5s ease; }
+.cover--satin.is-play9 .sp { opacity: 0 !important; }
