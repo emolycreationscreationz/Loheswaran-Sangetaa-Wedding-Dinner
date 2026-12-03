@@ -187,15 +187,13 @@
   var timers = [];
   function at(ms, fn) { timers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
 
-  var envVideo = $("#envVideo");
-  if (envVideo) { try { envVideo.load(); } catch (e) {} }
   function finishOpening() {
-    if (cover.classList.contains("is-fade12")) return;
+    if (cover.classList.contains("is-fade13")) return;
     document.body.classList.add("is-revealed");
     main.classList.add("is-shown");
     main.setAttribute("aria-hidden", "false");
     window.scrollTo(0, 0);
-    cover.classList.add("is-fade12", "is-open");
+    cover.classList.add("is-fade13", "is-open");
     at(1200, function () { cover.classList.add("is-gone"); document.body.classList.remove("is-locked"); });
   }
   function open() {
@@ -203,19 +201,12 @@
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
-    if (envVideo) { var pp = envVideo.play(); if (pp && pp.then) pp.then(function () { envVideo.pause(); envVideo.currentTime = 0; }).catch(function () {}); }
     cover.classList.add("is-tap", "is-glow");                           // gold glow passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo floats and turns once
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and disappears in gold dust
-    at(3450, function () {                                              // envelope opens: top first, then the three sides
-      if (!envVideo || envVideo.readyState < 2) { finishOpening(); return; }
-      envVideo.currentTime = 0;
-      var p = envVideo.play();
-      cover.classList.add("is-play12");
-      if (p && p.catch) p.catch(function () { finishOpening(); });
-      envVideo.onended = finishOpening;
-      at(4000, finishOpening);
-    });
+    at(3400, function () { cover.classList.add("is-top13"); });         // top flap opens
+    at(4400, function () { cover.classList.add("is-sides13"); });       // then left, right and bottom open together
+    at(6300, finishOpening);                                            // fully open envelope fades into the invitation
   }
 
   function reset() {
