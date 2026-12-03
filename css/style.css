@@ -1233,3 +1233,15 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 @keyframes lturn { 0% { transform: translateY(0) rotateY(0); } 15% { transform: translateY(-2%) rotateY(0); } 100% { transform: translateY(-2%) rotateY(360deg); } }
 .cover--satin.is-dust .slogo { animation: none !important; transform: translateY(-2%); opacity: 0; filter: blur(5px);
   transition: opacity .55s ease, filter .55s ease; }
+
+/* top flap: single layer only. It lifts toward you and is gone at the top edge (no underside layer);
+   underneath, the envelope interior is in shadow until the sides open */
+.sflap__back { display: none !important; }
+.sflap { transition: transform 1.1s cubic-bezier(.45, .05, .3, 1), opacity .35s ease .75s !important; }
+.cover--satin.is-top2 .sflap { transform: rotateX(96deg) !important; opacity: 0 !important; }
+.sinside::after { content: ""; position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(30, 2, 6, .95) 0%, rgba(40, 4, 8, .9) 45%, rgba(40, 4, 8, .6) 100%);
+  clip-path: polygon(-1% -1%, 101% -1%, var(--mx) var(--my));
+  transition: opacity .5s ease; }
+.cover--satin.is-top2 .sinside::after { opacity: 1; }
+.cover--satin.is-sides2 .sinside::after { opacity: 0; transition: opacity 1s ease .1s; }
