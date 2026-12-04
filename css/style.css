@@ -1729,3 +1729,16 @@ body:not(.is-revealed) .motes { display: none; }
   filter: drop-shadow(0 1px 0 rgba(255, 248, 230, .9)); }
 .cdcard__orn { display: block; width: 26cqw; height: 1px; margin: 0 auto 2.2cqw; background: linear-gradient(90deg, transparent, #c9a24a, transparent); position: relative; }
 .cdcard__orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.6cqw; height: 1.6cqw; transform: translate(-50%, -50%) rotate(45deg); background: #c9a24a; }
+
+/* countdown v3: client's curtain card, full picture, seam flows into its top satin */
+.countdown { --wv: 40px !important; }
+.cdcard { aspect-ratio: 768 / 1376 !important; background-image: url("../assets/images/countdown-card3.webp") !important; }
+.cdcard__num { top: 43.35% !important; font-size: 7.5cqw !important; }
+.cdcard__done { top: 39% !important; }
+.cdcard__credit { top: auto !important; bottom: 2.2% !important; }
+.cdcard__credit p { color: #f3dcae !important; text-shadow: 0 1px 3px rgba(40, 0, 8, .9); font-size: 2.2cqw !important; }
+.cdcard__credit .cdcard__brand { font-size: 6cqw !important; background: linear-gradient(180deg, #fff1c8, #e9c46a 55%, #c9963a) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 1px 2px rgba(40, 0, 8, .85)) !important; }
+.cdcard__orn { margin-bottom: 1.6cqw !important; background: linear-gradient(90deg, transparent, #e8c77d, transparent) !important; }
+.cdcard__orn::after { background: #e8c77d !important; }
+.cdcard__credit { bottom: .9% !important; } .cdcard__orn { display: none !important; }
