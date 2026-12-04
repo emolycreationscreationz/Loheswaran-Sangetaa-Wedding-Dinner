@@ -1572,3 +1572,18 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .person__rel { font-size: 15px !important; }
 /* each address runs on as one line of text (no forced break) */
 .person__addr { white-space: normal !important; font-size: 14px !important; max-width: 30ch !important; text-wrap: balance !important; }
+/* =================== FAMILY v3 (maroon satin) =================== */
+.family { background: #3b040d url("../assets/images/satin-red-hq2-tall.webp") center top / 100% auto repeat-y !important; }
+/* translucent ivory glass arch over the satin, gold edged */
+.family__panel { background: linear-gradient(180deg, rgba(251, 246, 236, .2), rgba(251, 246, 236, .1)) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1) !important; backdrop-filter: blur(10px) saturate(1.1) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(232, 199, 125, .9), inset 0 0 0 8px rgba(251, 246, 236, .06), inset 0 0 0 9px rgba(232, 199, 125, .45), 0 24px 46px rgba(10, 0, 3, .5) !important; }
+.family__title { color: #f1d79c !important; text-shadow: 0 2px 8px rgba(30, 0, 8, .5); }
+.person__name { color: #fbf1e2 !important; -webkit-text-stroke: .9px #fbf1e2 !important;
+  text-shadow: 0 2px 10px rgba(30, 0, 8, .55), 0 0 22px rgba(232, 199, 125, .45) !important; }
+.person__rel { color: #e8c77d !important; }
+.person__parents { color: #f6e9d6 !important; }
+.person__addr { color: #ead8c0 !important; }
+.person__rule { background: linear-gradient(90deg, transparent, #e8c77d, transparent) !important; }
+/* addresses: exactly two lines */
+.person__addr { white-space: pre-line !important; max-width: none !important; text-wrap: initial !important; font-size: clamp(11.5px, 3.45vw, 14px) !important; line-height: 1.55 !important; }
