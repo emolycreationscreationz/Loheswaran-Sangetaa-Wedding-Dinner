@@ -1493,3 +1493,30 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
   .cover--satin.is-fade13 .senv { opacity: 0; transition: opacity .6s ease; }
   .cover--satin.is-fade13 { transition: opacity .8s ease .55s !important; }
 }
+/* =================== OPENING REVEAL + INVITE PAGE =================== */
+/* the inside of the envelope (names page) becomes visible slowly as the flaps open */
+.einside { opacity: 0; filter: blur(10px) brightness(.55); transform: scale(1.03);
+  transition: opacity 2.6s ease .15s, filter 2.8s ease .15s, transform 3s ease .15s; }
+.cover--satin.is-top13 .einside { opacity: 1; filter: none; transform: none; }
+
+/* names page melts into the maroon satin below it */
+.yes > .yesart::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: 2; pointer-events: none;
+  background: linear-gradient(rgba(74, 12, 24, 0), rgba(74, 12, 24, .55) 55%, #4a0c18); }
+@media (min-aspect-ratio: 6/5) and (min-width: 900px) { .yes > .yesart::after { height: 12%; } }
+
+/* second page: the client's satin invitation picture, with the scratch reveal on it */
+.invite { --aw: min(100vw, 640px); position: relative; z-index: 2; overflow: hidden; padding: 0 0 70px;
+  background: #4a0c18 url("../assets/images/satin-maroon-tall.webp") center top / 100% auto repeat-y; }
+@media (min-aspect-ratio: 1/1) { .invite { background: #4a0c18 url("../assets/images/satin-maroon.webp") center / cover; } }
+.invite__art { width: var(--aw); height: calc(var(--aw) * 800 / 853); margin: 0 auto;
+  background: url("../assets/images/invite-satin.webp") center 75% / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 14%, #000 72%, transparent 100%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(transparent 0%, #000 14%, #000 72%, transparent 100%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.invite__body { position: relative; max-width: 520px; padding: 0 18px; margin: calc(var(--aw) * 800 / 853 * -.34) auto 0; text-align: center; }
+.yes__side { padding-bottom: 20px !important; }
+.invite .details__kicker { color: #f1d79c !important; }
+.invite .details__kicker::before, .invite .details__kicker::after { background: linear-gradient(90deg, transparent, #e8c77d) !important; }
+.invite .details__title { color: #fbf1e2 !important; font-size: clamp(30px, 8vw, 42px) !important; text-shadow: 0 2px 10px rgba(30, 0, 8, .5); }
+.invite .details__hint, .invite .scratch figcaption { color: #f3e6d2 !important; }
+.invite .details__full { color: #f6e3b4 !important; }

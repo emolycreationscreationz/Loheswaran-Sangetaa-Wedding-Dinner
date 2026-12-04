@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/satin-env-gold2.webp">
 <link rel="preload" as="image" href="assets/images/satin-env-open3.webp">
 <link rel="preload" as="image" href="assets/images/names-page.webp">
-<link rel="stylesheet" href="css/style.css?v=242">
+<link rel="stylesheet" href="css/style.css?v=251">
 </head>
 <body class="is-locked">
 
@@ -310,6 +310,51 @@
     <p class="yes__scroll">Scroll down<span aria-hidden="true">⌄</span></p>
   </section>
 
+
+  <!-- ============ INVITATION + SCRATCH DATE ============ -->
+  <section class="invite" aria-label="We invite you to celebrate our beautiful beginning">
+    <div class="invite__art" role="img" aria-label="We invite you to celebrate our beautiful beginning"></div>
+    <div class="invite__body">
+        <p class="details__kicker"><span>Save the Date</span></p>
+        <h3 class="details__title">Scratch to reveal the date</h3>
+        <p class="details__hint">Rub the gold with your finger</p>
+
+        <div class="scratch-row" role="group" aria-label="Date and time">
+          <figure class="scratch " data-scratch>
+            <div class="scratch__disc">
+              <span class="scratch__value" data-t="day"></span>
+              <canvas class="scratch__foil" aria-hidden="true"></canvas>
+            </div>
+            <figcaption>Day</figcaption>
+          </figure>
+          <figure class="scratch " data-scratch>
+            <div class="scratch__disc">
+              <span class="scratch__value" data-t="monthShort"></span>
+              <canvas class="scratch__foil" aria-hidden="true"></canvas>
+            </div>
+            <figcaption>Month</figcaption>
+          </figure>
+          <figure class="scratch " data-scratch>
+            <div class="scratch__disc">
+              <span class="scratch__value" data-t="year"></span>
+              <canvas class="scratch__foil" aria-hidden="true"></canvas>
+            </div>
+            <figcaption>Year</figcaption>
+          </figure>
+        </div>
+        <div class="scratch-row scratch-row--time">
+          <figure class="scratch scratch--wide" data-scratch>
+            <div class="scratch__disc">
+              <span class="scratch__value" data-t="time"></span>
+              <canvas class="scratch__foil" aria-hidden="true"></canvas>
+            </div>
+            <figcaption>Time</figcaption>
+          </figure>
+        </div>
+        <p class="details__full" id="dateFull" aria-live="polite"></p>
+    </div>
+  </section>
+
   <div class="laceedge" aria-hidden="true"></div>
 
   <!-- ============ FAMILY INTRODUCTION ============ -->
@@ -389,43 +434,7 @@
         <svg class="details__corner details__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="details__corner details__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
         <svg class="details__corner details__corner--br" aria-hidden="true"><use href="#corner"/></svg>
-        <p class="details__kicker"><span>Save the Date</span></p>
-        <h3 class="details__title">Scratch to reveal</h3>
-        <p class="details__hint">Rub the gold with your finger</p>
 
-        <div class="scratch-row" role="group" aria-label="Date and time">
-          <figure class="scratch " data-scratch>
-            <div class="scratch__disc">
-              <span class="scratch__value" data-t="day"></span>
-              <canvas class="scratch__foil" aria-hidden="true"></canvas>
-            </div>
-            <figcaption>Day</figcaption>
-          </figure>
-          <figure class="scratch " data-scratch>
-            <div class="scratch__disc">
-              <span class="scratch__value" data-t="monthShort"></span>
-              <canvas class="scratch__foil" aria-hidden="true"></canvas>
-            </div>
-            <figcaption>Month</figcaption>
-          </figure>
-          <figure class="scratch " data-scratch>
-            <div class="scratch__disc">
-              <span class="scratch__value" data-t="year"></span>
-              <canvas class="scratch__foil" aria-hidden="true"></canvas>
-            </div>
-            <figcaption>Year</figcaption>
-          </figure>
-        </div>
-        <div class="scratch-row scratch-row--time">
-          <figure class="scratch scratch--wide" data-scratch>
-            <div class="scratch__disc">
-              <span class="scratch__value" data-t="time"></span>
-              <canvas class="scratch__foil" aria-hidden="true"></canvas>
-            </div>
-            <figcaption>Time</figcaption>
-          </figure>
-        </div>
-        <p class="details__full" id="dateFull" aria-live="polite"></p>
 
         <svg class="details__divider" aria-hidden="true"><use href="#dividerBold"/></svg>
 
@@ -486,7 +495,7 @@
 </button>
 <audio id="bgm" preload="none" loop></audio>
 
-<script src="js/config.js?v=242"></script>
-<script src="js/app.js?v=242"></script>
+<script src="js/config.js?v=251"></script>
+<script src="js/app.js?v=251"></script>
 </body>
 </html>
