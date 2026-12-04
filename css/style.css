@@ -1715,3 +1715,17 @@ body:not(.is-revealed) .motes { display: none; }
 .cdcard__credit { position: absolute; left: 0; right: 0; bottom: 1.6%; margin: 0; text-align: center;
   font-family: var(--f-caps); font-size: 2.1cqw; letter-spacing: .28em; text-transform: uppercase; color: #8a5f1f; }
 .cdcard__credit span { font-family: "Great Vibes", var(--f-script); font-size: 1.9em; letter-spacing: 0; text-transform: none; color: #9a6a1e; margin-left: .3em; vertical-align: -.1em; }
+
+/* card extended with its own satin above and below: one seamless page */
+.countdown { padding: 0 !important; background: none !important; }
+.cdcard { aspect-ratio: 853 / 1590 !important; background-image: url("../assets/images/countdown-card2.webp") !important; }
+.cdcard__num { top: 44.87% !important; }
+.cdcard__done { top: 40% !important; }
+.cdcard__credit { position: absolute; left: 0; right: 0; bottom: auto !important; top: 91.6%; text-align: center; font-size: inherit;
+  letter-spacing: 0; text-transform: none; color: inherit; }
+.cdcard__credit p { margin: 0; font-family: var(--f-caps); font-size: 2.3cqw; letter-spacing: .36em; text-transform: uppercase; color: #8a5f1f; }
+.cdcard__credit .cdcard__brand { margin-top: .4cqw; font-family: "Great Vibes", var(--f-script); font-size: 6.4cqw; letter-spacing: 0; text-transform: none;
+  background: linear-gradient(180deg, #e9c46a, #b8862c 55%, #8f6420); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 230, .9)); }
+.cdcard__orn { display: block; width: 26cqw; height: 1px; margin: 0 auto 2.2cqw; background: linear-gradient(90deg, transparent, #c9a24a, transparent); position: relative; }
+.cdcard__orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.6cqw; height: 1.6cqw; transform: translate(-50%, -50%) rotate(45deg); background: #c9a24a; }
