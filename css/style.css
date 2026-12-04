@@ -1539,3 +1539,17 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 @media (max-aspect-ratio: 1/1) {
   .hero__details { background: #3b040d url("../assets/images/satin-red-hq-tall.webp") center top / 100% auto repeat-y !important; }
 }
+/* =================== VENUE PAGE =================== */
+.vpage { position: relative; z-index: 2; background: #faf0eb; padding-bottom: 46px; }
+.vpage__art { position: relative; width: 100%; aspect-ratio: 720 / 1280;
+  background: url("../assets/images/venue-page.webp") center top / 100% auto no-repeat; }
+/* the maroon of the date page flows into the venue picture's maroon top */
+.vpage__art::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5%;
+  background: linear-gradient(#3b040d, rgba(99, 40, 47, 0)); }
+.vpage__actions { position: relative; margin-top: -7%; padding: 0 16px; text-align: center; }
+.vpage__actions::before { content: "Find your way"; display: block; margin-bottom: 12px;
+  font-family: "Great Vibes", var(--f-script); font-size: 30px; color: #6a1424; }
+.vpage__btns { margin-top: 0 !important; gap: 10px !important; }
+.vpage .vbtn { box-shadow: 0 6px 14px rgba(90, 20, 30, .28), inset 0 0 0 2px #6a1424, inset 0 0 0 3px rgba(226, 189, 114, .75) !important; }
+.vpage .vbtn--line { color: #6a1424 !important; background: rgba(255, 250, 246, .9) !important;
+  box-shadow: inset 0 0 0 1.5px #b58b45, 0 4px 10px rgba(90, 20, 30, .15) !important; }

@@ -32,7 +32,7 @@ window.INVITE = {
   venue: "Community Hall, Sungai Pelek",
   venueNote: "Behind Sri Athisaya Vinayagar Temple",
   // What Google Maps / Waze search for. Replace with an exact pin link if you have one.
-  mapQuery: "Community Hall Sungai Pelek, Sri Athisaya Vinayagar Temple, Sungai Pelek, Selangor",
+  mapQuery: "Dewan Komuniti Sungai Pelek, Kampung Baharu Sungai Pelek, 43950 Sungai Pelek, Selangor",
   mapsUrl: "",   // optional: paste a Google Maps share link to override mapQuery
   wazeUrl: "",   // optional: paste a Waze share link to override mapQuery
   durationHours: 4,   // for "Save to Calendar"
