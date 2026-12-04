@@ -1587,3 +1587,17 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .person__rule { background: linear-gradient(90deg, transparent, #e8c77d, transparent) !important; }
 /* addresses: exactly two lines */
 .person__addr { white-space: pre-line !important; max-width: none !important; text-wrap: initial !important; font-size: clamp(11.5px, 3.45vw, 14px) !important; line-height: 1.55 !important; }
+/* =================== LAST PAGE: countdown on beige satin + farewell =================== */
+.countdown { padding: 70px 22px 40px !important; background: #e9dcc6 url("../assets/images/satin-beige-tall.webp") center top / 100% auto repeat-y !important; }
+.countdown .count { background: linear-gradient(180deg, rgba(92, 16, 32, .82), rgba(70, 10, 22, .78)) !important; }
+.farewell { margin: 46px auto 0; max-width: 420px; text-align: center; padding: 26px 18px 30px; border-radius: 22px;
+  background: rgba(251, 246, 236, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1.5px rgba(181, 139, 69, .6), 0 14px 30px rgba(70, 30, 20, .18); }
+.farewell__line { font-family: var(--f-serif); font-style: italic; font-size: clamp(20px, 5.6vw, 24px); line-height: 1.4; color: #5a0f1f; }
+.farewell__div { display: block; width: 170px; height: 18px; margin: 16px auto 14px; }
+.farewell__love { font-family: var(--f-caps); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #8a6224; }
+.farewell__names { margin-top: 6px; font-family: "Great Vibes", var(--f-script); font-size: clamp(38px, 10.5vw, 48px); line-height: 1.15; color: #6a1424; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.farewell__names span { color: #b8862c; }
+.credit { background: #e9dcc6 url("../assets/images/satin-beige-tall.webp") center bottom / 100% auto !important; padding-top: 10px !important; }
+.farewell__names span { display: block; font-size: .7em; line-height: 1; margin: 2px 0; }
+.credit { background: #e9dcc6 url("../assets/images/satin-beige-tall.webp") center top / 100% auto repeat-y !important; }
