@@ -1758,3 +1758,9 @@ body:not(.is-revealed) .motes { display: none; }
 .countdown { background: transparent !important; margin-top: -130px !important; }
 .cdcard { margin-top: 0 !important; -webkit-mask-image: linear-gradient(transparent 0, #000 130px) !important; mask-image: linear-gradient(transparent 0, #000 130px) !important; }
 .family { padding-bottom: 140px !important; }
+
+/* venue -> family: no hard curve, the maroon satin rises softly out of the cream */
+.family { --wv: 0px; margin-top: -170px !important; padding-top: 190px !important;
+  -webkit-mask: linear-gradient(transparent 0, rgba(0,0,0,.35) 70px, #000 170px) !important;
+          mask: linear-gradient(transparent 0, rgba(0,0,0,.35) 70px, #000 170px) !important; }
+.vpage { padding-bottom: 150px !important; }
