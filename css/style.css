@@ -1742,3 +1742,19 @@ body:not(.is-revealed) .motes { display: none; }
 .cdcard__orn { margin-bottom: 1.6cqw !important; background: linear-gradient(90deg, transparent, #e8c77d, transparent) !important; }
 .cdcard__orn::after { background: #e8c77d !important; }
 .cdcard__credit { bottom: .9% !important; } .cdcard__orn { display: none !important; }
+
+/* family maroon flows straight into the curtain card: same satin behind, card top dissolves in */
+.countdown { -webkit-mask: none !important; mask: none !important; margin-top: 0 !important; padding-top: 0 !important;
+  background: #3b040d url("../assets/images/satin-red-hq2-tall.webp") center top / 100% auto repeat-y !important; }
+.family { padding-bottom: 40px !important; -webkit-mask-image: none; }
+.cdcard { margin-top: -90px; -webkit-mask-image: linear-gradient(transparent 0, #000 120px); mask-image: linear-gradient(transparent 0, #000 120px); }
+.family__panel { position: relative; z-index: 2; }
+/* credit: one small line, sitting only on the red drape */
+.cdcard__credit { bottom: 1.1% !important; }
+.cdcard__credit p { font-size: 2cqw !important; letter-spacing: .3em !important; white-space: nowrap; }
+.cdcard__credit .cdcard__brand { display: inline; font-size: 4.4cqw !important; margin-left: .5em; vertical-align: -.05em; }
+.family { padding-bottom: 120px !important; }
+/* no seam: the card fades in over the family's own satin */
+.countdown { background: transparent !important; margin-top: -130px !important; }
+.cdcard { margin-top: 0 !important; -webkit-mask-image: linear-gradient(transparent 0, #000 130px) !important; mask-image: linear-gradient(transparent 0, #000 130px) !important; }
+.family { padding-bottom: 140px !important; }
