@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/satin-env-gold2.webp">
 <link rel="preload" as="image" href="assets/images/satin-env-open3.webp">
 <link rel="preload" as="image" href="assets/images/names-page.webp">
-<link rel="stylesheet" href="css/style.css?v=301">
+<link rel="stylesheet" href="css/style.css?v=311">
 </head>
 <body class="is-locked">
 
@@ -241,6 +241,7 @@
 <!-- ======================= BACKGROUND (fixed, behind everything) ======================= -->
 <div class="bg" aria-hidden="true"></div>
 <div class="falling" id="falling" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
 
 <!-- ======================= MAIN INVITATION ======================= -->
 <main class="main" id="main" aria-hidden="true">
@@ -277,8 +278,9 @@
 
   <!-- ============ INVITATION + SCRATCH DATE ============ -->
   <section class="invite" aria-label="We invite you to celebrate our beautiful beginning">
-    <div class="invite__art" role="img" aria-label="We invite you to celebrate our beautiful beginning"></div>
-    <div class="invite__body">
+    <i class="glide" aria-hidden="true"></i>
+    <div class="invite__art" data-reveal role="img" aria-label="We invite you to celebrate our beautiful beginning"></div>
+    <div class="invite__body" data-reveal>
         <p class="details__kicker"><span>Save the Date</span></p>
         <h3 class="details__title">Scratch to reveal the date</h3>
         <p class="details__hint">Rub the gold with your finger</p>
@@ -322,8 +324,8 @@
 
   <!-- ============ VENUE ============ -->
   <section class="vpage" aria-label="The venue: Community Hall, Sungai Pelek">
-    <div class="vpage__art" role="img" aria-label="The Venue. Community Hall, Sungai Pelek. Kampung Baharu Sungai Pelek, 43950 Sungai Pelek, Selangor (behind Athisaya Vinayagar Temple)"></div>
-    <div class="vpage__actions">
+    <div class="vpage__art" data-reveal role="img" aria-label="The Venue. Community Hall, Sungai Pelek. Kampung Baharu Sungai Pelek, 43950 Sungai Pelek, Selangor (behind Athisaya Vinayagar Temple)"></div>
+    <div class="vpage__actions" data-reveal>
           <div class="venue__btns vpage__btns">
             <a class="vbtn" id="lnkMaps" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-4-3-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>Google Maps</a>
@@ -335,10 +337,11 @@
     </div>
   </section>
 
-  <div class="laceedge" aria-hidden="true"></div>
 
+  <div class="flow flow--a" aria-hidden="true"><svg viewBox="0 0 400 80" preserveAspectRatio="none"><path class="flow__line" d="M0 52 C70 20 130 18 200 40 S330 70 400 30"/></svg></div>
   <!-- ============ FAMILY INTRODUCTION ============ -->
   <section class="family" aria-labelledby="familyTitle">
+    <i class="glide" aria-hidden="true"></i>
     <div class="family__panel" data-reveal>
       <svg class="family__corner family__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="family__corner family__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
@@ -398,10 +401,11 @@
     </div>
   </section>
 
-  <div class="laceedge" aria-hidden="true"></div>
 
+  <div class="flow flow--b" aria-hidden="true"><svg viewBox="0 0 400 80" preserveAspectRatio="none"><path class="flow__line" d="M0 52 C70 20 130 18 200 40 S330 70 400 30"/></svg></div>
   <!-- ============ COUNTDOWN (last) ============ -->
   <section class="countdown" aria-label="Countdown">
+    <i class="glide" aria-hidden="true"></i>
     <div class="countdown__inner">
       <div class="details count">
         <svg class="details__corner details__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
@@ -455,9 +459,9 @@
 <button class="music-btn" id="musicBtn" type="button" aria-label="Pause music" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
 </button>
-<audio id="bgm" preload="none" loop></audio>
+<audio id="bgm" preload="auto" loop src="assets/music/wedding-song.mp3"></audio>
 
-<script src="js/config.js?v=301"></script>
-<script src="js/app.js?v=301"></script>
+<script src="js/config.js?v=311"></script>
+<script src="js/app.js?v=311"></script>
 </body>
 </html>

@@ -49,6 +49,6 @@ window.INVITE = {
 
   // Background music (optional). Put an mp3 in assets/music/ and set the path,
   // e.g. "assets/music/song.mp3". It starts when the guest opens the envelope.
-  music: "",
+  music: "assets/music/wedding-song.mp3",
   musicStart: 0
 };

@@ -330,6 +330,36 @@
     "&location=" + encodeURIComponent(C.venue + (C.venueNote ? " (" + C.venueNote + ")" : "")) +
     "&details=" + encodeURIComponent("We would be honoured by your presence.");
 
+  /* ---------- flowing site: gold dust, seam lines, gentle parallax ---------- */
+  (function () {
+    if (reduce) return;
+    var box = $("#motes");
+    if (box) for (var i = 0; i < 16; i++) {
+      var m = document.createElement("i");
+      m.className = "mote2";
+      m.style.left = Math.random() * 100 + "%";
+      m.style.setProperty("--s", (2 + Math.random() * 3.5) + "px");
+      m.style.setProperty("--x", (Math.random() - .5) * 120 + "px");
+      m.style.setProperty("--d", (14 + Math.random() * 12) + "s");
+      m.style.setProperty("--dl", (-Math.random() * 24) + "s");
+      box.appendChild(m);
+    }
+    var flows = $$(".flow");
+    if ("IntersectionObserver" in window) {
+      var fo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); fo.unobserve(e.target); } }); }, { rootMargin: "0px 0px -15% 0px" });
+      flows.forEach(function (f) { fo.observe(f); });
+    } else flows.forEach(function (f) { f.classList.add("is-in"); });
+    var photo = $(".yes .yesart__photo"), ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking || !photo) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, window.innerHeight);
+        photo.style.transform = "translateX(-50%) translateY(" + (y * .25).toFixed(1) + "px) scale(" + (1 + y / window.innerHeight * .04).toFixed(3) + ")";
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
   /* ---------- gentle reveal as sections scroll into view ---------- */
   var revealEls = $$("[data-reveal]");
   if (reduce || !("IntersectionObserver" in window)) {
