@@ -1472,3 +1472,24 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-sides13 .ef--l { animation: efL 1.6s cubic-bezier(.45, .05, .35, 1) forwards; transform: none; }
 .cover--satin.is-sides13 .ef--r { animation: efR 1.6s cubic-bezier(.45, .05, .35, 1) forwards; transform: none; }
 .cover--satin.is-sides13 .ef--b { animation: efB 1.6s cubic-bezier(.45, .05, .35, 1) forwards; transform: none; }
+/* =================== NAMES PAGE (replaces We said YES) =================== */
+/* the envelope opens straight onto the names page */
+.einside { background: #f4ece0 url("../assets/images/names-page.webp") center / 100% 100% no-repeat !important; }
+/* first page: the client's names page instead of the couple photo */
+.yesart__photo { background-image: url("../assets/images/names-page.webp") !important; background-position: center top !important;
+  filter: none !important; }
+.yesart__fx, .yribbon { display: none !important; }
+@media (min-aspect-ratio: 4/5) {
+  .yesart__photo { width: calc(92vh * 768 / 1376) !important; border: 0 !important; outline: 0 !important; background-size: 100% 100% !important; }
+}
+/* phones: show the names page exactly as it sits inside the envelope (whole picture), so the hand-over is seamless */
+@media (max-aspect-ratio: 4/5) {
+  .yesart__photo { background-size: contain !important; background-position: center center !important; background-color: transparent !important; transform: translateX(-50%) !important; }
+  .yes > .yesart { background: #3a0710 !important; }
+  .yes > .yesart::before { content: ""; position: absolute; inset: -40px; background: url("../assets/images/satin-env.webp") center / cover; filter: blur(28px) brightness(.55); }
+}
+/* wide screens: the names page sits beside the countdown, so fade the envelope out first, then reveal the page */
+@media (min-aspect-ratio: 6/5) and (min-width: 900px) {
+  .cover--satin.is-fade13 .senv { opacity: 0; transition: opacity .6s ease; }
+  .cover--satin.is-fade13 { transition: opacity .8s ease .55s !important; }
+}
