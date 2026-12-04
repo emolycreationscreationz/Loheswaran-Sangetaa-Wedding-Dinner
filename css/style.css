@@ -1709,3 +1709,9 @@ body:not(.is-revealed) .motes { display: none; }
 .countdown { background: #efe7de !important; }
 .countdown .glide { display: none; }
 .countdown .credit { background: linear-gradient(#ede4da, #f4ede5) !important; margin-top: -2px !important; }
+
+/* arch fully visible below the curved seam; credit printed small on the card itself */
+.countdown { padding-top: calc(var(--wv) + 6px) !important; padding-bottom: 0 !important; }
+.cdcard__credit { position: absolute; left: 0; right: 0; bottom: 1.6%; margin: 0; text-align: center;
+  font-family: var(--f-caps); font-size: 2.1cqw; letter-spacing: .28em; text-transform: uppercase; color: #8a5f1f; }
+.cdcard__credit span { font-family: "Great Vibes", var(--f-script); font-size: 1.9em; letter-spacing: 0; text-transform: none; color: #9a6a1e; margin-left: .3em; vertical-align: -.1em; }
