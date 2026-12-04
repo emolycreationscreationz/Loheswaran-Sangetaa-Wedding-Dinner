@@ -1520,3 +1520,22 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .invite .details__title { color: #fbf1e2 !important; font-size: clamp(30px, 8vw, 42px) !important; text-shadow: 0 2px 10px rgba(30, 0, 8, .5); }
 .invite .details__hint, .invite .scratch figcaption { color: #f3e6d2 !important; }
 .invite .details__full { color: #f6e3b4 !important; }
+/* =================== MOBILE: order + HQ satin =================== */
+/* first page is just the names page now */
+.yes { height: 100svh !important; min-height: 520px; }
+.yes > .yesart { height: 100% !important; }
+/* names page melts into the satin of the date page */
+.yes > .yesart::after { background: linear-gradient(rgba(59, 4, 13, 0), rgba(59, 4, 13, .6) 55%, #3b040d) !important; height: 18% !important; }
+
+/* date reveal page: client's satin at full quality, never zoomed (width-fit, mirrored to continue) */
+.invite { background: #3b040d url("../assets/images/satin-red-hq-tall.webp") center top / 100% auto repeat-y !important; }
+.invite__art { -webkit-mask-image: linear-gradient(transparent 0%, #000 18%, #000 70%, transparent 100%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent) !important;
+  mask-image: linear-gradient(transparent 0%, #000 18%, #000 70%, transparent 100%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent) !important; }
+
+/* countdown at the end (background to be changed later) */
+.countdown { position: relative; z-index: 2; padding: 60px 22px 70px;
+  background: #3b040d url("../assets/images/satin-red-hq-tall.webp") center top / 100% auto repeat-y; }
+.countdown__inner { max-width: 460px; margin: 0 auto; }
+@media (max-aspect-ratio: 1/1) {
+  .hero__details { background: #3b040d url("../assets/images/satin-red-hq-tall.webp") center top / 100% auto repeat-y !important; }
+}
