@@ -10,9 +10,9 @@ window.INVITE = {
   groomParents: "Mr. Ganesan\n& Mrs. Lee Siew Chen",
   brideParents: "Late Mr. Subramaniam\n& Mrs. Meenachi",
 
-  familyTitle: "Together with the blessings of our beloved families",
-  groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra,\n43950 Sungai Pelek, Selangor",
-  brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang,\n43900 Sepang, Selangor",
+  familyTitle: "With blessings of our families",
+  groomAddress: "No. 41, Jalan Helang Tiram 1, Pantai Sepang Putra, 43950 Sungai Pelek, Selangor",
+  brideAddress: "Lot 2255, Jalan 8, Kampung Baru Sepang, 43900 Sepang, Selangor",
 
   // Countdown words (shown above the countdown)
   countKicker: "Counting down to forever",
