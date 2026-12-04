@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/images/satin-env-gold2.webp">
 <link rel="preload" as="image" href="assets/images/satin-env-open3.webp">
 <link rel="preload" as="image" href="assets/images/names-page.webp">
-<link rel="stylesheet" href="css/style.css?v=321">
+<link rel="stylesheet" href="css/style.css?v=331">
 </head>
 <body class="is-locked">
 
@@ -406,47 +406,15 @@
   <!-- ============ COUNTDOWN (last) ============ -->
   <section class="countdown" aria-label="Countdown">
     <i class="glide" aria-hidden="true"></i>
-    <div class="countdown__inner">
-      <div class="details count">
-        <svg class="details__corner details__corner--tl" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="details__corner details__corner--tr" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="details__corner details__corner--bl" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="details__corner details__corner--br" aria-hidden="true"><use href="#corner"/></svg>
-        <p class="details__kicker"><span data-t="countKicker"></span></p>
-        <p class="count__quote" data-t="countQuote"></p>
-        <svg class="count__divider" aria-hidden="true"><use href="#dividerBold"/></svg>
-        <div class="count__grid" id="countdown" role="timer" aria-live="off">
-          <div class="count__unit"><span class="count__num" data-u="d">00</span><span class="count__lbl">Days</span></div>
-          <div class="count__unit"><span class="count__num" data-u="h">00</span><span class="count__lbl">Hours</span></div>
-          <div class="count__unit"><span class="count__num" data-u="m">00</span><span class="count__lbl">Minutes</span></div>
-          <div class="count__unit"><span class="count__num" data-u="s">00</span><span class="count__lbl">Seconds</span></div>
-        </div>
-        <p class="count__done" id="countDone" hidden></p>
-        <svg class="count__flowers" viewBox="0 0 300 70" aria-hidden="true">
-          <g fill="none" stroke="url(#gGold)" stroke-width="1.2" stroke-linecap="round">
-            <path d="M150 40C120 44 92 34 62 38 44 40 30 46 16 42"/><path d="M150 40C180 44 208 34 238 38 256 40 270 46 284 42"/>
-          </g>
-          <use href="#leaf" width="60" height="40" transform="translate(112 40) rotate(200) scale(.75)"/>
-          <use href="#leaf" width="60" height="40" transform="translate(188 40) rotate(-20) scale(.75)"/>
-          <use href="#leaf" width="60" height="40" transform="translate(84 37) rotate(160) scale(.6)"/>
-          <use href="#leaf" width="60" height="40" transform="translate(216 37) rotate(20) scale(.6)"/>
-          <use href="#leafGold" width="60" height="40" transform="translate(60 38) rotate(195) scale(.55)"/>
-          <use href="#leafGold" width="60" height="40" transform="translate(240 38) rotate(-15) scale(.55)"/>
-          <g fill="#fbf4e4" stroke="#c9a24a" stroke-width=".4">
-            <circle cx="40" cy="42" r="2.2"/><circle cx="32" cy="38" r="1.6"/><circle cx="260" cy="42" r="2.2"/><circle cx="268" cy="38" r="1.6"/>
-          </g>
-          <g fill="url(#gGold)"><circle cx="16" cy="42" r="2"/><circle cx="284" cy="42" r="2"/><circle cx="96" cy="48" r="1.8"/><circle cx="204" cy="48" r="1.8"/></g>
-          <use href="#roseBlush" x="98" y="20" width="36" height="36"/>
-          <use href="#roseBlush" x="166" y="20" width="36" height="36"/>
-          <use href="#rose" x="124" y="12" width="52" height="52"/>
-        </svg>
-        <div class="count__note">
-          <p class="farewell__line">We can't wait to celebrate<br>our big day with you.</p>
-      <svg class="farewell__div" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
-      <p class="farewell__love">With love,</p>
-      <p class="farewell__names">Loheswaran<span>&amp;</span>Sangetaa</p>
-        </div>
+    <div class="cdcard" data-reveal>
+      <div class="cdcard__grid" id="countdown" role="timer" aria-live="off" aria-label="Countdown to the wedding dinner">
+        <span class="cdcard__num" data-u="d" style="--x:21.1%">00</span>
+        <span class="cdcard__num" data-u="h" style="--x:40.56%">00</span>
+        <span class="cdcard__num" data-u="m" style="--x:59.85%">00</span>
+        <span class="cdcard__num" data-u="s" style="--x:79.43%">00</span>
       </div>
+      <p class="cdcard__done" id="countDone" hidden></p>
+      <p class="sr-only">Counting down to our forever. We can't wait to celebrate our big day with you. With love, Loheswaran and Sangetaa.</p>
     </div>
     <div class="credit">
       <svg class="credit__divider" aria-hidden="true"><use href="#divider"/></svg>
@@ -461,7 +429,7 @@
 </button>
 <audio id="bgm" preload="auto" loop src="assets/music/wedding-song.mp3"></audio>
 
-<script src="js/config.js?v=321"></script>
-<script src="js/app.js?v=321"></script>
+<script src="js/config.js?v=331"></script>
+<script src="js/app.js?v=331"></script>
 </body>
 </html>

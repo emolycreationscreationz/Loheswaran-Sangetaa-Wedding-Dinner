@@ -1690,3 +1690,22 @@ body:not(.is-revealed) .motes { display: none; }
 .count__flowers { margin-bottom: 0 !important; }
 .countdown .credit { background: none !important; padding: 34px 0 6px !important; margin: 0; }
 .countdown .credit__text { color: #6a1424 !important; }
+/* =================== COUNTDOWN CARD (client picture) =================== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.countdown { padding: 0 0 26px !important; }
+.countdown { --wv: 60px; padding-top: 0 !important; }
+.cdcard { position: relative; width: 100%; aspect-ratio: 853 / 1280; container-type: inline-size;
+  background: url("../assets/images/countdown-card.webp") center / 100% 100% no-repeat; }
+.cdcard__grid { position: absolute; inset: 0; }
+.cdcard__num { position: absolute; left: var(--x); top: 43.24%; transform: translate(-50%, -50%);
+  font-family: var(--f-caps); font-weight: 600; font-size: 7.4cqw; line-height: 1; letter-spacing: .02em;
+  color: #7a1426; text-shadow: 0 1px 0 rgba(255, 250, 240, .8); font-variant-numeric: tabular-nums; }
+.cdcard__num.tick { animation: cdtick .45s ease-out; }
+@keyframes cdtick { 0% { opacity: .55; transform: translate(-50%, -62%); } 100% { opacity: 1; transform: translate(-50%, -50%); } }
+.cdcard__done { position: absolute; left: 10%; right: 10%; top: 38%; text-align: center; margin: 0;
+  font-family: "Great Vibes", var(--f-script); font-size: 9cqw; color: #7a1426; background: rgba(250, 244, 234, .92); border-radius: 12px; padding: 2% 0; }
+.countdown .credit { padding-top: 14px !important; }
+/* credit continues the card's ivory satin (no visible band) */
+.countdown { background: #efe7de !important; }
+.countdown .glide { display: none; }
+.countdown .credit { background: linear-gradient(#ede4da, #f4ede5) !important; margin-top: -2px !important; }
