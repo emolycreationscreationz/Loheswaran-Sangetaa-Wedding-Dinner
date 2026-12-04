@@ -1656,3 +1656,37 @@ body:not(.is-revealed) .motes { display: none; }
   .flow__line { stroke-dashoffset: 0; transition: none; }
 }
 .family { z-index: 3 !important; } .countdown { z-index: 4 !important; } .credit { z-index: 4 !important; }
+/* =================== ONE PAGE v2: seamless sections, single last card, no music button =================== */
+.music-btn { display: none !important; }
+
+/* names page: whole picture at full width, its bottom dissolving into the satin below */
+.yes { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #3b040d !important; }
+.yes > .yesart { position: relative !important; inset: auto !important; height: auto !important; min-height: 0 !important; aspect-ratio: 768 / 1376; background: #3b040d !important; }
+.yes > .yesart::before { display: none !important; }
+.yesart__photo { position: absolute !important; inset: 0 !important; left: 0 !important; width: 100% !important; transform: none !important;
+  background-size: 100% 100% !important; background-position: center top !important; }
+.yes > .yesart::after { height: 24% !important; background: linear-gradient(rgba(59, 4, 13, 0), rgba(59, 4, 13, .4) 45%, rgba(59, 4, 13, .88) 80%, #3b040d) !important; }
+.yes__scroll { top: auto !important; bottom: 7% !important; }
+
+/* every section melts into the one above: no hard edges anywhere */
+.invite, .vpage { -webkit-mask-image: linear-gradient(transparent 0, #000 var(--fade, 90px)); mask-image: linear-gradient(transparent 0, #000 var(--fade, 90px)); }
+.invite { --fade: 120px; margin-top: -110px !important; z-index: 3 !important; padding-top: 30px !important; }
+.vpage { --fade: 70px; margin-top: -60px !important; z-index: 4 !important; background: transparent !important; }
+.vpage__art::before { display: none !important; }
+.vpage::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; background: linear-gradient(#3b040d 0, #3b040d 60px, #faf0eb 140px, #faf0eb 100%); }
+.invite { padding-bottom: 60px !important; }
+.family { z-index: 5 !important; }
+.countdown { z-index: 6 !important; }
+
+/* last page: countdown + words in one card, credit on the same page */
+.countdown { padding-bottom: 30px !important; }
+.count { padding-bottom: 34px !important; }
+.count__note { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(232, 199, 125, .45); }
+.count__note .farewell__line { font-size: clamp(16px, 4.6vw, 19px); color: #f6e9d6; line-height: 1.45; }
+.count__note .farewell__div { width: 120px; height: 14px; margin: 10px auto 8px; }
+.count__note .farewell__love { color: #e8c77d; font-size: 10.5px; }
+.count__note .farewell__names { font-size: clamp(28px, 8vw, 36px); color: #fbf1e2; text-shadow: 0 2px 8px rgba(30, 0, 8, .5); margin-top: 2px; }
+.count__note .farewell__names span { color: #e8c77d; }
+.count__flowers { margin-bottom: 0 !important; }
+.countdown .credit { background: none !important; padding: 34px 0 6px !important; margin: 0; }
+.countdown .credit__text { color: #6a1424 !important; }
