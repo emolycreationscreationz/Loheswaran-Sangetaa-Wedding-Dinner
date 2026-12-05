@@ -1474,9 +1474,9 @@ body { background: #3a0812 url("../assets/images/satin-maroon.webp") center top 
 .cover--satin.is-sides13 .ef--b { animation: efB 1.6s cubic-bezier(.45, .05, .35, 1) forwards; transform: none; }
 /* =================== NAMES PAGE (replaces We said YES) =================== */
 /* the envelope opens straight onto the names page */
-.einside { background: #f4ece0 url("../assets/images/names-page.webp") center / 100% 100% no-repeat !important; }
+.einside { background: #f4ece0 url("../assets/images/names-page2.webp") center / 100% 100% no-repeat !important; }
 /* first page: the client's names page instead of the couple photo */
-.yesart__photo { background-image: url("../assets/images/names-page.webp") !important; background-position: center top !important;
+.yesart__photo { background-image: url("../assets/images/names-page2.webp") !important; background-position: center top !important;
   filter: none !important; }
 .yesart__fx, .yribbon { display: none !important; }
 @media (min-aspect-ratio: 4/5) {
@@ -1764,3 +1764,7 @@ body:not(.is-revealed) .motes { display: none; }
   -webkit-mask: linear-gradient(transparent 0, rgba(0,0,0,.35) 70px, #000 170px) !important;
           mask: linear-gradient(transparent 0, rgba(0,0,0,.35) 70px, #000 170px) !important; }
 .vpage { padding-bottom: 150px !important; }
+
+/* animated names page (client video): plays once when the envelope opens, then rests on its last frame */
+.yes > .yesart { aspect-ratio: 720 / 1280 !important; }
+.yesvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }

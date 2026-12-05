@@ -189,6 +189,7 @@
 
   function finishOpening() {
     if (cover.classList.contains("is-fade13")) return;
+    var nv = $("#namesVideo"); if (nv) { try { nv.currentTime = 0; var q = nv.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
     document.body.classList.add("is-revealed");
     main.classList.add("is-shown");
     main.setAttribute("aria-hidden", "false");
@@ -201,6 +202,7 @@
     releaseAssets();
     startMusic();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+    var nv0 = $("#namesVideo"); if (nv0) { var q0 = nv0.play(); if (q0 && q0.then) q0.then(function () { nv0.pause(); nv0.currentTime = 0; }).catch(function () {}); }
     cover.classList.add("is-tap", "is-glow");                           // gold glow passes across the flowers
     at(1700, function () { cover.classList.add("is-spin"); });          // logo floats and turns once
     at(3100, function () { cover.classList.add("is-dust"); magic(30); });   // ...and disappears in gold dust
